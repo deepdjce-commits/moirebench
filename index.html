@@ -1,0 +1,3029 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M8x+iYfVdNwK74UyPtZbU6AZQjc9GVw/G6lSOIV6fgk='; style-src 'sha256-OxFgeNhEKJMIO+TJjq+wlkn0MZaxQlOyoZh4LCAa3ww='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>moirebench · lo-fi image and video effects</title>
+<meta name="description" content="moirebench: apply stippling, halftone, dithering, patterns, distortion, bevel, animation and pixel type effects to images and video in your browser. Export PNG, JPG, WebP, SVG and WebM. Everything runs on your device.">
+<meta name="author" content="moirebench contributors">
+<link rel="canonical" href="https://example.com/moirebench/">
+<meta name="theme-color" content="#f2f2f7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="moirebench">
+<meta property="og:title" content="moirebench · lo-fi image and video effects">
+<meta property="og:description" content="Halftone, stippling, dithering, edge, ASCII and CRT effects with live controls. Raster, SVG and video export. Runs entirely on your device.">
+<meta property="og:url" content="https://example.com/moirebench/">
+<meta property="og:image" content="https://example.com/moirebench/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="moirebench logo over a halftone dot gradient">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="moirebench · lo-fi image and video effects">
+<meta name="twitter:description" content="Halftone, stippling, dithering, edge, ASCII and CRT effects. Export PNG, SVG and WebM. Runs entirely on your device.">
+<meta name="twitter:image" content="https://example.com/moirebench/social-preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20rx%3D%225%22%20fill%3D%22%23f4f2ec%22%20stroke%3D%22%2316161a%22%20stroke-width%3D%222%22/%3E%3Cg%20fill%3D%22%2316161a%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%229%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%229%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2216%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2216%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2223%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2223%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%223.3%22/%3E%3C/g%3E%3C/svg%3E">
+<style>/* moirebench — Apple-style interface: system type, grouped surfaces, translucent materials, instant press feedback, springy settle */
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bg:#f2f2f7;--panel:#ffffff;--panel2:#f2f2f7;--fg:#1d1d1f;--muted:#6e6e73;--line:rgba(60,60,67,.16);
+  --fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);--accent:#0071e3;--accent-fg:#fff;--accent-soft:rgba(0,113,227,.14);
+  --field:rgba(120,120,128,.12);--warn:#b25e00;--err:#d70015;--ok:#248a3d;--seg-on:#fff;--thumb:#fff;
+  --glass:rgba(246,246,250,.72);--glass-line:rgba(255,255,255,.5);
+  --shadow:0 0 0 .5px rgba(0,0,0,.06),0 2px 10px rgba(0,0,0,.04),0 12px 32px -18px rgba(0,0,0,.22);
+  --check1:#e2e2e7;--check2:#f6f6f9;
+  --ease:cubic-bezier(.32,.72,0,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#000;--panel:#1c1c1e;--panel2:#2c2c2e;--fg:#f5f5f7;--muted:#98989d;--line:rgba(84,84,88,.6);
+  --fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.36);--accent:#0a84ff;--accent-fg:#fff;--accent-soft:rgba(10,132,255,.28);
+  --field:rgba(120,120,128,.24);--warn:#ffb340;--err:#ff6961;--ok:#30d158;--seg-on:#636366;
+  --glass:rgba(28,28,30,.7);--glass-line:rgba(255,255,255,.08);
+  --shadow:0 0 0 .5px rgba(255,255,255,.06),0 14px 34px -18px rgba(0,0,0,.9);
+  --check1:#2c2c2e;--check2:#1c1c1e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:400 13px/1.4 var(--sans);letter-spacing:-.003em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app{display:grid;grid-template-columns:216px 340px minmax(0,1fr);height:100dvh;width:100%;gap:0}
+/* sidebar: translucent material */
+#nav{position:relative;display:flex;flex-direction:column;padding:14px 10px;overflow-y:auto;min-width:0;background:var(--glass);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border-right:.5px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.02em;margin:2px 44px 10px 6px;text-decoration:none}
+.brand svg{width:26px;height:26px;flex:none;color:var(--accent)}
+#nav h2{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:12px 8px 3px}
+#nav ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.nav-item{display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;padding:5px 10px;border-radius:8px;cursor:pointer;text-decoration:none;color:var(--fg);white-space:nowrap;transition:background-color .2s var(--ease),transform .12s ease-out}
+.nav-item .tick{display:none}
+.nav-item:hover{background:var(--fill)}
+.nav-item:active{transform:scale(.97);background:var(--fill2)}
+.nav-item[aria-current="page"]{background:var(--accent);color:var(--accent-fg);font-weight:600}
+.nav-item[href^="http"]::after{content:"↗";margin-left:auto;color:var(--muted);font-size:12px}
+.nav-item[disabled]{color:var(--muted);cursor:default;opacity:.6}
+.nav-spacer{flex:1;min-height:16px}
+#nav .navbody{display:flex;flex-direction:column;flex:1;order:2;min-height:0}
+#theme-btn{position:absolute;top:12px;right:10px;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;background:var(--fill);border-radius:50%;cursor:pointer;margin:0;transition:transform .12s ease-out,background-color .2s}
+#theme-btn:active{transform:scale(.92)}
+#theme-btn svg{width:17px;height:17px}
+#menu-btn{display:none}
+/* controls panel: grouped inset surface */
+#panel{display:flex;flex-direction:column;background:var(--bg);min-width:0;min-height:0;border-right:.5px solid var(--line)}
+#panel-top{padding:12px 12px 14px;display:grid;gap:12px}
+#panel-scroll{flex:1;overflow-y:auto;padding:4px 12px 12px;min-height:0}
+#panel-foot{padding:12px;display:grid;gap:10px;background:var(--glass);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border-top:.5px solid var(--line)}
+.btn{border:0;background:var(--fill);padding:8px 12px;cursor:pointer;border-radius:10px;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:500;transition:background-color .2s var(--ease),transform .12s ease-out,filter .2s}
+.btn:hover:not([disabled]){background:var(--fill2)}
+.btn:active:not([disabled]){transform:scale(.97)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);font-weight:600;justify-content:center;gap:12px;padding:10px 14px;border-radius:12px}
+.btn.primary:hover:not([disabled]){background:var(--accent);filter:brightness(1.08)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn kbd{font:inherit;opacity:.7;font-size:11px}
+.btn.small{padding:5px 10px;font-size:12px;border-radius:8px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row.tight{gap:5px}
+#media-name{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:0 4px}
+/* each control sits in a rounded card row */
+.ctl{margin:0 0 8px;background:var(--panel);border-radius:12px;padding:9px 12px 10px;box-shadow:var(--shadow)}
+#top-controls{display:grid;gap:10px}
+#top-controls .ctl{margin:0}
+#panel-top .row{padding-top:2px}
+#media-name{margin:-2px 0 0}
+.ctl>label,.ctl>.lbl{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.ctl .num{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:10px;align-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;margin:0;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--fill2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--fill2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--thumb);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.3);transition:transform .12s ease-out}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--thumb);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.3)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
+input[type=number],input[type=text],select{width:100%;background:var(--field);border:0;border-radius:8px;padding:6px 8px;min-width:0;transition:box-shadow .2s var(--ease)}
+select{appearance:none;-webkit-appearance:none;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;cursor:pointer}
+input[type=number]:focus,input[type=text]:focus,select:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+input[type=number]:invalid{box-shadow:0 0 0 2px var(--err)}
+input[type=color]{-webkit-appearance:none;appearance:none;width:34px;height:26px;padding:0;border:0;background:none;border-radius:8px;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:8px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2)}
+/* checkbox → system switch */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:42px;height:26px;margin:0;border-radius:13px;background:var(--fill2);position:relative;cursor:pointer;transition:background-color .25s var(--ease)}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .3s var(--ease),width .12s ease-out}
+input[type=checkbox]:checked{background:#34c759}
+input[type=checkbox]:checked::after{transform:translateX(16px)}
+input[type=checkbox]:active::after{width:26px}
+input[type=checkbox]:checked:active::after{transform:translateX(12px)}
+.chk{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-direction:row-reverse;cursor:pointer}
+.chk span{color:var(--fg)}
+.colors{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}
+.hint{font-size:12px;color:var(--warn);margin:0 4px 6px;min-height:0}
+details.group{background:var(--panel);border-radius:12px;margin:0 0 8px;padding:0 12px;box-shadow:var(--shadow)}
+details.group>summary{cursor:pointer;padding:10px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.group>summary::-webkit-details-marker{display:none}
+details.group>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .3s var(--ease)}
+details.group[open]>summary::after{transform:rotate(45deg)}
+details.group[open]{padding-bottom:4px}
+details.group .ctl{background:none;box-shadow:none;padding:6px 0 8px;border-radius:0;border-top:.5px solid var(--line);margin:0}
+.sec{color:var(--muted);font-size:12px;margin:14px 4px 6px}
+#msg{min-height:1.4em;font-size:12px;padding:0 2px}
+#msg.err{color:var(--err)}
+#msg.warn{color:var(--warn)}
+#msg.ok{color:var(--ok)}
+#storage-banner{background:var(--warn);color:#fff;padding:6px 12px;font-size:12px}
+/* segmented control */
+.seg{display:flex;flex-wrap:wrap;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:none;padding:6px 4px;cursor:pointer;border-radius:7px;font-weight:500;font-size:12px;min-width:0;transition:background-color .25s var(--ease),box-shadow .25s var(--ease),transform .12s ease-out}
+.seg button:active:not([disabled]){transform:scale(.96)}
+.seg button[aria-pressed="true"]{background:var(--seg-on);box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+.seg button[disabled]{opacity:.35;cursor:not-allowed}
+.foot-label{font-size:11px;color:var(--muted)}
+progress{accent-color:var(--accent)}
+/* stage */
+#stage-wrap{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;background:var(--bg)}
+#stage{flex:1;min-height:0;overflow:auto;display:flex;padding:20px}
+#stage canvas{margin:auto;display:block;flex:none;image-rendering:auto;border-radius:6px;box-shadow:0 0 0 .5px var(--line),0 18px 50px -20px rgba(0,0,0,.35)}
+#stage canvas.checker{background-color:var(--check2);background-image:linear-gradient(45deg,var(--check1) 25%,transparent 25%,transparent 75%,var(--check1) 75%),linear-gradient(45deg,var(--check1) 25%,transparent 25%,transparent 75%,var(--check1) 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+#statusbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 14px;font-size:12px;color:var(--muted);background:var(--glass);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border-top:.5px solid var(--line)}
+#statusbar .grow{flex:1;min-width:0}
+#statusbar select{width:auto;padding:3px 24px 3px 8px}
+#vbar{display:none;gap:10px;align-items:center;padding:8px 14px;background:var(--glass);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border-top:.5px solid var(--line)}
+#vbar.on{display:flex}
+#vbar input[type=range]{flex:1;min-width:0}
+#landing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:var(--bg)}
+#landing[hidden]{display:none}
+#landing svg{width:84px;height:84px;color:var(--accent)}
+#landing .eyebrow{color:var(--muted);font-size:15px;margin-top:6px}
+#landing h1{margin:0;font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+#landing .hint2{margin:0;color:var(--muted);font-size:12px}
+#landing .wf{color:var(--muted);font-size:16px;line-height:1.45;max-width:36ch;margin:0 0 6px}
+#landing .btn.primary{margin-top:6px;padding:11px 26px;border-radius:999px;font-size:15px}
+#landing.drag,#stage-wrap.drag::after{outline:3px dashed var(--accent);outline-offset:-14px;border-radius:20px}
+#stage-wrap.drag::after{content:"Drop to open";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 70%,transparent);font-size:22px;font-weight:600;pointer-events:none}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 78%,transparent);z-index:3}
+#loading[hidden]{display:none}
+#loading .spin{display:inline-block;animation:pulse 1.2s ease-in-out infinite;color:var(--muted)}
+@keyframes pulse{50%{opacity:.35}}
+#busy{position:absolute;top:12px;right:16px;color:var(--muted);font-size:12px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:4px 10px;border-radius:999px}
+#busy[hidden]{display:none}
+dialog{background:var(--glass);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);color:var(--fg);border:.5px solid var(--glass-line);border-radius:20px;max-width:min(560px,92vw);padding:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:sheet .35s var(--ease)}
+dialog::backdrop{background:rgba(0,0,0,.35);animation:fade .3s ease}
+@keyframes sheet{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+dialog h3{margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+dialog p,dialog li{margin:0 0 8px;color:var(--fg)}
+dialog ul{padding-left:18px;margin:0 0 12px}
+.hsvg{position:absolute}
+#scale-sel{width:auto}
+#q-wrap{flex:1}
+#q-wrap[hidden]{display:none}
+#q-rng,#prog-bar{flex:1;min-width:0}
+#prog[hidden]{display:none}
+#stage canvas.pix{image-rendering:pixelated}
+.ctl>label.chk{display:flex}
+/* accessibility: the three system signals */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-transparency:reduce){#nav,#panel-foot,#statusbar,#vbar,dialog,#busy{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--line:rgba(0,0,0,.6);--muted:#3a3a3c}.ctl,details.group{box-shadow:0 0 0 1px var(--line)}.btn{box-shadow:inset 0 0 0 1px var(--line)}}
+/* mobile */
+@media (max-width:820px){
+  html,body{overflow:auto}
+  #app{display:flex;flex-direction:column;height:auto;min-height:100dvh}
+  #nav{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:.5px solid var(--line);padding:8px 12px;overflow:visible;gap:8px;position:sticky;top:0;z-index:5}
+  .brand{margin:0;flex:1}
+  #menu-btn{display:inline-flex;border:0;background:var(--fill);padding:6px 12px;cursor:pointer;border-radius:999px}
+  #theme-btn{position:static;margin:0}
+  #nav .navbody{display:none;width:100%;flex-basis:100%;order:5}
+  #nav.open .navbody{display:flex}
+  .nav-spacer{display:none}
+  #panel{border-right:0;max-height:none}
+  #panel-scroll{flex:none;max-height:38dvh}
+  #stage-wrap{min-height:60dvh}
+  #stage{padding:8px}
+}
+
+/* pixel type dock */
+#pixdock{display:grid;grid-template-columns:minmax(150px,1fr) 190px minmax(170px,230px);gap:12px;padding:12px 16px;background:var(--bg);border-bottom:.5px solid var(--line);align-items:start}
+#pixdock[hidden]{display:none}
+.pix-col{background:var(--panel);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);min-width:0}
+.pix-h{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:500}
+.pix-h b{color:var(--fg);margin-left:4px;font-size:14px}
+#pix-chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px;max-height:168px;overflow:auto}
+#pix-chars button{border:0;border-radius:8px;background:var(--fill);padding:5px 0;font-weight:600;cursor:pointer;transition:background-color .2s var(--ease),transform .12s ease-out}
+#pix-chars button:active{transform:scale(.94)}
+#pix-chars button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+#pix-chars button.mod:not([aria-pressed="true"]){box-shadow:inset 0 0 0 1.5px var(--accent)}
+#pix-grid{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;touch-action:none;cursor:crosshair;user-select:none}
+#pix-grid rect.off{fill:var(--fill)}
+#pix-grid rect.on{fill:var(--accent)}
+.pix-tools{display:grid;gap:10px;align-content:start}
+.pix-btns{display:flex;flex-wrap:wrap;gap:6px}
+.pix-note{margin:0;color:var(--muted);font-size:11px;line-height:1.35}
+@media (max-width:820px){#pixdock{grid-template-columns:1fr;padding:10px}}
+
+/* embedded Liquid Type Grid */
+#embed-frame{display:none;border:0;width:100%;height:100%;background:var(--bg);min-width:0}
+body.embed #embed-frame{display:block}
+body.embed #panel,body.embed #stage-wrap{display:none}
+body.embed #app{grid-template-columns:216px minmax(0,1fr)}
+@media (max-width:820px){body.embed #embed-frame{height:calc(100dvh - 56px);min-height:560px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" focusable="false" aria-hidden="true" class="hsvg">
+  <symbol id="logo" viewBox="0 0 32 32">
+    <rect x="1.5" y="1.5" width="29" height="29" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="16" cy="9" r="1.7" fill="currentColor"/><circle cx="23" cy="9" r="2.4" fill="currentColor"/>
+    <circle cx="9" cy="16" r="1.7" fill="currentColor"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/><circle cx="23" cy="16" r="3" fill="currentColor"/>
+    <circle cx="9" cy="23" r="2.4" fill="currentColor"/><circle cx="16" cy="23" r="3" fill="currentColor"/><circle cx="23" cy="23" r="3.3" fill="currentColor"/>
+  </symbol>
+</svg>
+<a class="sr" href="#panel-scroll">Skip to controls</a>
+<div id="app">
+  <nav id="nav" aria-label="Effects">
+    <a class="brand" href="#/stippling" aria-label="moirebench home"><svg aria-hidden="true"><use href="#logo"/></svg><span>moirebench</span></a>
+    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="navbody">Menu</button>
+    <div class="navbody" id="navbody">
+      <h2>Effects</h2>
+      <ul id="nav-effects"></ul>
+      <h2>Animate</h2>
+      <ul id="nav-animate"></ul>
+      <h2>Type</h2>
+      <ul id="nav-type"></ul>
+      <div class="nav-spacer"></div>
+      <ul id="nav-links"></ul>
+    </div>
+    <button id="theme-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme"></button>
+  </nav>
+
+  <section id="panel" aria-label="Controls">
+    <div id="storage-banner" hidden>Browser storage is blocked. Changes will not be remembered; download a preset to keep your settings.</div>
+    <div id="panel-top">
+      <button id="upload-btn" class="btn" type="button"><span>Upload</span><kbd id="upload-kbd">Ctrl+O</kbd></button>
+      <div id="media-name" aria-live="polite">No media loaded</div>
+      <div id="top-controls"></div>
+      <div class="row tight">
+        <button id="undo-btn" class="btn small" type="button" disabled title="Undo (Ctrl/Cmd+Z)">undo</button>
+        <button id="redo-btn" class="btn small" type="button" disabled title="Redo (Ctrl/Cmd+Shift+Z)">redo</button>
+        <button id="reset-btn" class="btn small" type="button" title="Reset this effect to defaults">reset</button>
+        <button id="preset-save" class="btn small" type="button" title="Download settings as JSON">preset ↓</button>
+        <button id="preset-load" class="btn small" type="button" title="Restore settings from JSON">preset ↑</button>
+      </div>
+    </div>
+    <div id="panel-scroll" tabindex="-1"></div>
+    <div id="panel-foot">
+      <div id="msg" role="alert" aria-live="assertive"></div>
+      <div class="seg" id="fmt" role="group" aria-label="Output format"></div>
+      <div class="row" id="foot-opts">
+        <label class="foot-label" for="scale-sel">Scale</label>
+        <select id="scale-sel"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        <span id="q-wrap" hidden class="row tight"><label class="foot-label" for="q-rng">Quality</label><input id="q-rng" type="range" min="0.1" max="1" step="0.01" value="0.92"><output id="q-out" class="foot-label">0.92</output></span>
+      </div>
+      <button id="export-btn" class="btn primary" type="button"><span>Export</span><kbd id="export-kbd">Ctrl+S</kbd></button>
+      <div class="row" id="prog" hidden><progress id="prog-bar" max="1" value="0"></progress><button id="prog-cancel" class="btn small" type="button">cancel</button></div>
+    </div>
+  </section>
+
+  <iframe id="embed-frame" title="Liquid Type Grid" hidden></iframe>
+  <main id="stage-wrap" aria-label="Preview">
+    <div id="pixdock" hidden>
+      <div class="pix-col pix-chars-col"><div class="pix-h">Characters</div><div id="pix-chars" role="group" aria-label="Characters"></div></div>
+      <div class="pix-col pix-edit">
+        <div class="pix-h">Glyph <b id="pix-name">A</b></div>
+        <svg id="pix-grid" viewBox="0 0 180 252" role="application" aria-label="Glyph grid: press or drag on cells to draw or erase"></svg>
+      </div>
+      <div class="pix-col pix-tools">
+        <div class="pix-h">Tools</div>
+        <div class="seg" role="group" aria-label="Tool"><button id="pix-tool-draw" type="button" aria-pressed="true">Draw</button><button id="pix-tool-erase" type="button" aria-pressed="false">Erase</button></div>
+        <div class="pix-btns">
+          <button id="pix-mirror" class="btn small" type="button">Mirror</button>
+          <button id="pix-clear" class="btn small" type="button">Clear</button>
+          <button id="pix-reset" class="btn small" type="button">Reset</button>
+          <button id="pix-left" class="btn small" type="button" aria-label="Shift left">←</button>
+          <button id="pix-right" class="btn small" type="button" aria-label="Shift right">→</button>
+          <button id="pix-up" class="btn small" type="button" aria-label="Shift up">↑</button>
+          <button id="pix-down" class="btn small" type="button" aria-label="Shift down">↓</button>
+        </div>
+        <button id="pix-resetall" class="btn small" type="button">Reset whole alphabet</button>
+        <p class="pix-note">Edits feed Liquid Type and Pixel Type. Export from the panel.</p>
+      </div>
+    </div>
+    <div id="stage"><canvas id="view" width="16" height="16" role="img" aria-label="Processed preview"></canvas></div>
+    <div id="vbar" aria-label="Video controls">
+      <button id="play-btn" class="btn small" type="button">play</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub video">
+      <span id="vtime" class="foot-label">0:00 / 0:00</span>
+    </div>
+    <div id="statusbar">
+      <span id="size-out" class="grow" aria-live="polite">—</span>
+      <label for="zoom-sel">Zoom</label>
+      <select id="zoom-sel"><option value="fit">Fit</option><option value="0.5">50%</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option></select>
+    </div>
+    <div id="busy" hidden>rendering…</div>
+    <div id="landing">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <div class="eyebrow">Welcome to</div>
+      <h1>moirebench</h1>
+      <p class="wf">A playground for endless image, motion and type effects. Pick any tool from the sidebar and start creating.</p>
+      <button id="start-btn" class="btn primary" type="button"><span>Get started</span></button>
+      <p class="hint2">Add your own image or video any time with Upload.</p>
+    </div>
+    <div id="loading" hidden role="status"><span class="spin">loading…</span></div>
+  </main>
+</div>
+<input id="file-in" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,image/jpeg,image/png,image/webp,video/mp4" hidden>
+<input id="preset-in" type="file" accept=".json,application/json" hidden>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlg-title"><h3 id="dlg-title"></h3><div id="dlg-body"></div><button id="dlg-close" class="btn small" type="button" autofocus>close</button></dialog>
+<script>/* moirebench engine: pure compute, no DOM. Runs in a Worker (built from this function's source) or on the main thread as fallback. */
+function engineFactory() {
+  'use strict';
+  const CANCEL = { cancelled: true };
+  const MAX_SHAPES = 1500000;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+  function hash2(x, y, seed) {
+    let h = ((x | 0) * 374761393 + (y | 0) * 668265263 + (seed | 0) * 1442695041) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    h = Math.imul(h, 2246822519);
+    h ^= h >>> 13;
+    return (h >>> 0) / 4294967296;
+  }
+
+  function makeYielder(job) {
+    let last = performance.now();
+    return async function () {
+      if (performance.now() - last > 10) {
+        await new Promise((r) => setTimeout(r, 0));
+        last = performance.now();
+      }
+      if (job.cancelled) throw CANCEL;
+    };
+  }
+
+  function hexToRgb(h) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(h || '');
+    const n = m ? parseInt(m[1], 16) : 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  /* ---------- preprocess ---------- */
+  function boxSizes(sigma, n) {
+    const wIdeal = Math.sqrt((12 * sigma * sigma) / n + 1);
+    let wl = Math.floor(wIdeal);
+    if (wl % 2 === 0) wl--;
+    const wu = wl + 2;
+    const m = Math.round((12 * sigma * sigma - n * wl * wl - 4 * n * wl - 3 * n) / (-4 * wl - 4));
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(((i < m ? wl : wu) - 1) / 2);
+    return out;
+  }
+  function boxPass(src, dst, w, h, r, horiz, ch) {
+    r = Math.max(0, Math.floor(r));
+    const inv = 1 / (2 * r + 1);
+    const lines = horiz ? h : w;
+    const len = horiz ? w : h;
+    const stride = horiz ? ch : w * ch;
+    const lstride = horiz ? w * ch : ch;
+    for (let l = 0; l < lines; l++) {
+      const base = l * lstride;
+      for (let c = 0; c < 3; c++) {
+        let sum = 0;
+        const first = src[base + c];
+        const last = src[base + (len - 1) * stride + c];
+        for (let k = -r; k <= r; k++) sum += k < 0 ? first : k >= len ? last : src[base + k * stride + c];
+        for (let i = 0; i < len; i++) {
+          dst[base + i * stride + c] = sum * inv + 0.5;
+          const add = i + r + 1 >= len ? last : src[base + (i + r + 1) * stride + c];
+          const sub = i - r < 0 ? first : src[base + (i - r) * stride + c];
+          sum += add - sub;
+        }
+      }
+    }
+  }
+  function gaussBlurRGBA(px, w, h, sigma) {
+    if (sigma < 0.35) return;
+    const tmp = new Uint8ClampedArray(px.length);
+    const sizes = boxSizes(sigma, 3);
+    for (const r of sizes) {
+      boxPass(px, tmp, w, h, r, true, 4);
+      boxPass(tmp, px, w, h, r, false, 4);
+    }
+  }
+
+  async function preprocess(job, yld) {
+    const { bw, bh, pre, s } = job;
+    const px = job.pixels;
+    gaussBlurRGBA(px, bw, bh, (pre.blur || 0) * s);
+    await yld();
+    let b = clamp(pre.black, 0, 1), wp = clamp(pre.white, 0, 1);
+    if (wp <= b + 1e-4) wp = b + 1e-4;
+    const g = clamp(pre.gamma, 0.05, 20);
+    const lut = new Uint8ClampedArray(256);
+    for (let i = 0; i < 256; i++) {
+      let v = clamp((i / 255 - b) / (wp - b), 0, 1);
+      lut[i] = Math.round(Math.pow(v, 1 / g) * 255);
+    }
+    const grain = clamp(pre.grain, 0, 1) * 255 * 0.5;
+    const seed = pre.seed | 0;
+    const N = bw * bh;
+    const luma = new Float32Array(N);
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const i = y * bw + x, o = i * 4;
+        let r = lut[px[o]], gg = lut[px[o + 1]], bb = lut[px[o + 2]];
+        if (grain > 0) {
+          const n = (hash2(x, y, seed) - 0.5) * 2 * grain;
+          r += n; gg += n; bb += n;
+        }
+        px[o] = r; px[o + 1] = gg; px[o + 2] = bb; px[o + 3] = 255;
+        luma[i] = (0.2126 * px[o] + 0.7152 * px[o + 1] + 0.0722 * px[o + 2]) / 255;
+      }
+      if ((y & 63) === 63) await yld();
+    }
+    return { rgba: px, luma, bw, bh };
+  }
+
+  function sampleLuma(P, s, x, y) {
+    let ix = Math.floor(x * s), iy = Math.floor(y * s);
+    ix = ix < 0 ? 0 : ix >= P.bw ? P.bw - 1 : ix;
+    iy = iy < 0 ? 0 : iy >= P.bh ? P.bh - 1 : iy;
+    return P.luma[iy * P.bw + ix];
+  }
+  /* mean luma of a rotated rect cell (centre cx,cy; half extents hu,hv; rotation ca,sa) via n x n taps */
+  function cellLuma(P, s, cx, cy, hu, hv, ca, sa, n) {
+    let sum = 0;
+    for (let a = 0; a < n; a++) {
+      const du = ((a + 0.5) / n * 2 - 1) * hu;
+      for (let b = 0; b < n; b++) {
+        const dv = ((b + 0.5) / n * 2 - 1) * hv;
+        sum += sampleLuma(P, s, cx + du * ca - dv * sa, cy + du * sa + dv * ca);
+      }
+    }
+    return sum / (n * n);
+  }
+
+  /* rotated lattice index ranges covering canvas edge to edge */
+  function latticeRange(W, H, ang, cw, ch) {
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    let umin = Infinity, umax = -Infinity, vmin = Infinity, vmax = -Infinity;
+    for (const [dx, dy] of [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]]) {
+      const u = dx * ca + dy * sa, v = -dx * sa + dy * ca;
+      umin = Math.min(umin, u); umax = Math.max(umax, u);
+      vmin = Math.min(vmin, v); vmax = Math.max(vmax, v);
+    }
+    return {
+      ca, sa,
+      i0: Math.floor((umin + W / 2) / cw) - 1, i1: Math.ceil((umax + W / 2) / cw) + 1,
+      j0: Math.floor((vmin + H / 2) / ch) - 1, j1: Math.ceil((vmax + H / 2) / ch) + 1,
+    };
+  }
+  function tooMany(n) {
+    const e = new Error('Too many marks (' + Math.round(n).toLocaleString('en-US') + '). Reduce the cell count or enlarge the step.');
+    e.code = 'TOO_MANY';
+    return e;
+  }
+
+  /* ---------- stippling ---------- */
+  async function stipple(P, p, job, yld) {
+    const { W, H, s } = job;
+    const nx = Math.max(1, Math.round(p.nx));
+    const cw = W / nx;
+    const ch = p.square ? cw : H / Math.max(1, Math.round(p.ny));
+    const ang = (p.angle * Math.PI) / 180;
+    const L = latticeRange(W, H, ang, cw, ch);
+    const total = (L.i1 - L.i0 + 1) * (L.j1 - L.j0 + 1);
+    if (total > MAX_SHAPES) throw tooMany(total);
+    const out = new Float64Array(Math.min(total, MAX_SHAPES) * 8);
+    let n = 0;
+    const loP = Math.min(p.minW, p.maxW) / 100, hiP = Math.max(p.minW, p.maxW) / 100;
+    const off = p.grid === 1;
+    const reach = Math.hypot(cw, ch);
+    for (let j = L.j0; j <= L.j1; j++) {
+      const v = -H / 2 + (j + 0.5) * ch;
+      const sh = off && (j & 1) ? cw / 2 : 0;
+      for (let i = L.i0; i <= L.i1; i++) {
+        const u = -W / 2 + (i + 0.5) * cw + sh;
+        const cx = W / 2 + u * L.ca - v * L.sa, cy = H / 2 + u * L.sa + v * L.ca;
+        if (cx < -reach || cx > W + reach || cy < -reach || cy > H + reach) continue;
+        let lum = cellLuma(P, s, cx, cy, cw / 2, ch / 2, L.ca, L.sa, 3);
+        if (p.invert) lum = 1 - lum;
+        if (lum > p.threshold) continue;
+        const d = 1 - lum;
+        const f = loP + (hiP - loP) * d;
+        if (f <= 0) continue;
+        const hx = (f * cw) / 2, hy = p.shape === 1 ? (f * ch) / 2 : ch / 2;
+        const ex = hx * Math.abs(L.ca) + hy * Math.abs(L.sa), ey = hx * Math.abs(L.sa) + hy * Math.abs(L.ca);
+        if (cx + ex <= 0 || cx - ex >= W || cy + ey <= 0 || cy - ey >= H) continue;
+        const ux = L.ca * hx, uy = L.sa * hx, vx = -L.sa * hy, vy = L.ca * hy;
+        out[n++] = cx - ux - vx; out[n++] = cy - uy - vy;
+        out[n++] = cx + ux - vx; out[n++] = cy + uy - vy;
+        out[n++] = cx + ux + vx; out[n++] = cy + uy + vy;
+        out[n++] = cx - ux + vx; out[n++] = cy - uy + vy;
+      }
+      if ((j & 15) === 0) await yld();
+    }
+    return { type: 'quads', W, H, pts: out.slice(0, n), count: n / 8, ink: p.ink, paper: p.paper, transparent: !!p.transparent };
+  }
+
+  /* ---------- dots ---------- */
+  async function dots(P, p, job, yld) {
+    const { W, H, s } = job;
+    const step = Math.max(0.5, p.step);
+    const ang = (p.angle * Math.PI) / 180;
+    const L = latticeRange(W, H, ang, step, step);
+    const total = (L.i1 - L.i0 + 1) * (L.j1 - L.j0 + 1);
+    if (total > MAX_SHAPES) throw tooMany(total);
+    const out = new Float64Array(Math.min(total, MAX_SHAPES) * 3);
+    let n = 0;
+    const loP = Math.min(p.minSize, p.maxSize) / 100, hiP = Math.max(p.minSize, p.maxSize) / 100;
+    const off = p.grid === 1;
+    const seed = job.pre.seed | 0;
+    const nz = clamp(p.noise, 0, 1e6);
+    const reach = step * 2;
+    for (let j = L.j0; j <= L.j1; j++) {
+      const v = -H / 2 + (j + 0.5) * step;
+      const sh = off && (j & 1) ? step / 2 : 0;
+      for (let i = L.i0; i <= L.i1; i++) {
+        let u = -W / 2 + (i + 0.5) * step + sh;
+        let vv = v;
+        let jit = 1;
+        if (nz > 0) {
+          u += (hash2(i, j, seed + 11) - 0.5) * step * 0.5 * nz;
+          vv += (hash2(i, j, seed + 23) - 0.5) * step * 0.5 * nz;
+          jit = 1 + (hash2(i, j, seed + 37) - 0.5) * 1.2 * nz;
+        }
+        const cx = W / 2 + u * L.ca - vv * L.sa, cy = H / 2 + u * L.sa + vv * L.ca;
+        if (cx < -reach || cx > W + reach || cy < -reach || cy > H + reach) continue;
+        let lum = cellLuma(P, s, cx, cy, step / 2, step / 2, L.ca, L.sa, 3);
+        if (p.invert) lum = 1 - lum;
+        if (lum > p.threshold) continue;
+        const size = (loP + (hiP - loP) * (1 - lum)) * step * Math.max(0, jit);
+        if (size <= 0.01) continue;
+        const ext = (size / 2) * (Math.abs(L.ca) + Math.abs(L.sa));
+        if (cx + ext <= 0 || cx - ext >= W || cy + ext <= 0 || cy - ext >= H) continue;
+        out[n++] = cx; out[n++] = cy; out[n++] = size / 2;
+      }
+      if ((j & 15) === 0) await yld();
+    }
+    return { type: 'dots', W, H, items: out.slice(0, n), count: n / 3, cos: L.ca, sin: L.sa, radius: clamp(p.radius, 0, 100) / 100, ink: p.ink, paper: p.paper, transparent: !!p.transparent };
+  }
+
+  /* ---------- dithering ---------- */
+  function downsampleGrid(src, ch, bw, bh, gw, gh, p, s) {
+    const out = new Float32Array(gw * gh * ch);
+    const cs = p * s;
+    for (let gy = 0; gy < gh; gy++) {
+      const y0 = Math.min(bh - 1, Math.floor(gy * cs)), y1 = Math.max(y0 + 1, Math.min(bh, Math.ceil((gy + 1) * cs)));
+      for (let gx = 0; gx < gw; gx++) {
+        const x0 = Math.min(bw - 1, Math.floor(gx * cs)), x1 = Math.max(x0 + 1, Math.min(bw, Math.ceil((gx + 1) * cs)));
+        const acc = [0, 0, 0];
+        let cnt = 0;
+        for (let y = y0; y < y1; y++)
+          for (let x = x0; x < x1; x++) {
+            const i = (y * bw + x) * (ch === 1 ? 1 : 4);
+            acc[0] += src[i];
+            if (ch === 3) { acc[1] += src[i + 1]; acc[2] += src[i + 2]; }
+            cnt++;
+          }
+        const o = (gy * gw + gx) * ch;
+        out[o] = acc[0] / cnt;
+        if (ch === 3) { out[o + 1] = acc[1] / cnt; out[o + 2] = acc[2] / cnt; }
+      }
+    }
+    return out;
+  }
+  function bayerMatrix(n) {
+    let m = [[0]];
+    let size = 1;
+    while (size < n) {
+      const nm = [];
+      for (let y = 0; y < size * 2; y++) {
+        nm.push([]);
+        for (let x = 0; x < size * 2; x++) {
+          const q = m[y % size][x % size] * 4;
+          const add = [[0, 2], [3, 1]][Math.floor(y / size)][Math.floor(x / size)];
+          nm[y].push(q + add);
+        }
+      }
+      m = nm; size *= 2;
+    }
+    const tot = n * n;
+    return m.map((r) => r.map((v) => (v + 0.5) / tot));
+  }
+
+  async function dither(P, p, job, yld) {
+    const { W, H, s, bw, bh } = job;
+    let ps = Math.max(1, Math.round(p.pixel));
+    let gw = Math.ceil(W / ps), gh = Math.ceil(H / ps);
+    if (job.draft) {
+      // keep drag-time cost bounded
+      const f = Math.ceil(Math.sqrt((gw * gh) / 360000));
+      if (f > 1) { ps *= f; gw = Math.ceil(W / ps); gh = Math.ceil(H / ps); }
+    }
+    if (gw * gh > 80e6) {
+      const e = new Error('Dither grid too large (' + gw + '×' + gh + '). Increase pixel size or reduce canvas size.');
+      e.code = 'TOO_MANY'; throw e;
+    }
+    const count = clamp(Math.round(p.count), 2, 8);
+    const pal = [];
+    for (let i = 0; i < count; i++) pal.push(hexToRgb(p.colors[i]));
+    const colour = p.mode === 1;
+    const idx = new Uint8Array(gw * gh);
+    const strength = clamp(p.strength, 0, 4);
+    const ser = !!p.serpentine;
+    let order = null; // luma mode: palette indices sorted dark->light
+    let levels = null;
+    if (!colour) {
+      order = pal.map((c, i) => ({ i, l: (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 })).sort((a, b) => a.l - b.l);
+      levels = order.map((o) => o.l);
+    }
+    const nearestLevel = (v) => {
+      let best = 0, bd = 1e9;
+      for (let k = 0; k < levels.length; k++) { const d = Math.abs(v - levels[k]); if (d < bd) { bd = d; best = k; } }
+      return best;
+    };
+    const nearestColour = (r, g, b) => {
+      let best = 0, bd = 1e12;
+      for (let k = 0; k < count; k++) {
+        const c = pal[k];
+        const d = (r - c[0]) * (r - c[0]) * 0.3 + (g - c[1]) * (g - c[1]) * 0.59 + (b - c[2]) * (b - c[2]) * 0.11;
+        if (d < bd) { bd = d; best = k; }
+      }
+      return best;
+    };
+    const ch = colour ? 3 : 1;
+    const src = downsampleGrid(colour ? P.rgba : P.luma, ch, bw, bh, gw, gh, ps, s);
+    await yld();
+    const algo = p.algo;
+    if (algo === 2) {
+      const bn = [2, 4, 8][clamp(p.bayer, 0, 2)];
+      const M = bayerMatrix(bn);
+      const spread = 255 / Math.cbrt(count);
+      for (let y = 0; y < gh; y++) {
+        for (let x = 0; x < gw; x++) {
+          const t = M[y % bn][x % bn];
+          const o = y * gw + x;
+          if (!colour) {
+            const v = src[o];
+            let k = 0;
+            while (k < levels.length - 1 && levels[k + 1] <= v) k++;
+            if (k >= levels.length - 1) idx[o] = order[levels.length - 1].i;
+            else if (v <= levels[0]) idx[o] = order[0].i;
+            else {
+              const f = (v - levels[k]) / Math.max(1e-6, levels[k + 1] - levels[k]);
+              idx[o] = order[f > t ? k + 1 : k].i;
+            }
+          } else {
+            const d = (t - 0.5) * spread;
+            idx[o] = nearestColour(src[o * 3] + d, src[o * 3 + 1] + d, src[o * 3 + 2] + d);
+          }
+        }
+        if ((y & 31) === 0) await yld();
+      }
+    } else {
+      const kernels = [
+        [[1, 0, 7 / 16], [-1, 1, 3 / 16], [0, 1, 5 / 16], [1, 1, 1 / 16]],
+        [[1, 0, 1 / 8], [2, 0, 1 / 8], [-1, 1, 1 / 8], [0, 1, 1 / 8], [1, 1, 1 / 8], [0, 2, 1 / 8]],
+        [[1, 0, 2 / 4], [-1, 1, 1 / 4], [0, 1, 1 / 4]],
+      ];
+      const K = kernels[algo === 3 ? 2 : clamp(algo, 0, 1)];
+      const work = src; // diffused in place (our own buffer)
+      for (let y = 0; y < gh; y++) {
+        const rev = ser && (y & 1);
+        for (let xi = 0; xi < gw; xi++) {
+          const x = rev ? gw - 1 - xi : xi;
+          const o = y * gw + x;
+          let er, eg, eb;
+          if (!colour) {
+            const v = work[o];
+            const k = nearestLevel(v);
+            idx[o] = order[k].i;
+            er = (v - levels[k]) * strength;
+          } else {
+            const r = work[o * 3], g = work[o * 3 + 1], b = work[o * 3 + 2];
+            const k = nearestColour(r, g, b);
+            idx[o] = k;
+            er = (r - pal[k][0]) * strength; eg = (g - pal[k][1]) * strength; eb = (b - pal[k][2]) * strength;
+          }
+          for (let q = 0; q < K.length; q++) {
+            const nx = x + (rev ? -K[q][0] : K[q][0]), ny = y + K[q][1];
+            if (nx < 0 || nx >= gw || ny >= gh) continue;
+            const no = ny * gw + nx, f = K[q][2];
+            if (!colour) work[no] += er * f;
+            else { work[no * 3] += er * f; work[no * 3 + 1] += eg * f; work[no * 3 + 2] += eb * f; }
+          }
+        }
+        if ((y & 31) === 0) await yld();
+      }
+    }
+    return { type: 'indexed', W, H, gw, gh, ps, idx, palette: pal.map((c) => '#' + ((1 << 24) | (c[0] << 16) | (c[1] << 8) | c[2]).toString(16).slice(1)) };
+  }
+
+  /* ---------- edge ---------- */
+  async function edge(P, p, job, yld) {
+    const { bw, bh, s, W, H } = job;
+    const L = P.luma;
+    const m = new Uint8Array(bw * bh);
+    const at = (x, y) => L[(y < 0 ? 0 : y >= bh ? bh - 1 : y) * bw + (x < 0 ? 0 : x >= bw ? bw - 1 : x)];
+    const th = p.threshold;
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const a = at(x - 1, y - 1), b = at(x, y - 1), c = at(x + 1, y - 1), d = at(x - 1, y), e = at(x, y), f = at(x + 1, y), g = at(x - 1, y + 1), h = at(x, y + 1), i = at(x + 1, y + 1);
+        let mag;
+        if (p.method === 1) mag = Math.abs(8 * e - a - b - c - d - f - g - h - i) / 2;
+        else if (p.method === 2) {
+          const gx = c + f + i - a - d - g, gy = g + h + i - a - b - c;
+          mag = Math.sqrt(gx * gx + gy * gy) / 1.5;
+        } else {
+          const gx = c + 2 * f + i - a - 2 * d - g, gy = g + 2 * h + i - a - 2 * b - c;
+          mag = Math.sqrt(gx * gx + gy * gy) / 2;
+        }
+        m[y * bw + x] = mag >= th ? 1 : 0;
+      }
+      if ((y & 63) === 0) await yld();
+    }
+    let R = Math.floor(((Math.max(1, p.thickness) - 1) / 2) * s + 0.5);
+    let mask = m;
+    if (R > 0) {
+      R = Math.min(R, 200);
+      const tmp = new Uint8Array(bw * bh);
+      for (let y = 0; y < bh; y++) {
+        let last = -1e9;
+        const row = y * bw;
+        // forward-fill distance to last set pixel, then backward
+        const dist = new Int32Array(bw).fill(1e9);
+        for (let x = 0; x < bw; x++) { if (m[row + x]) last = x; dist[x] = x - last; }
+        last = 1e9;
+        for (let x = bw - 1; x >= 0; x--) { if (m[row + x]) last = x; dist[x] = Math.min(dist[x], last - x); }
+        for (let x = 0; x < bw; x++) tmp[row + x] = dist[x] <= R ? 1 : 0;
+      }
+      mask = new Uint8Array(bw * bh);
+      const dist = new Int32Array(bh);
+      for (let x = 0; x < bw; x++) {
+        let last = -1e9;
+        for (let y = 0; y < bh; y++) { if (tmp[y * bw + x]) last = y; dist[y] = y - last; }
+        last = 1e9;
+        for (let y = bh - 1; y >= 0; y--) { if (tmp[y * bw + x]) last = y; dist[y] = Math.min(dist[y], last - y); }
+        for (let y = 0; y < bh; y++) mask[y * bw + x] = dist[y] <= R ? 1 : 0;
+      }
+    }
+    if (p.invert) for (let i = 0; i < mask.length; i++) mask[i] ^= 1;
+    return { type: 'mask', W, H, w: bw, h: bh, mask, ink: p.ink, paper: p.paper, transparent: !!p.transparent };
+  }
+
+  /* ---------- ascii ---------- */
+  async function ascii(P, p, job, yld) {
+    const { W, H, s } = job;
+    const chars = Array.from(p.charset || ' .:-=+*#%@');
+    const cell = Math.max(2, p.cell);
+    const margin = p.border ? cell : 0;
+    const AW = W - margin * 2, AH = H - margin * 2;
+    if (AW < cell || AH < cell) { const e = new Error('Cell size too large for this canvas.'); e.code = 'TOO_MANY'; throw e; }
+    const cols = Math.max(1, Math.round(AW / (cell * 0.6))), rows = Math.max(1, Math.round(AH / cell));
+    if (cols * rows > MAX_SHAPES) throw tooMany(cols * rows);
+    const cellW = AW / cols, cellH = AH / rows;
+    const lines = [];
+    const nC = chars.length;
+    for (let r = 0; r < rows; r++) {
+      let line = '';
+      for (let c = 0; c < cols; c++) {
+        let lum = cellLuma(P, s, margin + (c + 0.5) * cellW, margin + (r + 0.5) * cellH, cellW / 2, cellH / 2, 1, 0, 3);
+        if (p.invert) lum = 1 - lum;
+        const k = clamp(Math.round((1 - lum) * (nC - 1)), 0, nC - 1);
+        line += chars[k];
+      }
+      lines.push(line);
+      if ((r & 15) === 0) await yld();
+    }
+    const lw = Math.max(1, cell / 8);
+    return {
+      type: 'ascii', W, H, lines, cols, rows, x0: margin, y0: margin, cellW, cellH,
+      font: Math.min(cellH, cellW / 0.6), baseline: 0.78,
+      border: p.border ? { x: margin / 2, y: margin / 2, w: W - margin, h: H - margin, lw } : null,
+      ink: p.ink, paper: p.paper, transparent: !!p.transparent,
+    };
+  }
+
+  /* ---------- CRT (CPU path; GL path lives on the main thread) ---------- */
+  async function crtCPU(P, p, job, yld) {
+    const { bw, bh, W, H } = job;
+    const src = P.rgba;
+    const out = new Uint8ClampedArray(bw * bh * 4);
+    let blur = null;
+    if (p.bloom > 0) {
+      blur = new Uint8ClampedArray(src);
+      gaussBlurRGBA(blur, bw, bh, Math.max(0.5, p.bloomRadius * job.s));
+    }
+    await yld();
+    const k = p.curve * 0.18;
+    const seed = job.pre.seed | 0;
+    const sample = (buf, fx, fy, c) => {
+      const x = clamp(fx * bw - 0.5, 0, bw - 1), y = clamp(fy * bh - 0.5, 0, bh - 1);
+      const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(bw - 1, x0 + 1), y1 = Math.min(bh - 1, y0 + 1);
+      const tx = x - x0, ty = y - y0;
+      const a = buf[(y0 * bw + x0) * 4 + c], b = buf[(y0 * bw + x1) * 4 + c], d = buf[(y1 * bw + x0) * 4 + c], e = buf[(y1 * bw + x1) * 4 + c];
+      return (a * (1 - tx) + b * tx) * (1 - ty) + (d * (1 - tx) + e * tx) * ty;
+    };
+    const centers = [1 / 6, 0.5, 5 / 6];
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const ux = (x + 0.5) / bw, uy = (y + 0.5) / bh;
+        const cx = ux * 2 - 1, cy = uy * 2 - 1;
+        const q = 1 + k * (cx * cx + cy * cy);
+        const sx = cx * q, sy = cy * q;
+        const o = (y * bw + x) * 4;
+        if (Math.abs(sx) > 1 || Math.abs(sy) > 1) { out[o] = 0; out[o + 1] = 0; out[o + 2] = 0; out[o + 3] = 255; continue; }
+        const fx = sx * 0.5 + 0.5, fy = sy * 0.5 + 0.5;
+        const xf = ux * W, yf = uy * H;
+        const scan = 1 - p.scan * (0.5 - 0.5 * Math.cos((2 * Math.PI * yf) / Math.max(1, p.scanPitch)));
+        const nz = (hash2(Math.floor(xf), Math.floor(yf), seed) - 0.5) * p.noise * 0.4;
+        const vg = 1 - p.vignette * smooth(0.3, 1.4, Math.hypot(cx, cy));
+        const phase = xf / Math.max(1, p.maskPitch);
+        for (let c = 0; c < 3; c++) {
+          let v = sample(src, fx, fy, c) / 255;
+          if (blur) v += p.bloom * 0.6 * (sample(blur, fx, fy, c) / 255);
+          let dist = Math.abs((((phase - centers[c]) % 1) + 1.5) % 1 - 0.5);
+          const bump = clamp(1 - dist * 3, 0, 1);
+          v *= 1 - p.mask + p.mask * bump * 1.8;
+          v = (v * scan + nz) * vg;
+          out[o + c] = v * 255;
+        }
+        out[o + 3] = 255;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return { type: 'raster', W, H, w: bw, h: bh, pixels: out };
+  }
+  function smooth(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+
+
+  /* ---------- shared helpers for raster effects ---------- */
+  function bilin(px, bw, bh, x, y, o) {
+    x = clamp(x - 0.5, 0, bw - 1); y = clamp(y - 0.5, 0, bh - 1);
+    const x0 = x | 0, y0 = y | 0, x1 = x0 + 1 < bw ? x0 + 1 : x0, y1 = y0 + 1 < bh ? y0 + 1 : y0, tx = x - x0, ty = y - y0;
+    const a = (y0 * bw + x0) * 4, b = (y0 * bw + x1) * 4, c = (y1 * bw + x0) * 4, d = (y1 * bw + x1) * 4;
+    for (let k = 0; k < 3; k++) o[k] = (px[a + k] * (1 - tx) + px[b + k] * tx) * (1 - ty) + (px[c + k] * (1 - tx) + px[d + k] * tx) * ty;
+  }
+  function rasterOut(job, out, transparent) { return { type: 'raster', W: job.W, H: job.H, w: job.bw, h: job.bh, pixels: out, transparent: !!transparent }; }
+  function lumaBlurred(P, bw, bh, sigma) {
+    const g = new Uint8ClampedArray(bw * bh * 4);
+    for (let i = 0; i < bw * bh; i++) { const v = P.luma[i] * 255; g[i * 4] = v; g[i * 4 + 1] = v; g[i * 4 + 2] = v; g[i * 4 + 3] = 255; }
+    gaussBlurRGBA(g, bw, bh, sigma);
+    const m = new Float32Array(bw * bh);
+    for (let i = 0; i < m.length; i++) m[i] = g[i * 4] / 255;
+    return m;
+  }
+  const frac = (v) => v - Math.floor(v);
+  const mixc = (a, b, t) => a + (b - a) * t;
+  function stopsAt(cols, t) {
+    const n = cols.length - 1;
+    t = clamp(t, 0, 1) * n;
+    const i = Math.min(n - 1, Math.floor(t)), f = t - i;
+    return [mixc(cols[i][0], cols[i + 1][0], f), mixc(cols[i][1], cols[i + 1][1], f), mixc(cols[i][2], cols[i + 1][2], f)];
+  }
+  function paletteCols(p) { const n = clamp(Math.round(p.count), 2, 8); const c = []; for (let i = 0; i < n; i++) c.push(hexToRgb(p.colors[i])); return c; }
+
+  /* ---------- patterns ---------- */
+  async function patterns(P, p, job, yld) {
+    const { bw, bh, s } = job;
+    const out = new Uint8ClampedArray(bw * bh * 4);
+    const period = Math.max(1.5, p.cell * s), ang = (p.angle * Math.PI) / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+    const ink = hexToRgb(p.ink), paper = hexToRgb(p.paper), cx = bw / 2, cy = bh / 2;
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        let d = 1 - P.luma[y * bw + x];
+        if (p.invert) d = 1 - d;
+        d = clamp((d - 0.5) * p.contrast + 0.5, 0, 1);
+        const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+        const u = (dx * ca + dy * sa) / period, v = (-dx * sa + dy * ca) / period;
+        const fu = frac(u), fv = frac(v);
+        let on;
+        switch (p.pattern) {
+          case 0: on = Math.abs(fu - 0.5) * 2 < d; break;
+          case 1: on = Math.abs(fu - 0.5) * 2 < clamp(d * 1.6, 0, 1) || (d > 0.5 && Math.abs(fv - 0.5) * 2 < clamp((d - 0.5) * 2, 0, 1)); break;
+          case 2: on = Math.hypot(fu - 0.5, fv - 0.5) < Math.sqrt(d) * 0.7071; break;
+          case 3: on = d > (((Math.floor(u) + Math.floor(v)) & 1) ? 0.62 : 0.3); break;
+          case 4: { const q = frac(u + 0.3 * Math.sin(v * 6.2832)); on = Math.abs(q - 0.5) * 2 < d; break; }
+          default: { const q = frac(Math.hypot(dx, dy) / period); on = Math.abs(q - 0.5) * 2 < d; }
+        }
+        const o = (y * bw + x) * 4, c = on ? ink : paper;
+        out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; out[o + 3] = on || !p.transparent ? 255 : 0;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return rasterOut(job, out, p.transparent);
+  }
+
+  /* ---------- distort ---------- */
+  async function distort(P, p, job, yld) {
+    const { bw, bh, s } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4), o3 = [0, 0, 0];
+    const lam = Math.max(2, p.scale * s), ph = (p.phase * Math.PI) / 180, ang = (p.angle * Math.PI) / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+    const cx = (bw * p.cx) / 100, cy = (bh * p.cy) / 100, amt = p.amount * 0.5 * s;
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+        let sx = x + 0.5, sy = y + 0.5;
+        const r = Math.hypot(dx, dy);
+        if (p.type === 0) {
+          const a = dx * ca + dy * sa;
+          const sh = amt * Math.sin((6.2832 * a) / lam + ph);
+          sx += -sa * sh; sy += ca * sh;
+        } else if (p.type === 1) {
+          if (r > 1e-6) { const sh = amt * Math.sin((6.2832 * r) / lam + ph); sx += (dx / r) * sh; sy += (dy / r) * sh; }
+        } else if (p.type === 2) {
+          const k = Math.exp(-Math.pow(r / lam, 2)), th = p.amount * 0.06 * k;
+          const c = Math.cos(th), sn = Math.sin(th);
+          sx = cx + dx * c - dy * sn; sy = cy + dx * sn + dy * c;
+        } else if (r > 1e-6) {
+          const f = r / lam;
+          if (f < 1) { const nr = lam * Math.pow(f, 1 + p.amount / 50); sx = cx + (dx / r) * nr; sy = cy + (dy / r) * nr; }
+        }
+        bilin(px, bw, bh, sx, sy, o3);
+        const o = (y * bw + x) * 4; out[o] = o3[0]; out[o + 1] = o3[1]; out[o + 2] = o3[2]; out[o + 3] = 255;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+  /* ---------- displace ---------- */
+  function vnoise(x, y, seed) {
+    const x0 = Math.floor(x), y0 = Math.floor(y), tx = x - x0, ty = y - y0;
+    const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+    const a = hash2(x0, y0, seed), b = hash2(x0 + 1, y0, seed), c = hash2(x0, y0 + 1, seed), d = hash2(x0 + 1, y0 + 1, seed);
+    return mixc(mixc(a, b, sx), mixc(c, d, sx), sy);
+  }
+  async function displace(P, p, job, yld) {
+    const { bw, bh, s } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4), o3 = [0, 0, 0];
+    const ang = (p.angle * Math.PI) / 180, ca = Math.cos(ang), sa = Math.sin(ang), amt = p.amount * s, split = p.split * s;
+    const seed = job.pre.seed | 0;
+    let map = null;
+    if (p.source === 0) map = lumaBlurred(P, bw, bh, p.smooth * s);
+    const ns = Math.max(2, p.noiseScale * s);
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const m = map ? map[y * bw + x] : 0.65 * vnoise(x / ns, y / ns, seed) + 0.35 * vnoise((2 * x) / ns, (2 * y) / ns, seed + 5);
+        const off = (m - 0.5) * 2 * amt;
+        const bx = x + 0.5 + off * ca, by = y + 0.5 + off * sa;
+        const o = (y * bw + x) * 4;
+        if (split > 0) {
+          bilin(px, bw, bh, bx + split * ca, by + split * sa, o3); out[o] = o3[0];
+          bilin(px, bw, bh, bx, by, o3); out[o + 1] = o3[1];
+          bilin(px, bw, bh, bx - split * ca, by - split * sa, o3); out[o + 2] = o3[2];
+        } else { bilin(px, bw, bh, bx, by, o3); out[o] = o3[0]; out[o + 1] = o3[1]; out[o + 2] = o3[2]; }
+        out[o + 3] = 255;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+  /* ---------- bevel ---------- */
+  async function bevel(P, p, job, yld) {
+    const { bw, bh, s } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4);
+    const h = lumaBlurred(P, bw, bh, p.soft * s);
+    const la = (p.light * Math.PI) / 180, el = (clamp(p.elevation, 5, 85) * Math.PI) / 180;
+    const Lx = Math.cos(la) * Math.cos(el), Ly = Math.sin(la) * Math.cos(el), Lz = Math.sin(el);
+    const k = p.depth * 6 * (p.invert ? -1 : 1);
+    const at = (x, y) => h[(y < 0 ? 0 : y >= bh ? bh - 1 : y) * bw + (x < 0 ? 0 : x >= bw ? bw - 1 : x)];
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const gx = ((at(x + 1, y) - at(x - 1, y)) * 0.5 * k) / s, gy = ((at(x, y + 1) - at(x, y - 1)) * 0.5 * k) / s;
+        const inv = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+        const dot = (-gx * Lx - gy * Ly + Lz) * inv;
+        const g = clamp(0.5 + (dot - Lz) * p.shine, 0, 1);
+        const o = (y * bw + x) * 4;
+        for (let c = 0; c < 3; c++) out[o + c] = mixc(g * 255, clamp(px[o + c] * g * 2, 0, 255), p.mix);
+        out[o + 3] = 255;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+  /* ---------- recolor ---------- */
+  async function recolor(P, p, job, yld) {
+    const { bw, bh } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4), cols = paletteCols(p);
+    const steps = Math.round(p.steps);
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const i = y * bw + x;
+        let l = clamp((P.luma[i] - 0.5) * p.contrast + 0.5, 0, 1);
+        if (p.invert) l = 1 - l;
+        if (steps >= 2) l = Math.min(steps - 1, Math.floor(l * steps)) / (steps - 1);
+        const c = stopsAt(cols, l), o = i * 4;
+        out[o] = mixc(c[0], px[o], p.mix); out[o + 1] = mixc(c[1], px[o + 1], p.mix); out[o + 2] = mixc(c[2], px[o + 2], p.mix); out[o + 3] = 255;
+      }
+      if ((y & 63) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+  /* ---------- scatter ---------- */
+  async function scatter(P, p, job, yld) {
+    const { bw, bh, s } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4);
+    const blk = Math.max(1, Math.round(p.block * s)), r = p.radius * s, seed = job.pre.seed | 0;
+    const ba = (p.biasAngle * Math.PI) / 180, bx = Math.cos(ba) * p.bias * r, by = Math.sin(ba) * p.bias * r;
+    for (let y = 0; y < bh; y++) {
+      const gy = Math.floor(y / blk);
+      for (let x = 0; x < bw; x++) {
+        const gx = Math.floor(x / blk), o = (y * bw + x) * 4;
+        let sx = x, sy = y;
+        if (hash2(gx, gy, seed + 3) <= p.density) {
+          const a = hash2(gx, gy, seed + 1) * 6.2832, d = Math.sqrt(hash2(gx, gy, seed + 2)) * r;
+          sx = clamp(Math.round(x + Math.cos(a) * d + bx), 0, bw - 1); sy = clamp(Math.round(y + Math.sin(a) * d + by), 0, bh - 1);
+        }
+        const q = (sy * bw + sx) * 4;
+        out[o] = px[q]; out[o + 1] = px[q + 1]; out[o + 2] = px[q + 2]; out[o + 3] = 255;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+  /* ---------- cellular automata ---------- */
+  const CA_RULES = [[[3], [2, 3]], [[3, 6], [2, 3]], [[3, 6, 7, 8], [3, 4, 6, 7, 8]], [[2], []], [[3], [1, 2, 3, 4, 5]]];
+  async function cellular(P, p, job, yld) {
+    const { W, H, s, bw, bh } = job;
+    let ps = Math.max(1, Math.round(p.cell));
+    let gw = Math.ceil(W / ps), gh = Math.ceil(H / ps);
+    if (job.draft) { const f = Math.ceil(Math.sqrt((gw * gh) / 160000)); if (f > 1) { ps *= f; gw = Math.ceil(W / ps); gh = Math.ceil(H / ps); } }
+    const gens = clamp(Math.round(p.gens), 0, 100000);
+    if (gw * gh * Math.max(1, gens) > 6e8) { const e = new Error('Too many cell updates (' + gw + '×' + gh + ' cells × ' + gens + ' generations). Raise the cell size or lower the generations.'); e.code = 'TOO_MANY'; throw e; }
+    const src = downsampleGrid(P.luma, 1, bw, bh, gw, gh, ps, s);
+    let cur = new Uint8Array(gw * gh), nxt = new Uint8Array(gw * gh);
+    for (let i = 0; i < cur.length; i++) { const dark = src[i] < p.threshold; cur[i] = (p.invert ? !dark : dark) ? 1 : 0; }
+    const B = new Uint8Array(9), Sv = new Uint8Array(9), rule = CA_RULES[clamp(p.rule, 0, 4)];
+    rule[0].forEach((n) => (B[n] = 1)); rule[1].forEach((n) => (Sv[n] = 1));
+    const wrap = !!p.wrap;
+    for (let g = 0; g < gens; g++) {
+      for (let y = 0; y < gh; y++) {
+        for (let x = 0; x < gw; x++) {
+          let n = 0;
+          for (let dy = -1; dy <= 1; dy++) {
+            let yy = y + dy;
+            if (yy < 0 || yy >= gh) { if (!wrap) continue; yy = (yy + gh) % gh; }
+            for (let dx = -1; dx <= 1; dx++) {
+              if (!dx && !dy) continue;
+              let xx = x + dx;
+              if (xx < 0 || xx >= gw) { if (!wrap) continue; xx = (xx + gw) % gw; }
+              n += cur[yy * gw + xx];
+            }
+          }
+          const i = y * gw + x;
+          nxt[i] = cur[i] ? Sv[n] : B[n];
+        }
+      }
+      const t = cur; cur = nxt; nxt = t;
+      await yld();
+    }
+    return { type: 'indexed', W, H, gw, gh, ps, idx: cur, palette: [p.paper, p.ink] };
+  }
+
+  /* ---------- gradients ---------- */
+  async function gradients(P, p, job, yld) {
+    const { bw, bh } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4), cols = paletteCols(p);
+    const ang = (p.angle * Math.PI) / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+    const cx = (bw * p.cx) / 100, cy = (bh * p.cy) / 100, size = Math.max(1, p.size) / 100;
+    const E = (Math.abs(bw * ca) + Math.abs(bh * sa)) / 2, R = (Math.hypot(bw, bh) / 2) * size;
+    const rep = Math.max(1, p.repeat), steps = Math.round(p.steps), op = clamp(p.opacity, 0, 1);
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+        let t;
+        if (p.type === 0) t = 0.5 + (dx * ca + dy * sa) / (2 * E * size);
+        else if (p.type === 1) t = Math.hypot(dx, dy) / R;
+        else t = frac((Math.atan2(dy, dx) - ang) / 6.2832);
+        if (rep > 1 || p.mirror) { t = frac(t * rep); if (p.mirror) t = t < 0.5 ? t * 2 : 2 - 2 * t; }
+        t = clamp(t, 0, 1);
+        if (steps >= 2) t = Math.min(steps - 1, Math.floor(t * steps)) / (steps - 1);
+        const g = stopsAt(cols, t), o = (y * bw + x) * 4;
+        for (let c = 0; c < 3; c++) {
+          const a = px[o + c] / 255, b = g[c] / 255;
+          let r;
+          switch (p.blend) {
+            case 1: r = a * b; break;
+            case 2: r = 1 - (1 - a) * (1 - b); break;
+            case 3: r = a < 0.5 ? 2 * a * b : 1 - 2 * (1 - a) * (1 - b); break;
+            case 4: r = Math.abs(a - b); break;
+            default: r = b;
+          }
+          out[o + c] = mixc(a, r, op) * 255;
+        }
+        out[o + 3] = 255;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+  /* ---------- animate: slide ---------- */
+  async function slide(P, p, job, yld) {
+    const { bw, bh, s } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4);
+    const t = (p.time || 0), vert = p.dir === 1, bands = Math.max(1, Math.round(p.bands));
+    const along = vert ? bh : bw, across = vert ? bw : bh, vari = Math.max(0, Math.round(p.variety));
+    const shift = new Int32Array(bands);
+    for (let i = 0; i < bands; i++) {
+      const m = 1 + ((i * 7) % (vari + 1)), sg = p.alternate && (i & 1) ? -1 : 1;
+      const v = p.mode === 0 ? sg * m * t * along : p.amount * s * Math.sin(6.2832 * (t * m + (i * p.phase) / (bands * 100)));
+      shift[i] = Math.round(v);
+    }
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const bi = Math.min(bands - 1, Math.floor(((vert ? x : y) / across) * bands));
+        const a = vert ? y : x;
+        const sa2 = (((a - shift[bi]) % along) + along) % along;
+        const q = vert ? (sa2 * bw + x) * 4 : (y * bw + sa2) * 4, o = (y * bw + x) * 4;
+        out[o] = px[q]; out[o + 1] = px[q + 1]; out[o + 2] = px[q + 2]; out[o + 3] = 255;
+      }
+      if ((y & 31) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+  /* ---------- animate: stack ---------- */
+  async function stack(P, p, job, yld) {
+    const { bw, bh, s } = job;
+    const px = P.rgba, out = new Uint8ClampedArray(bw * bh * 4), o3 = [0, 0, 0];
+    const n = clamp(Math.round(p.layers), 1, 64), t = (p.time || 0);
+    const bg = hexToRgb(p.paper), cx = bw / 2, cy = bh / 2;
+    const L = [];
+    for (let k = 0; k < n; k++) {
+      const sc = Math.pow(Math.max(0.01, 1 - p.shrink / 100), k);
+      const th = ((k * p.twist + 360 * p.spin * t) * Math.PI) / 180;
+      L.push({ inv: 1 / sc, c: Math.cos(th), s: Math.sin(th), ox: k * p.offX * s, oy: k * p.offY * s, a: n > 1 ? 1 - (p.fade * (n - 1 - k)) / (n - 1) * (1) : 1 });
+    }
+    // layer 0 is the largest (bottom); later layers are smaller and on top
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        let r = bg[0], g = bg[1], b = bg[2];
+        for (let k = 0; k < n; k++) {
+          const l = L[k];
+          const dx = x + 0.5 - cx - l.ox, dy = y + 0.5 - cy - l.oy;
+          const u = (dx * l.c + dy * l.s) * l.inv + cx, v = (-dx * l.s + dy * l.c) * l.inv + cy;
+          if (u < 0 || v < 0 || u >= bw || v >= bh) continue;
+          bilin(px, bw, bh, u, v, o3);
+          const a = clamp(l.a, 0, 1);
+          r = mixc(r, o3[0], a); g = mixc(g, o3[1], a); b = mixc(b, o3[2], a);
+        }
+        const o = (y * bw + x) * 4; out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255;
+      }
+      if ((y & 15) === 0) await yld();
+    }
+    return rasterOut(job, out);
+  }
+
+const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 10001 10001 11110 10001 10001 11110", "C": "01110 10001 10000 10000 10000 10001 01110", "D": "11110 10001 10001 10001 10001 10001 11110", "E": "11111 10000 10000 11110 10000 10000 11111", "F": "11111 10000 10000 11110 10000 10000 10000", "G": "01110 10001 10000 10111 10001 10001 01111", "H": "10001 10001 10001 11111 10001 10001 10001", "I": "01110 00100 00100 00100 00100 00100 01110", "J": "00111 00010 00010 00010 00010 10010 01100", "K": "10001 10010 10100 11000 10100 10010 10001", "L": "10000 10000 10000 10000 10000 10000 11111", "M": "10001 11011 10101 10101 10001 10001 10001", "N": "10001 11001 10101 10011 10001 10001 10001", "O": "01110 10001 10001 10001 10001 10001 01110", "P": "11110 10001 10001 11110 10000 10000 10000", "Q": "01110 10001 10001 10001 10101 10010 01101", "R": "11110 10001 10001 11110 10100 10010 10001", "S": "01111 10000 10000 01110 00001 00001 11110", "T": "11111 00100 00100 00100 00100 00100 00100", "U": "10001 10001 10001 10001 10001 10001 01110", "V": "10001 10001 10001 10001 10001 01010 00100", "W": "10001 10001 10001 10101 10101 11011 10001", "X": "10001 10001 01010 00100 01010 10001 10001", "Y": "10001 10001 01010 00100 00100 00100 00100", "Z": "11111 00001 00010 00100 01000 10000 11111", "0": "01110 10001 10011 10101 11001 10001 01110", "1": "00100 01100 00100 00100 00100 00100 01110", "2": "01110 10001 00001 00010 00100 01000 11111", "3": "11110 00001 00001 01110 00001 00001 11110", "4": "00010 00110 01010 10010 11111 00010 00010", "5": "11111 10000 11110 00001 00001 10001 01110", "6": "00110 01000 10000 11110 10001 10001 01110", "7": "11111 00001 00010 00100 01000 01000 01000", "8": "01110 10001 10001 01110 10001 10001 01110", "9": "01110 10001 10001 01111 00001 00010 01100", ".": "00000 00000 00000 00000 00000 01100 01100", ",": "00000 00000 00000 00000 01100 00100 01000", "!": "00100 00100 00100 00100 00100 00000 00100", "?": "01110 10001 00001 00010 00100 00000 00100", "-": "00000 00000 00000 11111 00000 00000 00000", ":": "00000 01100 01100 00000 01100 01100 00000", "'": "00100 00100 01000 00000 00000 00000 00000", "+": "00000 00100 00100 11111 00100 00100 00000", "/": "00001 00001 00010 00100 01000 10000 10000", "&": "01100 10010 10100 01000 10101 10010 01101", "@": "01110 10001 10111 10101 10111 10000 01110", "#": "01010 01010 11111 01010 11111 01010 01010", "*": "00000 10101 01110 11111 01110 10101 00000", "=": "00000 00000 11111 00000 11111 00000 00000", "_": "00000 00000 00000 00000 00000 00000 11111", "(": "00010 00100 01000 01000 01000 00100 00010", ")": "01000 00100 00010 00010 00010 00100 01000", "%": "11001 11010 00010 00100 01000 01011 10011", " ": "00000 00000 00000 00000 00000 00000 00000"};
+
+  /* ---------- liquid type ---------- */
+  async function liquid(P, p, job, yld) {
+    const { W, H } = job;
+    const lines = String(p.text).toUpperCase().split('|').slice(0, 8);
+    const fd = p.fontData || {};
+    const glyph = (ch) => (fd[ch] ? fd[ch] : (LIQ_FONT[ch] || LIQ_FONT['?']).split(' '));
+    const sp = Math.round(p.spacing), lead = Math.round(p.leading);
+    // layout in cell units
+    const widths = lines.map((ln) => { let w = 0; for (const ch of ln) w += 5 + sp; return Math.max(0, w - sp); });
+    const gw = Math.max(1, Math.max.apply(null, widths)), gh = lines.length * 7 + (lines.length - 1) * lead;
+    const margin = p.margin / 100;
+    let cell = p.fit ? Math.min((W * (1 - 2 * margin)) / gw, (H * (1 - 2 * margin)) / gh) : p.size;
+    cell = Math.max(2, cell);
+    if (gw * gh > 40000) { const e = new Error('Too many characters for this effect.'); e.code = 'TOO_MANY'; throw e; }
+    const oy = (H - gh * cell) / 2;
+    const rows = [];
+    lines.forEach((ln, li) => {
+      const w = widths[li];
+      const ox = p.align === 0 ? W * margin : p.align === 2 ? W - W * margin - w * cell : (W - w * cell) / 2;
+      rows.push({ ox, li });
+    });
+    // gather cells per line with absolute positions
+    const cells = new Map();
+    const placed = [];
+    lines.forEach((ln, li) => {
+      const ox = rows[li].ox; let cx = 0;
+      for (const ch of ln) {
+        const g = glyph(ch);
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) if (g[r][c] === '1') {
+          const ix = cx + c, iy = li * (7 + lead) + r;
+          placed.push({ ix, iy, li, x: ox + ix * cell, y: oy + iy * cell });
+          cells.set(li + ':' + ix + ':' + iy, 1);
+        }
+        cx += 5 + sp;
+      }
+    });
+    const has = (li, ix, iy) => cells.has(li + ':' + ix + ':' + iy);
+    const f = (v) => Math.round(v * 100) / 100;
+    const R = clamp(p.round, 0, 1) * cell / 2, gap = clamp(p.gap, 0, 0.45) * cell, fil = clamp(p.liquid, 0, 1) * cell / 2;
+    const liquidOn = p.liquid > 0;
+    let d = '';
+    const empties = new Map();
+    for (const c of placed) {
+      const L = has(c.li, c.ix - 1, c.iy), Rr = has(c.li, c.ix + 1, c.iy), T = has(c.li, c.ix, c.iy - 1), B = has(c.li, c.ix, c.iy + 1);
+      const gl = liquidOn && L ? 0 : gap / 2, gr = liquidOn && Rr ? 0 : gap / 2, gt = liquidOn && T ? 0 : gap / 2, gb = liquidOn && B ? 0 : gap / 2;
+      const x0 = c.x + gl, x1 = c.x + cell - gr, y0 = c.y + gt, y1 = c.y + cell - gb;
+      const rr = (a, b) => (liquidOn ? (a || b ? 0 : R) : R);
+      const tl = rr(L, T), tr = rr(Rr, T), br = rr(Rr, B), bl = rr(L, B);
+      d += 'M' + f(x0 + tl) + ' ' + f(y0) + 'H' + f(x1 - tr) + (tr ? 'A' + f(tr) + ' ' + f(tr) + ' 0 0 1 ' + f(x1) + ' ' + f(y0 + tr) : '') +
+        'V' + f(y1 - br) + (br ? 'A' + f(br) + ' ' + f(br) + ' 0 0 1 ' + f(x1 - br) + ' ' + f(y1) : '') +
+        'H' + f(x0 + bl) + (bl ? 'A' + f(bl) + ' ' + f(bl) + ' 0 0 1 ' + f(x0) + ' ' + f(y1 - bl) : '') +
+        'V' + f(y0 + tl) + (tl ? 'A' + f(tl) + ' ' + f(tl) + ' 0 0 1 ' + f(x0 + tl) + ' ' + f(y0) : '') + 'Z';
+      if (liquidOn && fil > 0.01) {
+        // concave fillets in the corners of empty neighbours, where an inside corner would otherwise be sharp
+        const diag = (a, b) => has(c.li, c.ix + a, c.iy + b);
+        const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+        for (const [dx, dy] of corners) {
+          // this cell lit, side neighbours: (dx,0) lit, (0,dy) lit, diagonal empty -> inside corner at the shared vertex
+          if (has(c.li, c.ix + dx, c.iy) && has(c.li, c.ix, c.iy + dy) && !diag(dx, dy)) {
+            const px = c.x + (dx > 0 ? cell : 0), py = c.y + (dy > 0 ? cell : 0);
+            // fillet occupies the empty diagonal cell's corner at (px,py): square [px, px+dx*fil] x [py, py+dy*fil] minus disc
+            const ex = px + dx * fil, ey = py + dy * fil;
+            d += 'M' + f(px) + ' ' + f(py) + 'L' + f(ex) + ' ' + f(py) + 'A' + f(fil) + ' ' + f(fil) + ' 0 0 ' + (dx * dy > 0 ? 0 : 1) + ' ' + f(px) + ' ' + f(ey) + 'Z';
+          }
+        }
+      }
+      if ((placed.length > 4000) && (placed.indexOf(c) & 511) === 0) await yld();
+    }
+    return { type: 'paths', W, H, d, ink: p.ink, paper: p.paper, transparent: !!p.transparent, fillImage: !!p.imageFill, count: placed.length };
+  }
+
+  async function runJob(job) {
+    const yld = makeYielder(job);
+    await yld();
+    const P = await preprocess(job, yld);
+    const p = job.params;
+    switch (job.effect) {
+      case 'stipple': return stipple(P, p, job, yld);
+      case 'dots': return dots(P, p, job, yld);
+      case 'dither': return dither(P, p, job, yld);
+      case 'edge': return edge(P, p, job, yld);
+      case 'ascii': return ascii(P, p, job, yld);
+      case 'patterns': return patterns(P, p, job, yld);
+      case 'distort': return distort(P, p, job, yld);
+      case 'displace': return displace(P, p, job, yld);
+      case 'bevel': return bevel(P, p, job, yld);
+      case 'recolor': return recolor(P, p, job, yld);
+      case 'scatter': return scatter(P, p, job, yld);
+      case 'cellular': return cellular(P, p, job, yld);
+      case 'gradients': return gradients(P, p, job, yld);
+      case 'liquid': case 'pixel': return liquid(P, p, job, yld);
+      case 'slide': return slide(P, p, job, yld);
+      case 'stack': return stack(P, p, job, yld);
+      case 'crt':
+        if (job.wantPre) return { type: 'pre', W: job.W, H: job.H, w: P.bw, h: P.bh, pixels: P.rgba };
+        return crtCPU(P, p, job, yld);
+      default: throw new Error('Unknown effect ' + job.effect);
+    }
+  }
+  function transferList(r) {
+    const t = [];
+    for (const k of ['pts', 'items', 'idx', 'mask', 'pixels']) if (r[k] && r[k].buffer) t.push(r[k].buffer);
+    return t;
+  }
+
+  let latest = 0, current = null, chain = Promise.resolve();
+  function handle(m, post) {
+    if (m.type === 'cancel') {
+      if (current && current.id <= m.id) current.cancelled = true;
+      latest = Math.max(latest, m.id);
+      return;
+    }
+    if (m.type !== 'job') return;
+    latest = Math.max(latest, m.id);
+    if (current) current.cancelled = true;
+    chain = chain.then(async () => {
+      if (m.id < latest) { post({ type: 'stale', id: m.id }); return; }
+      current = m;
+      const t0 = performance.now();
+      try {
+        const res = await runJob(m);
+        res.ms = performance.now() - t0;
+        post({ type: 'done', id: m.id, result: res }, transferList(res));
+      } catch (e) {
+        if (e === CANCEL) post({ type: 'stale', id: m.id });
+        else post({ type: 'error', id: m.id, message: String((e && e.message) || e), code: e && e.code });
+      } finally {
+        current = null;
+      }
+    });
+  }
+  return { handle, hash2, hexToRgb, LIQ_FONT };
+}
+
+/* moirebench app: UI, state, rendering, export. No network access of any kind. */
+(function () {
+  'use strict';
+  const VERSION = '1.4.0';
+  const SCHEMA = 1;
+  const STORE_KEY = 'moirebench.v1';
+  const THEME_KEY = 'moirebench.theme';
+  const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace";
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+  const MOD = isMac ? '⌘' : 'Ctrl+';
+
+  /* ================= effect definitions ================= */
+  const BIG = 1e7;
+  const PRE_CONTROLS = [
+    { key: 'blur', type: 'num', label: 'Blur (px)', min: 0, max: 20, step: 0.1, def: 0, hard: [0, 500] },
+    { key: 'grain', type: 'num', label: 'Grain', min: 0, max: 1, step: 0.01, def: 0, hard: [0, 10] },
+    { key: 'seed', type: 'num', label: 'Grain seed', min: 0, max: 9999, step: 1, int: true, def: 1, hard: [0, 2147483647] },
+    { key: 'gamma', type: 'num', label: 'Gamma', min: 0.2, max: 3, step: 0.01, def: 1, hard: [0.05, 20] },
+    { key: 'black', type: 'num', label: 'Black point', min: 0, max: 1, step: 0.01, def: 0, hard: [-10, 10] },
+    { key: 'white', type: 'num', label: 'White point', min: 0, max: 1, step: 0.01, def: 1, hard: [-10, 10] },
+  ];
+  const INK = { key: 'ink', type: 'color', label: 'Ink', def: '#16161a' };
+  const PAPER = { key: 'paper', type: 'color', label: 'Paper', def: '#f4f2ec' };
+  const TRANSP = { key: 'transparent', type: 'bool', label: 'Transparent paper', def: false };
+  const GRID = { key: 'grid', type: 'select', label: 'Grid type', def: 0, options: [[0, 'Regular'], [1, 'Offset (benday)']] };
+  const ANGLE = { key: 'angle', type: 'num', label: 'Grid angle (°)', min: -90, max: 90, step: 1, def: 0, hard: [-BIG, BIG] };
+  const PALETTE_DEFAULT = ['#16161a', '#f4f2ec', '#d4351c', '#2b59c3', '#e3b505', '#1b998b', '#8d5a97', '#ffffff'];
+
+  let PIXEL_ENTRY = null;
+  const EFFECTS = [
+    {
+      id: 'stipple', route: 'stippling', name: 'Stippling', vector: true,
+      controls: [
+        { key: 'threshold', type: 'num', label: 'Threshold', min: 0, max: 1, step: 0.01, def: 0.95, hard: [-100, 100] },
+        { key: 'invert', type: 'bool', label: 'Invert brightness', def: false },
+        GRID,
+        Object.assign({}, ANGLE),
+        { key: 'nx', type: 'num', label: 'X cells', min: 4, max: 200, step: 1, int: true, def: 90, hard: [1, 100000] },
+        { key: 'shape', type: 'select', label: 'Mark shape', def: 0, options: [[0, 'Vertical bars (full cell height)'], [1, 'Scaled rectangles']] },
+        { key: 'square', type: 'bool', label: 'Square cells (Y follows X)', def: false },
+        { key: 'ny', type: 'num', label: 'Y cells', min: 4, max: 200, step: 1, int: true, def: 60, hard: [1, 100000], showIf: (p) => !p.square },
+        { key: 'minW', type: 'num', label: 'Min mark width (% of cell)', min: 0, max: 100, step: 1, def: 8, hard: [0, 1000] },
+        { key: 'maxW', type: 'num', label: 'Max mark width (% of cell)', min: 0, max: 100, step: 1, def: 100, hard: [0, 1000] },
+        INK, PAPER, TRANSP,
+      ],
+      warn: (p, W, H) => {
+        const ny = p.square ? p.nx * H / W : p.ny;
+        return p.nx * ny > 250000 ? 'Over 250k cells: preview may be slow.' : '';
+      },
+    },
+    {
+      id: 'dots', route: 'dots', name: 'Dots (halftone)', vector: true,
+      controls: [
+        { key: 'threshold', type: 'num', label: 'Threshold', min: 0, max: 1, step: 0.01, def: 1, hard: [-100, 100] },
+        { key: 'invert', type: 'bool', label: 'Invert brightness', def: false },
+        GRID,
+        Object.assign({}, ANGLE, { min: -90, max: 90, def: 45 }),
+        { key: 'step', type: 'num', label: 'Step size (px)', min: 3, max: 60, step: 0.5, def: 12, hard: [0.5, 100000] },
+        { key: 'minSize', type: 'num', label: 'Min dot size (% of step)', min: 0, max: 100, step: 1, def: 8, hard: [0, 1000] },
+        { key: 'maxSize', type: 'num', label: 'Max dot size (% of step)', min: 0, max: 120, step: 1, def: 95, hard: [0, 1000] },
+        { key: 'radius', type: 'num', label: 'Corner radius (0 square, 100 circle)', min: 0, max: 100, step: 1, def: 100, hard: [0, 100] },
+        { key: 'noise', type: 'num', label: 'Noise', min: 0, max: 1, step: 0.01, def: 0, hard: [0, 10] },
+        INK, PAPER, TRANSP,
+      ],
+      warn: (p, W, H) => (W * H) / (p.step * p.step) > 400000 ? 'Over 400k dots: preview may be slow.' : '',
+    },
+    {
+      id: 'dither', route: 'dithering', name: 'Dithering', vector: true,
+      controls: [
+        { key: 'algo', type: 'select', label: 'Algorithm', def: 0, options: [[0, 'Floyd–Steinberg'], [1, 'Atkinson'], [2, 'Ordered (Bayer)'], [3, 'Sierra Lite']] },
+        { key: 'bayer', type: 'select', label: 'Bayer matrix', def: 1, options: [[0, '2×2'], [1, '4×4'], [2, '8×8']], showIf: (p) => p.algo === 2 },
+        { key: 'pixel', type: 'num', label: 'Pixel size (px)', min: 1, max: 16, step: 1, int: true, def: 3, hard: [1, 512] },
+        { key: 'mode', type: 'select', label: 'Colour mode', def: 0, options: [[0, 'Luma (map brightness to palette)'], [1, 'Colour (nearest RGB)']] },
+        { key: 'count', type: 'num', label: 'Palette colours', min: 2, max: 8, step: 1, int: true, def: 2, hard: [2, 8] },
+        { key: 'colors', type: 'palette', label: 'Palette' },
+        { key: 'strength', type: 'num', label: 'Diffusion strength', min: 0, max: 1, step: 0.01, def: 1, hard: [0, 4], showIf: (p) => p.algo !== 2 },
+        { key: 'serpentine', type: 'bool', label: 'Serpentine scan', def: true, showIf: (p) => p.algo !== 2 },
+      ],
+      warn: (p, W, H) => (W / p.pixel) * (H / p.pixel) > 8e6 ? 'Over 8M dither pixels: this will be slow.' : '',
+    },
+    {
+      id: 'edge', route: 'edge', name: 'Edge', vector: true,
+      controls: [
+        { key: 'method', type: 'select', label: 'Method', def: 0, options: [[0, 'Sobel'], [1, 'Laplacian'], [2, 'Prewitt']] },
+        { key: 'threshold', type: 'num', label: 'Threshold', min: 0, max: 1, step: 0.01, def: 0.3, hard: [-100, 100] },
+        { key: 'thickness', type: 'num', label: 'Line thickness (px)', min: 1, max: 12, step: 1, def: 1, hard: [1, 400] },
+        { key: 'invert', type: 'bool', label: 'Invert', def: false },
+        INK, PAPER, TRANSP,
+      ],
+      warn: (p) => (p.thickness > 40 ? 'Very thick lines: preview may be slow.' : ''),
+    },
+    {
+      id: 'ascii', route: 'ascii', name: 'ASCII', vector: true,
+      controls: [
+        { key: 'charset', type: 'text', label: 'Characters (light → dark)', def: ' .:-=+*#%@', max: 64 },
+        { key: 'cell', type: 'num', label: 'Cell size (px)', min: 4, max: 40, step: 1, def: 10, hard: [2, 1000] },
+        { key: 'invert', type: 'bool', label: 'Invert', def: false },
+        { key: 'border', type: 'bool', label: 'Border', def: false },
+        INK, PAPER, TRANSP,
+      ],
+      warn: (p, W, H) => (W * H) / (p.cell * p.cell * 0.6) > 200000 ? 'Over 200k glyphs: preview and SVG may be slow.' : '',
+    },
+    {
+      id: 'patterns', route: 'patterns', name: 'Patterns', vector: false,
+      controls: [
+        { key: 'pattern', type: 'select', label: 'Pattern', def: 0, options: [[0, 'Lines'], [1, 'Cross-hatch'], [2, 'Dots'], [3, 'Checker'], [4, 'Wavy lines'], [5, 'Rings']] },
+        { key: 'cell', type: 'num', label: 'Cell size (px)', min: 3, max: 80, step: 0.5, def: 12, hard: [1, 100000] },
+        { key: 'angle', type: 'num', label: 'Angle (°)', min: -90, max: 90, step: 1, def: 45, hard: [-BIG, BIG] },
+        { key: 'contrast', type: 'num', label: 'Contrast', min: 0.2, max: 4, step: 0.05, def: 1.4, hard: [0, 50] },
+        { key: 'invert', type: 'bool', label: 'Invert', def: false },
+        INK, PAPER, TRANSP,
+      ],
+    },
+    {
+      id: 'distort', route: 'distort', name: 'Distort', vector: false,
+      controls: [
+        { key: 'type', type: 'select', label: 'Type', def: 0, options: [[0, 'Wave'], [1, 'Ripple'], [2, 'Twirl'], [3, 'Pinch']] },
+        { key: 'amount', type: 'num', label: 'Amount', min: 0, max: 100, step: 1, def: 30, hard: [-1000, 1000] },
+        { key: 'scale', type: 'num', label: 'Wavelength / radius (px)', min: 10, max: 600, step: 1, def: 120, hard: [2, 100000] },
+        { key: 'angle', type: 'num', label: 'Wave angle (°)', min: -180, max: 180, step: 1, def: 0, hard: [-BIG, BIG], showIf: (p) => p.type === 0 },
+        { key: 'phase', type: 'num', label: 'Phase (°)', min: 0, max: 360, step: 1, def: 0, hard: [-BIG, BIG], showIf: (p) => p.type < 2 },
+        { key: 'cx', type: 'num', label: 'Centre X (%)', min: 0, max: 100, step: 1, def: 50, hard: [-1000, 1000], showIf: (p) => p.type > 0 },
+        { key: 'cy', type: 'num', label: 'Centre Y (%)', min: 0, max: 100, step: 1, def: 50, hard: [-1000, 1000], showIf: (p) => p.type > 0 },
+      ],
+    },
+    {
+      id: 'displace', route: 'displace', name: 'Displace', vector: false,
+      controls: [
+        { key: 'source', type: 'select', label: 'Displacement map', def: 0, options: [[0, 'Image brightness'], [1, 'Seeded noise']] },
+        { key: 'amount', type: 'num', label: 'Amount (px)', min: 0, max: 150, step: 1, def: 30, hard: [-5000, 5000] },
+        { key: 'angle', type: 'num', label: 'Direction (°)', min: -180, max: 180, step: 1, def: 0, hard: [-BIG, BIG] },
+        { key: 'smooth', type: 'num', label: 'Map smoothing (px)', min: 0, max: 30, step: 0.5, def: 4, hard: [0, 500], showIf: (p) => p.source === 0 },
+        { key: 'noiseScale', type: 'num', label: 'Noise scale (px)', min: 4, max: 400, step: 1, def: 80, hard: [2, 100000], showIf: (p) => p.source === 1 },
+        { key: 'split', type: 'num', label: 'RGB split (px)', min: 0, max: 60, step: 0.5, def: 0, hard: [0, 1000] },
+      ],
+    },
+    {
+      id: 'bevel', route: 'bevel', name: 'Bevel', vector: false,
+      controls: [
+        { key: 'depth', type: 'num', label: 'Depth (− emboss, + deboss)', min: -20, max: 20, step: 0.1, def: 5, hard: [-200, 200] },
+        { key: 'soft', type: 'num', label: 'Softness (px)', min: 0, max: 20, step: 0.1, def: 2, hard: [0, 500] },
+        { key: 'light', type: 'num', label: 'Light direction (°)', min: -180, max: 180, step: 1, def: -45, hard: [-BIG, BIG] },
+        { key: 'elevation', type: 'num', label: 'Light elevation (°)', min: 5, max: 85, step: 1, def: 45, hard: [1, 89] },
+        { key: 'shine', type: 'num', label: 'Shine', min: 0, max: 3, step: 0.05, def: 1, hard: [0, 20] },
+        { key: 'mix', type: 'num', label: 'Keep image colour', min: 0, max: 1, step: 0.01, def: 0, hard: [0, 1] },
+        { key: 'invert', type: 'bool', label: 'Invert relief', def: false },
+      ],
+    },
+    {
+      id: 'recolor', route: 'recolor', name: 'Recolor', vector: false,
+      controls: [
+        { key: 'count', type: 'num', label: 'Palette colours', min: 2, max: 8, step: 1, int: true, def: 3, hard: [2, 8] },
+        { key: 'colors', type: 'palette', label: 'Palette' },
+        { key: 'steps', type: 'num', label: 'Posterise steps (0 off)', min: 0, max: 16, step: 1, int: true, def: 0, hard: [0, 256] },
+        { key: 'contrast', type: 'num', label: 'Contrast', min: 0.2, max: 4, step: 0.05, def: 1, hard: [0, 50] },
+        { key: 'mix', type: 'num', label: 'Keep original colour', min: 0, max: 1, step: 0.01, def: 0, hard: [0, 1] },
+        { key: 'invert', type: 'bool', label: 'Invert', def: false },
+      ],
+    },
+    {
+      id: 'scatter', route: 'scatter', name: 'Scatter', vector: false,
+      controls: [
+        { key: 'radius', type: 'num', label: 'Radius (px)', min: 0, max: 200, step: 1, def: 30, hard: [0, 5000] },
+        { key: 'block', type: 'num', label: 'Block size (px)', min: 1, max: 60, step: 1, def: 4, hard: [1, 2000] },
+        { key: 'density', type: 'num', label: 'Density', min: 0, max: 1, step: 0.01, def: 1, hard: [0, 1] },
+        { key: 'bias', type: 'num', label: 'Directional bias', min: 0, max: 1, step: 0.01, def: 0, hard: [-1, 1] },
+        { key: 'biasAngle', type: 'num', label: 'Bias direction (°)', min: -180, max: 180, step: 1, def: 0, hard: [-BIG, BIG] },
+      ],
+    },
+    {
+      id: 'cellular', route: 'cellular-automata', name: 'Cellular Automata', vector: true,
+      controls: [
+        { key: 'rule', type: 'select', label: 'Rule', def: 0, options: [[0, 'Conway Life'], [1, 'HighLife'], [2, 'Day & Night'], [3, 'Seeds'], [4, 'Maze']] },
+        { key: 'cell', type: 'num', label: 'Cell size (px)', min: 1, max: 40, step: 1, int: true, def: 4, hard: [1, 2000] },
+        { key: 'gens', type: 'num', label: 'Generations', min: 0, max: 200, step: 1, int: true, def: 20, hard: [0, 100000] },
+        { key: 'threshold', type: 'num', label: 'Seed threshold', min: 0, max: 1, step: 0.01, def: 0.5, hard: [-10, 10] },
+        { key: 'invert', type: 'bool', label: 'Invert seed', def: false },
+        { key: 'wrap', type: 'bool', label: 'Wrap edges', def: true },
+        INK, PAPER,
+      ],
+    },
+    {
+      id: 'gradients', route: 'gradients', name: 'Gradients', vector: false,
+      controls: [
+        { key: 'type', type: 'select', label: 'Type', def: 0, options: [[0, 'Linear'], [1, 'Radial'], [2, 'Conic']] },
+        { key: 'count', type: 'num', label: 'Palette colours', min: 2, max: 8, step: 1, int: true, def: 3, hard: [2, 8] },
+        { key: 'colors', type: 'palette', label: 'Palette' },
+        { key: 'angle', type: 'num', label: 'Angle (°)', min: -180, max: 180, step: 1, def: 0, hard: [-BIG, BIG] },
+        { key: 'cx', type: 'num', label: 'Centre X (%)', min: 0, max: 100, step: 1, def: 50, hard: [-1000, 1000], showIf: (p) => p.type > 0 },
+        { key: 'cy', type: 'num', label: 'Centre Y (%)', min: 0, max: 100, step: 1, def: 50, hard: [-1000, 1000], showIf: (p) => p.type > 0 },
+        { key: 'size', type: 'num', label: 'Size (%)', min: 10, max: 300, step: 1, def: 100, hard: [1, 10000] },
+        { key: 'repeat', type: 'num', label: 'Repeat', min: 1, max: 10, step: 1, def: 1, hard: [1, 1000] },
+        { key: 'mirror', type: 'bool', label: 'Mirror repeats', def: false },
+        { key: 'steps', type: 'num', label: 'Posterise steps (0 off)', min: 0, max: 16, step: 1, int: true, def: 0, hard: [0, 256] },
+        { key: 'blend', type: 'select', label: 'Blend', def: 3, options: [[0, 'Replace'], [1, 'Multiply'], [2, 'Screen'], [3, 'Overlay'], [4, 'Difference']] },
+        { key: 'opacity', type: 'num', label: 'Opacity', min: 0, max: 1, step: 0.01, def: 1, hard: [0, 1] },
+      ],
+    },
+    {
+      id: 'liquid', route: 'liquid-type', name: 'Liquid Type', vector: true,
+      controls: [
+        { key: 'text', type: 'text', label: 'Text (use | for a new line)', def: 'Liquid|Type', max: 40 },
+        { key: 'align', type: 'select', label: 'Alignment', def: 1, options: [[0, 'Left'], [1, 'Centre'], [2, 'Right']] },
+        { key: 'fit', type: 'bool', label: 'Fit text to canvas', def: true },
+        { key: 'size', type: 'num', label: 'Cell size (px)', min: 4, max: 120, step: 1, def: 24, hard: [2, 4000], showIf: (p) => !p.fit },
+        { key: 'margin', type: 'num', label: 'Margin (%)', min: 0, max: 40, step: 1, def: 8, hard: [0, 45] },
+        { key: 'spacing', type: 'num', label: 'Letter spacing (cells)', min: 0, max: 4, step: 1, int: true, def: 1, hard: [0, 12] },
+        { key: 'leading', type: 'num', label: 'Line spacing (cells)', min: 0, max: 8, step: 1, int: true, def: 2, hard: [0, 24] },
+        { key: 'round', type: 'num', label: 'Roundness', min: 0, max: 1, step: 0.01, def: 1, hard: [0, 1] },
+        { key: 'liquid', type: 'num', label: 'Liquid joins', min: 0, max: 1, step: 0.01, def: 1, hard: [0, 1] },
+        { key: 'gap', type: 'num', label: 'Gap between cells', min: 0, max: 0.45, step: 0.01, def: 0, hard: [0, 0.45] },
+        { key: 'imageFill', type: 'bool', label: 'Fill letters with the image (PNG/WebP/JPG)', def: false },
+        INK, PAPER, TRANSP,
+      ],
+      warn: (p) => (p.imageFill ? 'SVG export uses the ink colour; the image fill is raster only.' : ''),
+    },
+    {
+      id: 'crt', route: 'crt', name: 'CRT', vector: false,
+      controls: [
+        { key: 'renderer', type: 'select', label: 'Renderer', def: 0, options: [[0, 'Auto (WebGL)'], [1, 'Canvas 2D']] },
+        { key: 'scan', type: 'num', label: 'Scanlines', min: 0, max: 1, step: 0.01, def: 0.55, hard: [0, 4] },
+        { key: 'scanPitch', type: 'num', label: 'Scanline pitch (px)', min: 1, max: 12, step: 0.5, def: 3, hard: [1, 1000] },
+        { key: 'mask', type: 'num', label: 'RGB mask', min: 0, max: 1, step: 0.01, def: 0.4, hard: [0, 1] },
+        { key: 'maskPitch', type: 'num', label: 'Mask pitch (px)', min: 1, max: 12, step: 0.5, def: 3, hard: [1, 1000] },
+        { key: 'curve', type: 'num', label: 'Curvature', min: 0, max: 1, step: 0.01, def: 0.3, hard: [0, 5] },
+        { key: 'bloom', type: 'num', label: 'Bloom', min: 0, max: 1, step: 0.01, def: 0.35, hard: [0, 4] },
+        { key: 'bloomRadius', type: 'num', label: 'Bloom radius (px)', min: 1, max: 20, step: 0.5, def: 5, hard: [0.5, 200] },
+        { key: 'noise', type: 'num', label: 'Noise', min: 0, max: 1, step: 0.01, def: 0.12, hard: [0, 10] },
+        { key: 'vignette', type: 'num', label: 'Vignette', min: 0, max: 1, step: 0.01, def: 0.45, hard: [0, 4] },
+      ],
+      warn: (p) => (p.bloomRadius > 60 && p.bloom > 0 ? 'Large bloom radius: Canvas 2D renderer will be slow.' : ''),
+    },
+    {
+      id: 'slide', route: 'slide', name: 'Slide', vector: false,
+      controls: [
+        { key: 'time', type: 'num', label: 'Time (0–1 loop)', min: 0, max: 1, step: 0.01, def: 0.3, hard: [-1000, 1000] },
+        { key: 'loop', type: 'num', label: 'Loop length (s)', min: 1, max: 30, step: 0.5, def: 4, hard: [0.5, 600] },
+        { key: 'dir', type: 'select', label: 'Direction', def: 0, options: [[0, 'Horizontal bands'], [1, 'Vertical bands']] },
+        { key: 'mode', type: 'select', label: 'Motion', def: 0, options: [[0, 'Loop scroll'], [1, 'Wobble']] },
+        { key: 'bands', type: 'num', label: 'Bands', min: 1, max: 100, step: 1, int: true, def: 12, hard: [1, 4000] },
+        { key: 'variety', type: 'num', label: 'Speed variety', min: 0, max: 8, step: 1, int: true, def: 3, hard: [0, 100] },
+        { key: 'alternate', type: 'bool', label: 'Alternate direction', def: true },
+        { key: 'amount', type: 'num', label: 'Wobble amount (px)', min: 0, max: 300, step: 1, def: 40, hard: [0, 10000], showIf: (p) => p.mode === 1 },
+        { key: 'phase', type: 'num', label: 'Wobble phase spread', min: 0, max: 100, step: 1, def: 30, hard: [-1000, 1000], showIf: (p) => p.mode === 1 },
+      ],
+    },
+    {
+      id: 'stack', route: 'stack', name: 'Stack', vector: false,
+      controls: [
+        { key: 'time', type: 'num', label: 'Time (0–1 loop)', min: 0, max: 1, step: 0.01, def: 0, hard: [-1000, 1000] },
+        { key: 'loop', type: 'num', label: 'Loop length (s)', min: 1, max: 30, step: 0.5, def: 4, hard: [0.5, 600] },
+        { key: 'layers', type: 'num', label: 'Layers', min: 1, max: 40, step: 1, int: true, def: 8, hard: [1, 64] },
+        { key: 'shrink', type: 'num', label: 'Shrink per layer (%)', min: 0, max: 40, step: 0.5, def: 10, hard: [0, 90] },
+        { key: 'twist', type: 'num', label: 'Twist per layer (°)', min: -90, max: 90, step: 1, def: 6, hard: [-BIG, BIG] },
+        { key: 'spin', type: 'num', label: 'Spin (turns / loop)', min: -4, max: 4, step: 1, def: 0, hard: [-100, 100] },
+        { key: 'offX', type: 'num', label: 'Offset X per layer (px)', min: -100, max: 100, step: 1, def: 0, hard: [-5000, 5000] },
+        { key: 'offY', type: 'num', label: 'Offset Y per layer (px)', min: -100, max: 100, step: 1, def: 0, hard: [-5000, 5000] },
+        { key: 'fade', type: 'num', label: 'Fade of lower layers', min: 0, max: 1, step: 0.01, def: 0.6, hard: [0, 1] },
+        PAPER,
+      ],
+    },
+  ];
+  { const lq = EFFECTS.find((x) => x.id === 'liquid'); lq.route = 'type-on-image'; lq.name = 'Type on Image'; EFFECTS.splice(EFFECTS.indexOf(lq), 0, { id: 'ltg', route: 'liquid-type', name: 'Liquid Type', embed: true, vector: true, controls: [] }); }
+  EFFECTS.forEach((e) => { e.group = (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
+  const BY_ID = {}; const BY_ROUTE = {};
+  EFFECTS.forEach((e) => { BY_ID[e.id] = e; BY_ROUTE[e.route] = e; });
+  const PRE_BY_KEY = {}; PRE_CONTROLS.forEach((c) => (PRE_BY_KEY[c.key] = c));
+  const TOP_CANVAS = { key: 'canvasSize', type: 'num', label: 'Canvas size (long edge, px)', min: 200, max: 4000, step: 10, int: true, def: 1200, hard: [16, 16384] };
+
+  function defaultsFor(e) {
+    const p = {};
+    e.controls.forEach((c) => {
+      if (c.type === 'palette') p[c.key] = PALETTE_DEFAULT.slice();
+      else p[c.key] = c.def;
+    });
+    const pre = {};
+    PRE_CONTROLS.forEach((c) => (pre[c.key] = c.def));
+    return { p, pre };
+  }
+
+  /* ================= state ================= */
+  const S = { font: {}, effect: 'stipple', settings: {}, canvasSize: TOP_CANVAS.def, showEffect: true, fmt: 'png', scale: 1, quality: 0.92, zoom: 'fit' };
+  EFFECTS.forEach((e) => (S.settings[e.id] = defaultsFor(e)));
+
+  const media = { kind: null, name: '', w: 0, h: 0, bmp: null, video: null, url: null, dur: 0 };
+  let W = 0, H = 0;
+  const srcCanvas = document.createElement('canvas');
+  const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+  const view = $('view');
+  const vctx = view.getContext('2d');
+  let stamp = 0; // bumps whenever the rendered result would change
+
+  /* ================= messages ================= */
+  let msgTimer = 0;
+  function showMsg(text, kind) {
+    const m = $('msg');
+    clearTimeout(msgTimer);
+    m.textContent = text || '';
+    m.className = kind || '';
+    if (text && kind !== 'err') msgTimer = setTimeout(() => { m.textContent = ''; m.className = ''; }, 6000);
+  }
+  function clearErr() { if ($('msg').className === 'err') showMsg(''); }
+  function say(t) { $('live').textContent = t; }
+
+  /* ================= storage ================= */
+  let storageOK = true;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { storageOK = false; $('storage-banner').hidden = false; return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { storageOK = false; $('storage-banner').hidden = false; } }
+  function probeStorage() {
+    try { localStorage.setItem('moirebench.probe', '1'); localStorage.removeItem('moirebench.probe'); } catch (e) { storageOK = false; $('storage-banner').hidden = false; }
+  }
+  function exportState() { return { app: 'moirebench', schema: SCHEMA, version: VERSION, effect: S.effect, canvasSize: S.canvasSize, settings: S.settings, font: S.font }; }
+  function autosave() { if (storageOK) lsSet(STORE_KEY, JSON.stringify(exportState())); }
+
+  /* ================= validation / import ================= */
+  const HEX = /^#[0-9a-fA-F]{6}$/;
+  function cleanCharset(s) {
+    const out = [];
+    for (const ch of String(s)) {
+      const cp = ch.codePointAt(0);
+      if (cp < 32 || cp === 127 || (cp >= 0x80 && cp <= 0x9f) || (cp >= 0x200b && cp <= 0x200f) || (cp >= 0x202a && cp <= 0x202e) || (cp >= 0x2060 && cp <= 0x2064) || cp === 0xfeff || (cp >= 0xd800 && cp <= 0xdfff) || cp === 0xfffe || cp === 0xffff) continue;
+      out.push(ch);
+      if (out.length >= 64) break;
+    }
+    return out.join('');
+  }
+  function validateValue(def, v, where) {
+    switch (def.type) {
+      case 'num': {
+        if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(where + ': must be a finite number');
+        if (v < def.hard[0] || v > def.hard[1]) throw new Error(where + ': must be between ' + def.hard[0] + ' and ' + def.hard[1]);
+        return def.int ? Math.round(v) : v;
+      }
+      case 'select': {
+        if (!def.options.some((o) => o[0] === v)) throw new Error(where + ': unknown option');
+        return v;
+      }
+      case 'bool': if (typeof v !== 'boolean') throw new Error(where + ': must be true/false'); return v;
+      case 'color': if (typeof v !== 'string' || !HEX.test(v)) throw new Error(where + ': must be #rrggbb'); return v.toLowerCase();
+      case 'text': {
+        if (typeof v !== 'string' || v.length > 400) throw new Error(where + ': must be short text');
+        const c = cleanCharset(v);
+        if (!c) throw new Error(where + ': needs at least one printable character');
+        return c;
+      }
+      case 'palette': {
+        if (!Array.isArray(v) || v.length < 2 || v.length > 8) throw new Error(where + ': needs 2–8 colours');
+        return PALETTE_DEFAULT.map((d, i) => { if (i < v.length) { if (typeof v[i] !== 'string' || !HEX.test(v[i])) throw new Error(where + '[' + i + ']: must be #rrggbb'); return v[i].toLowerCase(); } return d; });
+      }
+    }
+    return v;
+  }
+  function sanitizeState(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Not a moirebench preset');
+    if (obj.app !== 'moirebench') throw new Error('Not a moirebench preset');
+    if (!Number.isInteger(obj.schema) || obj.schema < 1) throw new Error('Missing or invalid schema version');
+    if (obj.schema > SCHEMA) throw new Error('Preset was made by a newer version (schema ' + obj.schema + ')');
+    const out = { effect: S.effect, canvasSize: S.canvasSize, settings: {}, font: {} };
+    if (obj.font !== undefined) {
+      if (!obj.font || typeof obj.font !== 'object' || Array.isArray(obj.font)) throw new Error('font: must be an object');
+      const ks = Object.keys(obj.font);
+      if (ks.length > 120) throw new Error('font: too many glyphs');
+      for (const k of ks) {
+        const g = obj.font[k];
+        if (Array.from(k).length !== 1 || !Array.isArray(g) || g.length !== 7 || !g.every((r) => typeof r === 'string' && /^[01]{5}$/.test(r))) throw new Error('font.' + k.slice(0, 4) + ': invalid glyph');
+        out.font[k] = g.slice();
+      }
+    }
+    EFFECTS.forEach((e) => (out.settings[e.id] = defaultsFor(e)));
+    if (obj.effect !== undefined) {
+      if (typeof obj.effect !== 'string' || !Object.prototype.hasOwnProperty.call(BY_ID, obj.effect)) throw new Error('effect: unknown effect');
+      out.effect = obj.effect;
+    }
+    if (obj.canvasSize !== undefined) out.canvasSize = validateValue(TOP_CANVAS, obj.canvasSize, 'canvasSize');
+    const st = obj.settings;
+    if (st !== undefined) {
+      if (!st || typeof st !== 'object' || Array.isArray(st)) throw new Error('settings: must be an object');
+      for (const e of EFFECTS) {
+        if (!Object.prototype.hasOwnProperty.call(st, e.id)) continue;
+        const src = st[e.id];
+        if (!src || typeof src !== 'object') throw new Error('settings.' + e.id + ': must be an object');
+        const sp = src.p, spre = src.pre;
+        if (sp !== undefined) {
+          if (!sp || typeof sp !== 'object') throw new Error('settings.' + e.id + '.p: must be an object');
+          for (const c of e.controls) if (Object.prototype.hasOwnProperty.call(sp, c.key)) out.settings[e.id].p[c.key] = validateValue(c, sp[c.key], e.id + '.' + c.key);
+        }
+        if (spre !== undefined) {
+          if (!spre || typeof spre !== 'object') throw new Error('settings.' + e.id + '.pre: must be an object');
+          for (const c of PRE_CONTROLS) if (Object.prototype.hasOwnProperty.call(spre, c.key)) out.settings[e.id].pre[c.key] = validateValue(c, spre[c.key], e.id + '.pre.' + c.key);
+        }
+      }
+    }
+    return out;
+  }
+  function applyState(o) {
+    S.effect = o.effect; S.canvasSize = o.canvasSize; S.settings = o.settings; S.font = o.font || {};
+  }
+
+  /* ================= history ================= */
+  const hist = { stack: [], i: -1 };
+  function snapshot() { return JSON.stringify({ effect: S.effect, canvasSize: S.canvasSize, settings: S.settings, font: S.font }); }
+  function pushHistory() {
+    const snap = snapshot();
+    if (hist.stack[hist.i] !== snap) {
+      hist.stack.length = hist.i + 1;
+      hist.stack.push(snap);
+      if (hist.stack.length > 100) hist.stack.shift();
+      hist.i = hist.stack.length - 1;
+    }
+    updateUndoButtons();
+    autosave();
+  }
+  function updateUndoButtons() { $('undo-btn').disabled = hist.i <= 0; $('redo-btn').disabled = hist.i >= hist.stack.length - 1; }
+  function restoreSnap(snap) {
+    const o = JSON.parse(snap);
+    const clean = sanitizeState(Object.assign({ app: 'moirebench', schema: SCHEMA }, o));
+    applyState(clean);
+    afterStateReplaced();
+  }
+  function undo() { if (hist.i > 0) { hist.i--; restoreSnap(hist.stack[hist.i]); updateUndoButtons(); autosave(); } }
+  function redo() { if (hist.i < hist.stack.length - 1) { hist.i++; restoreSnap(hist.stack[hist.i]); updateUndoButtons(); autosave(); } }
+  function afterStateReplaced() {
+    syncRoute(true);
+    buildTop(); buildPanel(); updateWorkingSize(); scheduleRender(false);
+  }
+
+  /* ================= engine host ================= */
+  const Host = (function () {
+    let worker = null, eng = null, started = false;
+    function fallback(reason) {
+      if (worker) { try { worker.terminate(); } catch (e) { /* ignore */ } worker = null; }
+      if (!eng) eng = engineFactory();
+      if (reason) showMsg('Background worker unavailable; processing on the main thread (' + reason + ').', 'warn');
+    }
+    function start() {
+      if (started) return; started = true;
+      try {
+        const src = 'const eng=(' + engineFactory.toString() + ')();onmessage=function(e){eng.handle(e.data,function(m,t){postMessage(m,t||[]);});};';
+        const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+        worker = new Worker(url);
+        worker.onmessage = (e) => onEngineMsg(e.data);
+        worker.onerror = (e) => { e.preventDefault && e.preventDefault(); fallback('worker error'); scheduleRender(false); };
+      } catch (e) { fallback('worker blocked'); }
+    }
+    function send(job) {
+      start();
+      if (worker) { worker.postMessage(job); return; }
+      const copy = Object.assign({}, job, { pixels: new Uint8ClampedArray(job.pixels) });
+      eng.handle(copy, (m) => setTimeout(() => onEngineMsg(m), 0));
+    }
+    function cancel(id) { if (worker) worker.postMessage({ type: 'cancel', id }); else if (eng) eng.handle({ type: 'cancel', id }, () => {}); }
+    return { send, cancel };
+  })();
+
+  /* ================= WebGL CRT ================= */
+  const GL = { ok: null, canvas: null, gl: null, prog: null, tex: null, u: {}, max: 4096 };
+  const VS = '#version 300 es\nout vec2 vUv;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUv=p;gl_Position=vec4(p*2.0-1.0,0.0,1.0);}';
+  const FS = '#version 300 es\nprecision highp float;precision highp int;\n' +
+    'uniform sampler2D uTex;uniform vec2 uFull;uniform float uScan,uScanPitch,uMask,uMaskPitch,uCurve,uBloom,uBloomR,uNoise,uVig;uniform int uSeed;\n' +
+    'in vec2 vUv;out vec4 o;\n' +
+    'uint hh(uint x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;return x;}\n' +
+    'float rnd(ivec2 p,int s){uint h=hh(uint(p.x)*374761393u^hh(uint(p.y)*668265263u^uint(s)));return float(h)/4294967296.0;}\n' +
+    'void main(){vec2 c=vUv*2.0-1.0;float k=uCurve*0.18;vec2 sc=c*(1.0+k*dot(c,c));\n' +
+    'if(abs(sc.x)>1.0||abs(sc.y)>1.0){o=vec4(0.0,0.0,0.0,1.0);return;}\n' +
+    'vec2 suv=sc*0.5+0.5;vec3 col=texture(uTex,suv).rgb;\n' +
+    'if(uBloom>0.0){vec2 r=vec2(uBloomR)/uFull;vec3 b=texture(uTex,suv).rgb;for(int i=0;i<12;i++){float a=float(i)*0.5235988;vec2 d=vec2(cos(a),sin(a));b+=texture(uTex,suv+d*r).rgb+texture(uTex,suv+d*r*0.5).rgb;}b/=25.0;col+=uBloom*0.6*b;}\n' +
+    'vec2 pf=vec2(vUv.x,1.0-vUv.y)*uFull;\n' +
+    'float scan=1.0-uScan*(0.5-0.5*cos(6.2831853*pf.y/uScanPitch));\n' +
+    'float nz=(rnd(ivec2(floor(pf)),uSeed)-0.5)*uNoise*0.4;\n' +
+    'float vg=1.0-uVig*smoothstep(0.3,1.4,length(c));\n' +
+    'float ph=pf.x/uMaskPitch;vec3 ctr=vec3(0.16666667,0.5,0.8333333);vec3 w;\n' +
+    'for(int i=0;i<3;i++){float d=abs(mod(ph-ctr[i]+1.5,1.0)-0.5);float bump=clamp(1.0-d*3.0,0.0,1.0);w[i]=(1.0-uMask)+uMask*bump*1.8;}\n' +
+    'col=(col*w*scan+vec3(nz))*vg;o=vec4(clamp(col,0.0,1.0),1.0);}';
+  function initGL() {
+    if (GL.ok !== null) return GL.ok;
+    GL.ok = false;
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
+      if (!gl) return false;
+      const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+      const p = gl.createProgram();
+      gl.attachShader(p, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      GL.canvas = c; GL.gl = gl; GL.prog = p;
+      ['uTex', 'uFull', 'uScan', 'uScanPitch', 'uMask', 'uMaskPitch', 'uCurve', 'uBloom', 'uBloomR', 'uNoise', 'uVig', 'uSeed'].forEach((n) => (GL.u[n] = gl.getUniformLocation(p, n)));
+      GL.tex = gl.createTexture();
+      GL.max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), 16384);
+      c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); GL.ok = false; scheduleRender(false); });
+      GL.ok = true;
+    } catch (e) { GL.ok = false; }
+    return GL.ok;
+  }
+  function drawGL(res, params, pre, outW, outH) {
+    const gl = GL.gl;
+    if (outW > GL.max || outH > GL.max) throw new Error('CRT output exceeds this GPU limit (' + GL.max + ' px).');
+    GL.canvas.width = outW; GL.canvas.height = outH;
+    gl.viewport(0, 0, outW, outH);
+    gl.useProgram(GL.prog);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, GL.tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, res.w, res.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(res.pixels.buffer, res.pixels.byteOffset, res.pixels.byteLength));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const u = GL.u;
+    gl.uniform1i(u.uTex, 0); gl.uniform2f(u.uFull, res.W, res.H);
+    gl.uniform1f(u.uScan, params.scan); gl.uniform1f(u.uScanPitch, Math.max(1, params.scanPitch));
+    gl.uniform1f(u.uMask, params.mask); gl.uniform1f(u.uMaskPitch, Math.max(1, params.maskPitch));
+    gl.uniform1f(u.uCurve, params.curve); gl.uniform1f(u.uBloom, params.bloom); gl.uniform1f(u.uBloomR, Math.max(0.5, params.bloomRadius));
+    gl.uniform1f(u.uNoise, params.noise); gl.uniform1f(u.uVig, params.vignette); gl.uniform1i(u.uSeed, pre.seed | 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return GL.canvas;
+  }
+
+  /* ================= pens, scene painting, SVG ================= */
+  const f3 = (n) => { const r = Math.round(n * 1000) / 1000; return String(r === 0 ? 0 : r); };
+  function canvasPen(path) {
+    return { M: (x, y) => path.moveTo(x, y), L: (x, y) => path.lineTo(x, y), A: (cx, cy, r, a0, a1) => path.arc(cx, cy, r, a0, a1, false), Z: () => path.closePath() };
+  }
+  function svgPen(parts) {
+    return {
+      M: (x, y) => parts.push('M' + f3(x) + ' ' + f3(y)),
+      L: (x, y) => parts.push('L' + f3(x) + ' ' + f3(y)),
+      A: (cx, cy, r, a0, a1) => {
+        const sx = cx + r * Math.cos(a0), sy = cy + r * Math.sin(a0), ex = cx + r * Math.cos(a1), ey = cy + r * Math.sin(a1);
+        parts.push('L' + f3(sx) + ' ' + f3(sy) + 'A' + f3(r) + ' ' + f3(r) + ' 0 ' + (a1 - a0 > Math.PI + 1e-9 ? 1 : 0) + ' 1 ' + f3(ex) + ' ' + f3(ey));
+      },
+      Z: () => parts.push('Z'),
+    };
+  }
+  function emitShape(sc, i, pen) {
+    if (sc.type === 'quads') {
+      const p = sc.pts, o = i * 8;
+      pen.M(p[o], p[o + 1]); pen.L(p[o + 2], p[o + 3]); pen.L(p[o + 4], p[o + 5]); pen.L(p[o + 6], p[o + 7]); pen.Z();
+      return;
+    }
+    const it = sc.items, ca = sc.cos, sa = sc.sin, rf = sc.radius, ang = Math.atan2(sa, ca);
+    const rot = (x, y, cx, cy) => [cx + x * ca - y * sa, cy + x * sa + y * ca];
+    const cx = it[i * 3], cy = it[i * 3 + 1], h = it[i * 3 + 2];
+    const r = h * rf;
+    if (r < 1e-6) {
+      let q = rot(-h, -h, cx, cy); pen.M(q[0], q[1]);
+      q = rot(h, -h, cx, cy); pen.L(q[0], q[1]);
+      q = rot(h, h, cx, cy); pen.L(q[0], q[1]);
+      q = rot(-h, h, cx, cy); pen.L(q[0], q[1]);
+      pen.Z();
+    } else if (rf >= 0.9999) {
+      pen.M(cx + h * Math.cos(ang), cy + h * Math.sin(ang));
+      pen.A(cx, cy, h, ang, ang + Math.PI);
+      pen.A(cx, cy, h, ang + Math.PI, ang + 2 * Math.PI);
+      pen.Z();
+    } else {
+      const k = h - r;
+      const corners = [[k, -k, -Math.PI / 2], [k, k, 0], [-k, k, Math.PI / 2], [-k, -k, Math.PI]];
+      let first = true;
+      for (const c of corners) {
+        const q = rot(c[0], c[1], cx, cy);
+        const a0 = c[2] + ang;
+        if (first) { pen.M(q[0] + r * Math.cos(a0), q[1] + r * Math.sin(a0)); first = false; }
+        pen.A(q[0], q[1], r, a0, a0 + Math.PI / 2);
+      }
+      pen.Z();
+    }
+  }
+  function emitScene(sc, pen) { for (let i = 0; i < sc.count; i++) emitShape(sc, i, pen); }
+  let lastYield = 0;
+  async function maybeYield(abort) {
+    if (performance.now() - lastYield > 30) { await new Promise((r) => setTimeout(r, 0)); lastYield = performance.now(); }
+    return !!(abort && abort());
+  }
+  /* Fill many shapes. One huge Path2D fill is quadratic in the browser rasteriser, so large scenes are filled
+     in 2D tiles sized by shape density. Each tile is clipped to whole device pixels and receives every shape
+     that touches it, so tiles never leave seams and the union is identical to one big fill. Yields between
+     tiles so the page stays responsive. */
+  async function fillShapes(ctx, res, scale, w, h, abort) {
+    ctx.fillStyle = res.ink;
+    if (res.count <= 2500) {
+      const path = new Path2D();
+      emitScene(res, canvasPen(path));
+      ctx.save(); ctx.scale(scale, scale); ctx.fill(path, 'nonzero'); ctx.restore();
+      return true;
+    }
+    const density = res.count / (w * h);
+    const T = Math.round(clamp(Math.sqrt(1200 / Math.max(density, 1e-9)), 32, 512));
+    const nx = Math.ceil(w / T), ny = Math.ceil(h / T);
+    const buckets = new Array(nx * ny);
+    for (let i = 0; i < res.count; i++) {
+      let x0, x1, y0, y1;
+      if (res.type === 'quads') {
+        const p = res.pts, o = i * 8;
+        x0 = Math.min(p[o], p[o + 2], p[o + 4], p[o + 6]); x1 = Math.max(p[o], p[o + 2], p[o + 4], p[o + 6]);
+        y0 = Math.min(p[o + 1], p[o + 3], p[o + 5], p[o + 7]); y1 = Math.max(p[o + 1], p[o + 3], p[o + 5], p[o + 7]);
+      } else {
+        const cx = res.items[i * 3], cy = res.items[i * 3 + 1], r = res.items[i * 3 + 2] * 1.4143;
+        x0 = cx - r; x1 = cx + r; y0 = cy - r; y1 = cy + r;
+      }
+      const a0 = clamp(Math.floor((x0 * scale - 1) / T), 0, nx - 1), a1 = clamp(Math.floor((x1 * scale + 1) / T), 0, nx - 1);
+      const b0 = clamp(Math.floor((y0 * scale - 1) / T), 0, ny - 1), b1 = clamp(Math.floor((y1 * scale + 1) / T), 0, ny - 1);
+      for (let b = b0; b <= b1; b++) for (let c = a0; c <= a1; c++) { const k = b * nx + c; (buckets[k] || (buckets[k] = [])).push(i); }
+    }
+    for (let k = 0; k < buckets.length; k++) {
+      const list = buckets[k];
+      if (!list) continue;
+      const bx = (k % nx) * T, by = Math.floor(k / nx) * T;
+      const path = new Path2D(), pen = canvasPen(path);
+      for (let q = 0; q < list.length; q++) emitShape(res, list[q], pen);
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.beginPath(); ctx.rect(bx, by, Math.min(T, w - bx), Math.min(T, h - by)); ctx.clip();
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.fill(path, 'nonzero');
+      ctx.restore();
+      if (await maybeYield(abort)) return false;
+    }
+    return true;
+  }
+  const palRGB = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+
+  function newCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+  /* paint a computed result onto ctx at `scale` x working size */
+  async function paintResult(ctx, res, scale, ctxInfo, abort) {
+    const w = Math.round(res.W * scale), h = Math.round(res.H * scale);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const bg = () => { if (!res.transparent) { ctx.fillStyle = res.paper; ctx.fillRect(0, 0, w, h); } };
+    if (res.type === 'quads' || res.type === 'dots') {
+      bg();
+      if (!(await fillShapes(ctx, res, scale, w, h, abort))) { ctx.restore(); return false; }
+    } else if (res.type === 'paths') {
+      bg();
+      ctx.scale(scale, scale);
+      const pth = new Path2D(res.d);
+      if (res.fillImage && srcCanvas) { ctx.save(); ctx.clip(pth); ctx.drawImage(srcCanvas, 0, 0, res.W, res.H); ctx.restore(); }
+      else { ctx.fillStyle = res.ink; ctx.fill(pth); }
+    } else if (res.type === 'ascii') {
+      bg();
+      ctx.scale(scale, scale);
+      ctx.fillStyle = res.ink; ctx.strokeStyle = res.ink;
+      if (res.border) { ctx.lineWidth = res.border.lw; ctx.strokeRect(res.border.x, res.border.y, res.border.w, res.border.h); }
+      ctx.font = res.font + 'px ' + MONO;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      for (let r = 0; r < res.lines.length; r++) {
+        const chars = Array.from(res.lines[r]);
+        const y = res.y0 + r * res.cellH + res.cellH * res.baseline;
+        for (let c = 0; c < chars.length; c++) if (chars[c] !== ' ') ctx.fillText(chars[c], res.x0 + (c + 0.5) * res.cellW, y);
+        if ((r & 7) === 7 && (await maybeYield(abort))) { ctx.restore(); return false; }
+      }
+    } else if (res.type === 'indexed') {
+      const off = newCanvas(res.gw, res.gh);
+      const id = off.getContext('2d').createImageData(res.gw, res.gh);
+      const pal = res.palette.map(palRGB);
+      const d = id.data, ix = res.idx;
+      for (let i = 0; i < ix.length; i++) { const c = pal[ix[i]], o = i * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+      off.getContext('2d').putImageData(id, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, res.gw * res.ps * scale, res.gh * res.ps * scale);
+    } else if (res.type === 'mask') {
+      const off = newCanvas(res.w, res.h);
+      const oc = off.getContext('2d');
+      const id = oc.createImageData(res.w, res.h);
+      const ink = palRGB(res.ink), paper = palRGB(res.paper), d = id.data, m = res.mask;
+      for (let i = 0; i < m.length; i++) {
+        const o = i * 4, c = m[i] ? ink : paper;
+        d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = m[i] || !res.transparent ? 255 : 0;
+      }
+      oc.putImageData(id, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, w, h);
+    } else if (res.type === 'raster') {
+      const off = newCanvas(res.w, res.h);
+      off.getContext('2d').putImageData(new ImageData(res.pixels, res.w, res.h), 0, 0);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(off, 0, 0, w, h);
+    } else if (res.type === 'pre') {
+      const gc = drawGL(res, ctxInfo.params, ctxInfo.pre, w, h);
+      ctx.drawImage(gc, 0, 0, w, h);
+    }
+    ctx.restore();
+    return true;
+  }
+
+  const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function gridRects(arr, w, h, val, unit, parts) {
+    let open = new Map();
+    let n = 0;
+    const flush = (r) => { parts.push('M' + f3(r.x0 * unit) + ' ' + f3(r.y0 * unit) + 'h' + f3((r.x1 - r.x0) * unit) + 'v' + f3(r.h * unit) + 'h' + f3(-(r.x1 - r.x0) * unit) + 'z'); n++; };
+    for (let y = 0; y < h; y++) {
+      const next = new Map();
+      let x = 0;
+      const row = y * w;
+      while (x < w) {
+        if (arr[row + x] !== val) { x++; continue; }
+        const x0 = x;
+        while (x < w && arr[row + x] === val) x++;
+        const key = x0 * (w + 1) + x;
+        const prev = open.get(key);
+        if (prev) { prev.h++; next.set(key, prev); open.delete(key); }
+        else next.set(key, { x0, x1: x, y0: y, h: 1 });
+      }
+      for (const r of open.values()) flush(r);
+      open = next;
+      if (n > 3000000) throw new Error('Too many shapes for SVG export. Increase pixel size or reduce canvas size.');
+    }
+    for (const r of open.values()) flush(r);
+    return n;
+  }
+
+  function sceneToSVG(res) {
+    const head = '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="' + res.W + '" height="' + res.H + '" viewBox="0 0 ' + res.W + ' ' + res.H + '">\n<title>moirebench export</title>\n';
+    const rect = (c) => '<rect width="' + res.W + '" height="' + res.H + '" fill="' + c + '"/>\n';
+    let body = '';
+    if (res.type === 'quads' || res.type === 'dots') {
+      const n = res.type === 'quads' ? res.count : res.count * 1.6;
+      if (n > 2500000) throw new Error('Too many shapes for SVG export (' + Math.round(n).toLocaleString('en-US') + '). Reduce the cell count.');
+      const parts = [];
+      emitScene(res, svgPen(parts));
+      body = '<defs><clipPath id="c"><rect width="' + res.W + '" height="' + res.H + '"/></clipPath></defs>\n' + (res.transparent ? '' : rect(res.paper)) +
+        '<g clip-path="url(#c)"><path fill="' + res.ink + '" d="' + parts.join('') + '"/></g>\n';
+    } else if (res.type === 'ascii') {
+      body = res.transparent ? '' : rect(res.paper);
+      if (res.border) body += '<rect x="' + f3(res.border.x) + '" y="' + f3(res.border.y) + '" width="' + f3(res.border.w) + '" height="' + f3(res.border.h) + '" fill="none" stroke="' + res.ink + '" stroke-width="' + f3(res.border.lw) + '"/>\n';
+      const rows = [];
+      for (let r = 0; r < res.lines.length; r++) {
+        const chars = Array.from(res.lines[r]);
+        const xs = [], txt = [];
+        for (let c = 0; c < chars.length; c++) if (chars[c] !== ' ') { xs.push(f3(res.x0 + (c + 0.5) * res.cellW)); txt.push(xmlEsc(chars[c])); }
+        if (txt.length) rows.push('<text x="' + xs.join(' ') + '" y="' + f3(res.y0 + r * res.cellH + res.cellH * res.baseline) + '">' + txt.join('') + '</text>');
+      }
+      body += '<g fill="' + res.ink + '" font-family="' + xmlEsc(MONO) + '" font-size="' + f3(res.font) + '" text-anchor="middle">\n' + rows.join('\n') + '\n</g>\n';
+    } else if (res.type === 'paths') {
+      body = (res.transparent ? '' : rect(res.paper)) + '<path fill="' + res.ink + '" d="' + res.d + '"/>\n';
+    } else if (res.type === 'indexed') {
+      const counts = new Array(res.palette.length).fill(0);
+      for (let i = 0; i < res.idx.length; i++) counts[res.idx[i]]++;
+      let bgI = 0; counts.forEach((c, i) => { if (c > counts[bgI]) bgI = i; });
+      body = rect(res.palette[bgI]) + '<g shape-rendering="crispEdges">\n';
+      res.palette.forEach((col, k) => {
+        if (k === bgI || !counts[k]) return;
+        const parts = [];
+        gridRects(res.idx, res.gw, res.gh, k, res.ps, parts);
+        body += '<path fill="' + col + '" d="' + parts.join('') + '"/>\n';
+      });
+      body += '</g>\n<!-- clip -->\n';
+      // clip pixels overhanging the canvas
+      body = body.replace('<g shape-rendering="crispEdges">', '<defs><clipPath id="c"><rect width="' + res.W + '" height="' + res.H + '"/></clipPath></defs>\n<g clip-path="url(#c)" shape-rendering="crispEdges">').replace('\n<!-- clip -->\n', '\n');
+    } else if (res.type === 'mask') {
+      const parts = [];
+      gridRects(res.mask, res.w, res.h, 1, res.W / res.w, parts);
+      body = (res.transparent ? '' : rect(res.paper)) + '<path shape-rendering="crispEdges" fill="' + res.ink + '" d="' + parts.join('') + '"/>\n';
+    } else throw new Error('This effect has no vector output.');
+    return head + body + '</svg>\n';
+  }
+
+  /* ================= media ================= */
+  const LIMITS = { image: 80 * 1024 * 1024, video: 600 * 1024 * 1024, pixels: 120e6, preset: 256 * 1024 };
+  async function sniff(file) {
+    const b = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    const at = (o, s) => s.split('').every((c, i) => b[o + i] === c.charCodeAt(0));
+    if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpeg';
+    if (b[0] === 0x89 && at(1, 'PNG') && b[4] === 0x0d && b[5] === 0x0a) return 'png';
+    if (at(0, 'RIFF') && at(8, 'WEBP')) return 'webp';
+    if (at(4, 'ftyp')) return 'mp4';
+    return null;
+  }
+  function setLoading(on, text) { $('loading').hidden = !on; if (on) $('loading').firstChild.textContent = text || 'loading…'; $('stage-wrap').setAttribute('aria-busy', on ? 'true' : 'false'); }
+
+  async function loadFile(file) {
+    if (!file) return;
+    clearErr();
+    const ext = (file.name.match(/\.([^.]+)$/) || [, ''])[1].toLowerCase();
+    if (!['jpg', 'jpeg', 'png', 'webp', 'mp4'].includes(ext)) return showMsg('Unsupported file type ".' + ext + '". Use .jpg, .png, .webp or .mp4.', 'err');
+    if (file.size === 0) return showMsg('That file is empty.', 'err');
+    const kindWanted = ext === 'mp4' ? 'video' : 'image';
+    if (file.size > LIMITS[kindWanted]) return showMsg('File is too large (' + (file.size / 1048576).toFixed(0) + ' MB; limit ' + LIMITS[kindWanted] / 1048576 + ' MB).', 'err');
+    let sn;
+    try { sn = await sniff(file); } catch (e) { return showMsg('Could not read that file.', 'err'); }
+    if (!sn || (kindWanted === 'video') !== (sn === 'mp4')) return showMsg('That file does not look like a valid ' + ext.toUpperCase() + ' file.', 'err');
+    setLoading(true, 'loading ' + (kindWanted === 'video' ? 'video' : 'image') + '…');
+    try {
+      let next;
+      if (sn === 'mp4') next = await decodeVideo(file);
+      else next = await decodeImage(file);
+      replaceMedia(next);
+      showMsg('Loaded ' + (kindWanted) + ' (' + next.w + '×' + next.h + ').', 'ok');
+    } catch (e) {
+      showMsg(e && e.message ? e.message : 'Could not decode that file.', 'err');
+    } finally { setLoading(false); }
+  }
+  /* Built-in sample: generated locally so every tool can be tried without uploading anything. */
+  async function loadSample() {
+    if (media.kind) return;
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 900;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 1200, 900);
+    g.addColorStop(0, '#0a1a8c'); g.addColorStop(.5, '#2f6bff'); g.addColorStop(1, '#ffd23f');
+    x.fillStyle = g; x.fillRect(0, 0, 1200, 900);
+    [[240, 200, 380, '#ffd23f'], [980, 700, 420, '#ff5a3d'], [1000, 150, 300, '#0a1a8c']].forEach(([cx, cy, r, col]) => {
+      const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r); rg.addColorStop(0, col); rg.addColorStop(1, col + '00');
+      x.fillStyle = rg; x.fillRect(0, 0, 1200, 900);
+    });
+    x.fillStyle = '#f4efe2'; x.beginPath(); x.ellipse(600, 450, 330, 270, 0, 0, 6.2832); x.fill();
+    x.fillStyle = '#17171c'; x.beginPath(); x.ellipse(600, 450, 150, 180, 0, 0, 6.2832); x.fill();
+    const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    if (blob) await loadFile(new File([blob], 'sample.png', { type: 'image/png' }));
+  }
+  async function decodeImage(file) {
+    let bmp = null;
+    try { bmp = await createImageBitmap(file); } catch (e) {
+      bmp = await new Promise((res, rej) => {
+        const url = URL.createObjectURL(file); const im = new Image();
+        im.onload = () => { URL.revokeObjectURL(url); res(im); };
+        im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('This image is corrupt or could not be decoded.')); };
+        im.src = url;
+      });
+    }
+    const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+    if (!w || !h) throw new Error('This image has no pixels.');
+    if (w * h > LIMITS.pixels) { if (bmp.close) bmp.close(); throw new Error('Image is too large (' + (w * h / 1e6).toFixed(0) + ' MP; limit ' + LIMITS.pixels / 1e6 + ' MP).'); }
+    return { kind: 'image', name: file.name, w, h, bmp, video: null, url: null, dur: 0 };
+  }
+  function decodeVideo(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      let done = false;
+      const fail = (m) => { if (done) return; done = true; URL.revokeObjectURL(url); v.removeAttribute('src'); v.load(); reject(new Error(m)); };
+      const t = setTimeout(() => fail('Timed out reading the video.'), 30000);
+      v.onerror = () => { clearTimeout(t); fail('This video is corrupt or uses a codec this browser cannot decode.'); };
+      v.onloadeddata = () => {
+        if (done) return; done = true; clearTimeout(t);
+        if (!v.videoWidth || !v.videoHeight) { URL.revokeObjectURL(url); return reject(new Error('No video track found.')); }
+        if (v.videoWidth * v.videoHeight > LIMITS.pixels) { URL.revokeObjectURL(url); return reject(new Error('Video frame size is too large.')); }
+        resolve({ kind: 'video', name: file.name, w: v.videoWidth, h: v.videoHeight, bmp: null, video: v, url, dur: v.duration || 0 });
+      };
+      v.src = url;
+    });
+  }
+  function replaceMedia(n) {
+    stopVideo();
+    if (media.bmp && media.bmp.close) media.bmp.close();
+    if (media.url) URL.revokeObjectURL(media.url);
+    if (media.video) { media.video.removeAttribute('src'); media.video.load(); }
+    Object.assign(media, n);
+    $('media-name').textContent = n.name.slice(0, 80) + ' · ' + n.w + '×' + n.h + (n.kind === 'video' ? ' · ' + fmtTime(n.dur) : '');
+    $('landing').hidden = true;
+    $('vbar').classList.toggle('on', n.kind === 'video' || animImage());
+    if (n.kind === 'video') {
+      media.video.onended = onVideoEnded;
+      media.video.onseeked = () => { if (!playing && !exporting) scheduleRender(false); };
+      media.video.currentTime = 0;
+    }
+    refreshFmtButtons(); updateVbar();
+    updateWorkingSize();
+    scheduleRender(false);
+  }
+
+  /* ================= working size / source ================= */
+  function updateWorkingSize() {
+    if (!media.kind) return;
+    const L = Math.max(1, Math.round(S.canvasSize));
+    const k = L / Math.max(media.w, media.h);
+    W = Math.max(1, Math.round(media.w * k)); H = Math.max(1, Math.round(media.h * k));
+    srcCache.key = '';
+    stamp++;
+  }
+  function drawSource() {
+    if (srcCanvas.width !== W || srcCanvas.height !== H) { srcCanvas.width = W; srcCanvas.height = H; }
+    srcCtx.fillStyle = '#fff'; srcCtx.fillRect(0, 0, W, H);
+    srcCtx.imageSmoothingEnabled = true; srcCtx.imageSmoothingQuality = 'high';
+    srcCtx.drawImage(media.kind === 'video' ? media.video : media.bmp, 0, 0, W, H);
+  }
+  const srcCache = { key: '', data: null };
+  const scratch = document.createElement('canvas');
+  function getPixels(bw, bh) {
+    const key = [W, H, bw, bh].join('x');
+    if (media.kind === 'image' && srcCache.key === key) return srcCache.data;
+    drawSource();
+    let data;
+    if (bw === W && bh === H) data = srcCtx.getImageData(0, 0, W, H).data;
+    else {
+      scratch.width = bw; scratch.height = bh;
+      const c = scratch.getContext('2d', { willReadFrequently: true });
+      c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+      c.drawImage(srcCanvas, 0, 0, bw, bh);
+      data = c.getImageData(0, 0, bw, bh).data;
+    }
+    if (media.kind === 'image') { srcCache.key = key; srcCache.data = data; }
+    return data;
+  }
+
+  /* ================= render orchestration ================= */
+  let jobId = 0, fullTimer = 0, rafPending = null, inflight = null, busyTimer = 0;
+  let lastFull = null; // {res, stamp, params, pre, eff}
+  let videoQ = 1, emaMs = 30, frameCount = 0, videoBusy = false, dropped = 0;
+  const waiters = [];
+
+  function scheduleRender(draft) {
+    if (!media.kind || BY_ID[S.effect].embed) return;
+    stamp++;
+    clearTimeout(fullTimer);
+    if (draft) fullTimer = setTimeout(() => queueRender(false), 280);
+    queueRender(draft);
+  }
+  function queueRender(draft) {
+    if (rafPending === null) rafPending = { draft };
+    else rafPending.draft = rafPending.draft && draft;
+    if (!queueRender.raf) queueRender.raf = requestAnimationFrame(() => { queueRender.raf = 0; if (!rafPending) return; const d = rafPending.draft; rafPending = null; startJob(d); });
+  }
+  function currentParams() {
+    const st = S.settings[S.effect];
+    return { p: Object.assign({}, st.p), pre: Object.assign({}, st.pre) };
+  }
+  function startJob(draft) {
+    if (!media.kind || BY_ID[S.effect].embed) return null;
+    const E = BY_ID[S.effect];
+    if (W * H > 40e6) { showMsg('Canvas size is too large (' + (W * H / 1e6).toFixed(1) + ' MP; limit 40 MP). Lower the canvas size.', 'err'); resolveWaiters(false); return null; }
+    let s = draft ? Math.min(1, 640 / Math.max(W, H)) : 1;
+    if (media.kind === 'video' && playing) s = Math.min(s, videoQ);
+    if (media.kind === 'video' && exporting) s = 1;
+    const bw = Math.max(1, Math.round(W * s)), bh = Math.max(1, Math.round(H * s));
+    const { p, pre } = currentParams();
+    if (E.id === 'liquid' || E.id === 'pixel') p.fontData = S.font;
+    if (E.group === 'animate' && media.kind === 'video' && media.video) p.time = (media.video.currentTime / Math.max(0.5, p.loop)) % 1;
+    const useGL = E.id === 'crt' && p.renderer === 0 && initGL();
+    let pixels;
+    try { pixels = getPixels(bw, bh); } catch (e) { showMsg('Out of memory preparing the image. Lower the canvas size.', 'err'); resolveWaiters(false); return null; }
+    const id = ++jobId;
+    inflight = { id, draft, stamp, eff: E.id, p, pre, t0: performance.now(), s };
+    clearTimeout(busyTimer);
+    busyTimer = setTimeout(() => { $('busy').hidden = false; }, 160);
+    Host.send({ type: 'job', id, effect: E.id, params: p, pre, W, H, s, bw, bh, pixels, draft, wantPre: useGL });
+    return id;
+  }
+  function resolveWaiters(ok) { while (waiters.length) waiters.shift()(ok); }
+  function renderAwait(draft) {
+    return new Promise((res) => { waiters.push(res); clearTimeout(fullTimer); rafPending = null; if (!startJob(draft)) { /* waiters resolved inside */ } });
+  }
+
+  function onEngineMsg(m) {
+    if (m.type === 'stale') return;
+    if (!inflight || m.id !== inflight.id) return;
+    const job = inflight; inflight = null;
+    clearTimeout(busyTimer); $('busy').hidden = true;
+    videoBusy = false;
+    if (m.type === 'error') {
+      showMsg(m.message || 'Render failed.', 'err');
+      resolveWaiters(false);
+      return;
+    }
+    const res = m.result;
+    present(res, job).then((ok) => { if (ok) finishPresent(res, job); }).catch((e) => {
+      if (job.eff === 'crt' && res.type === 'pre') { GL.ok = false; showMsg('WebGL failed (' + e.message + '); using Canvas 2D.', 'warn'); scheduleRender(false); return; }
+      showMsg(e.message || 'Could not draw the result.', 'err'); resolveWaiters(false);
+    });
+  }
+  function finishPresent(res, job) {
+    clearErr();
+    if (!job.draft) lastFull = { res, stamp: job.stamp, params: job.p, pre: job.pre, eff: job.eff };
+    resolveWaiters(true);
+    if (media.kind === 'video' && playing) {
+      emaMs = emaMs * 0.8 + (performance.now() - job.t0) * 0.2;
+      if (++frameCount % 12 === 0) {
+        if (emaMs > 60 && videoQ > 0.3) videoQ = Math.max(0.3, videoQ * 0.8);
+        else if (emaMs < 24 && videoQ < 1) videoQ = Math.min(1, videoQ * 1.15);
+      }
+    }
+  }
+
+  let paintTok = 0;
+  async function present(res, job) {
+    if (view.width !== W || view.height !== H) { view.width = W; view.height = H; applyZoom(); }
+    if (!S.showEffect && !exporting) { paintOriginal(); updateStatus(res, job); return true; }
+    const tok = ++paintTok;
+    const ok = await paintResult(vctx, res, 1, { params: job.p, pre: job.pre }, () => tok !== paintTok);
+    if (!ok) return false;
+    view.classList.toggle('checker', !!res.transparent);
+    updateStatus(res, job);
+    return true;
+  }
+  function paintOriginal() {
+    if (!media.kind) return;
+    if (view.width !== W || view.height !== H) { view.width = W; view.height = H; applyZoom(); }
+    drawSource();
+    vctx.setTransform(1, 0, 0, 1, 0, 0);
+    vctx.drawImage(srcCanvas, 0, 0);
+    view.classList.remove('checker');
+  }
+  let lastStatus = '';
+  function updateStatus(res, job) {
+    const E = BY_ID[job ? job.eff : S.effect];
+    let t = W + '×' + H + ' px · ' + E.name;
+    if (res && res.count != null && res.type !== 'paths') t += ' · ' + Math.round(res.count).toLocaleString('en-US') + (res.type === 'quads' ? ' marks' : res.type === 'paths' ? '' : ' dots');
+    if (res && res.type === 'paths') t += ' · ' + res.count + ' cells';
+    if (res && res.type === 'ascii') t += ' · ' + res.cols + '×' + res.rows + ' glyphs';
+    if (res && res.type === 'indexed') t += ' · ' + res.gw + '×' + res.gh + ' cells';
+    if (res && res.ms != null) t += ' · ' + Math.round(res.ms) + ' ms';
+    if (job && job.draft) t += ' · draft';
+    if (media.kind === 'video' && playing && videoQ < 0.99) t += ' · preview quality ' + Math.round(videoQ * 100) + '%';
+    if (E.id === 'crt') t += ' · ' + (res && res.type === 'pre' ? 'WebGL' : 'Canvas 2D');
+    lastStatus = t; $('size-out').textContent = t;
+  }
+
+  /* ================= zoom ================= */
+  function applyZoom() {
+    if (!W) return;
+    const stage = $('stage');
+    let z;
+    if (S.zoom === 'fit') {
+      const aw = stage.clientWidth - 32, ah = stage.clientHeight - 32;
+      z = Math.min(1, Math.max(0.01, Math.min(aw / W, ah / H)));
+      if (!isFinite(z)) z = 1;
+    } else z = Number(S.zoom);
+    view.style.width = Math.max(1, Math.round(W * z)) + 'px';
+    view.style.height = Math.max(1, Math.round(H * z)) + 'px';
+    view.classList.toggle('pix', z > 1);
+  }
+
+  /* ================= controls ================= */
+  let uid = 0;
+  function nextId() { return 'ctl' + ++uid; }
+  function rebuildSoon() { buildPanel(); }
+  function warnText() {
+    const E = BY_ID[S.effect];
+    const st = S.settings[S.effect];
+    const parts = [];
+    const ww = W || 1000, hh = H || 700;
+    if (E.warn) { const w = E.warn(st.p, ww, hh); if (w) parts.push(w); }
+    if (st.pre.blur > 60) parts.push('Large blur: preview may be slow.');
+    if (S.canvasSize > 4096) parts.push('Canvas over 4096 px: expect slow renders and high memory use.');
+    return parts.length ? '⚠ ' + parts.join(' ') : '';
+  }
+  function updateWarn() { const h = $('warn-hint'); if (h) h.textContent = warnText(); }
+  function changed(mode, rebuild) {
+    updateWarn();
+    if (mode === 'commit') pushHistory();
+    if (rebuild) buildPanel();
+    if (mode === 'commit') { updateWorkingSizeIfNeeded(); scheduleRender(false); } else { updateWorkingSizeIfNeeded(); scheduleRender(true); }
+  }
+  let lastCS = 0;
+  function updateWorkingSizeIfNeeded() { if (lastCS !== S.canvasSize) { lastCS = S.canvasSize; updateWorkingSize(); } }
+
+  function buildControl(def, scope) {
+    const id = nextId();
+    const wrap = el('div', 'ctl');
+    if (def.type === 'num') {
+      const lab = el('label', null, def.label); lab.htmlFor = id + 'n';
+      const row = el('div', 'num');
+      const rng = el('input'); rng.type = 'range'; rng.min = def.min; rng.max = def.max; rng.step = def.step; rng.setAttribute('aria-label', def.label + ' slider');
+      const num = el('input'); num.type = 'number'; num.id = id + 'n'; num.step = 'any'; num.inputMode = 'decimal';
+      const show = () => { const v = scope.get(); rng.value = clamp(v, def.min, def.max); num.value = String(v); };
+      show();
+      const apply = (v, mode) => { scope.set(def.int ? Math.round(v) : v); show(); changed(mode, !!def.rebuild); };
+      rng.addEventListener('input', () => apply(Number(rng.value), 'draft'));
+      rng.addEventListener('change', () => apply(Number(rng.value), 'commit'));
+      num.addEventListener('input', () => {
+        if (num.validity.badInput || num.value.trim() === '') return;
+        const v = Number(num.value);
+        if (Number.isFinite(v) && v >= def.hard[0] && v <= def.hard[1]) { scope.set(def.int ? Math.round(v) : v); rng.value = clamp(v, def.min, def.max); changed('draft', false); }
+      });
+      num.addEventListener('change', () => {
+        const raw = num.value.trim();
+        const v = Number(raw);
+        if (num.validity.badInput || raw === '' || !Number.isFinite(v)) { showMsg(def.label + ': enter a finite number. Restored ' + scope.get() + '.', 'err'); show(); return; }
+        if (v < def.hard[0] || v > def.hard[1]) { showMsg(def.label + ': must be between ' + def.hard[0] + ' and ' + def.hard[1] + '. Restored ' + scope.get() + '.', 'err'); show(); return; }
+        clearErr();
+        apply(v, 'commit');
+        if (v < def.min || v > def.max) say(def.label + ' set beyond slider range: ' + v);
+      });
+      row.append(rng, num);
+      wrap.append(lab, row);
+      if (def.palette) wrap.dataset.pal = '1';
+    } else if (def.type === 'select') {
+      const lab = el('label', null, def.label); lab.htmlFor = id;
+      const sel = el('select'); sel.id = id;
+      def.options.forEach((o) => { const op = el('option', null, o[1]); op.value = String(o[0]); sel.appendChild(op); });
+      sel.value = String(scope.get());
+      sel.addEventListener('change', () => { scope.set(Number(sel.value)); changed('commit', true); });
+      wrap.append(lab, sel);
+    } else if (def.type === 'bool') {
+      const lab = el('label', 'chk'); lab.htmlFor = id;
+      const cb = el('input'); cb.type = 'checkbox'; cb.id = id; cb.checked = !!scope.get();
+      cb.addEventListener('change', () => { scope.set(cb.checked); changed('commit', true); });
+      lab.append(cb, el('span', null, def.label));
+      wrap.append(lab);
+    } else if (def.type === 'color') {
+      const lab = el('label', null, def.label); lab.htmlFor = id;
+      const row = el('div', 'row');
+      const ci = el('input'); ci.type = 'color'; ci.id = id; ci.value = scope.get();
+      const hex = el('span', 'foot-label', scope.get());
+      ci.addEventListener('input', () => { scope.set(ci.value.toLowerCase()); hex.textContent = ci.value; changed('draft', false); });
+      ci.addEventListener('change', () => { scope.set(ci.value.toLowerCase()); hex.textContent = ci.value; changed('commit', false); });
+      row.append(ci, hex);
+      wrap.append(lab, row);
+    } else if (def.type === 'text') {
+      const lab = el('label', null, def.label); lab.htmlFor = id;
+      const ti = el('input'); ti.type = 'text'; ti.id = id; ti.value = scope.get(); ti.maxLength = def.max || 64; ti.spellcheck = false; ti.autocomplete = 'off';
+      ti.addEventListener('input', () => { const c = cleanCharset(ti.value); if (c) { scope.set(c); changed('draft', false); } });
+      ti.addEventListener('change', () => {
+        const c = cleanCharset(ti.value);
+        if (!c) { showMsg(def.label + ': needs at least one printable character. Restored.', 'err'); ti.value = scope.get(); return; }
+        scope.set(c); ti.value = c; changed('commit', false);
+      });
+      wrap.append(lab, ti);
+    } else if (def.type === 'palette') {
+      const st = S.settings[S.effect];
+      const lab = el('div', 'lbl', def.label);
+      const box = el('div', 'colors');
+      const n = clamp(Math.round(st.p.count), 2, 8);
+      const arr = st.p.colors;
+      for (let i = 0; i < n; i++) {
+        const sw = el('label', 'swatch');
+        const ci = el('input'); ci.type = 'color'; ci.value = arr[i]; ci.setAttribute('aria-label', 'Palette colour ' + (i + 1));
+        ci.addEventListener('input', () => { arr[i] = ci.value.toLowerCase(); changed('draft', false); });
+        ci.addEventListener('change', () => { arr[i] = ci.value.toLowerCase(); changed('commit', false); });
+        sw.append(ci, el('span', null, String(i + 1)));
+        box.appendChild(sw);
+      }
+      wrap.append(lab, box);
+    }
+    return wrap;
+  }
+  function statScope(obj, key) { return { get: () => obj[key], set: (v) => { obj[key] = v; } }; }
+
+  function buildPanel() {
+    const sc = $('panel-scroll');
+    const keep = sc.scrollTop;
+    sc.textContent = '';
+    const E = BY_ID[S.effect];
+    const st = S.settings[E.id];
+    const hint = el('div', 'hint'); hint.id = 'warn-hint'; hint.setAttribute('aria-live', 'polite');
+    sc.appendChild(hint);
+    E.controls.forEach((c) => {
+      if (c.showIf && !c.showIf(st.p)) return;
+      if (c.type === 'num' && c.key === 'count') c.rebuild = true;
+      sc.appendChild(buildControl(c, statScope(st.p, c.key)));
+    });
+    const det = el('details', 'group');
+    det.open = !!buildPanel.preOpen;
+    det.addEventListener('toggle', () => { buildPanel.preOpen = det.open; });
+    det.appendChild(el('summary', null, 'Image preprocessing'));
+    PRE_CONTROLS.forEach((c) => det.appendChild(buildControl(c, statScope(st.pre, c.key))));
+    sc.appendChild(det);
+    sc.scrollTop = keep;
+    updateWarn();
+  }
+  function buildTop() {
+    const t = $('top-controls');
+    t.textContent = '';
+    t.appendChild(buildControl(TOP_CANVAS, { get: () => S.canvasSize, set: (v) => { S.canvasSize = v; } }));
+    const lab = el('label', 'chk'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = S.showEffect; cb.id = 'show-fx';
+    cb.addEventListener('change', () => { S.showEffect = cb.checked; if (!cb.checked) paintOriginal(); else scheduleRender(false); });
+    lab.append(cb, el('span', null, 'Show effect'));
+    const card = el('div', 'ctl'); card.appendChild(lab); t.appendChild(card);
+    lastCS = S.canvasSize;
+  }
+
+  /* ================= routing / nav ================= */
+  function buildNav() {
+    const ul = $('nav-effects');
+    EFFECTS.forEach((e) => {
+      const li = el('li'); const a = el('a', 'nav-item'); a.href = '#/' + e.route; a.dataset.id = e.id;
+      a.append(el('span', 'tick', '[ ]'), document.createTextNode(e.name));
+      a.addEventListener('click', () => { $('nav').classList.remove('open'); if (!BY_ID[a.dataset.id].embed) loadSample(); });
+      li.appendChild(a); (e.group === 'animate' ? $('nav-animate') : e.group === 'type' ? $('nav-type') : ul).appendChild(li);
+    });
+    const an = $('nav-animate');
+    [].forEach((n) => {
+      const li = el('li'); const b = el('button', 'nav-item'); b.type = 'button'; b.disabled = true; b.title = 'Not built in this version (see README, limitations)';
+      b.append(el('span', 'tick', '[ ]'), document.createTextNode(n + ' (planned)'));
+      li.appendChild(b); an.appendChild(li);
+    });
+    const links = $('nav-links');
+    [['About', 'about'], ['Changelog', 'changelog']].forEach(([n, k]) => {
+      const li = el('li'); const b = el('button', 'nav-item'); b.type = 'button';
+      b.append(el('span', 'tick', '[ ]'), document.createTextNode(n));
+      b.addEventListener('click', () => { $('nav').classList.remove('open'); openDialog(k); });
+      li.appendChild(b); links.appendChild(li);
+    });
+    const li = el('li'); const a = el('a', 'nav-item'); a.href = SUPPORT_URL; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.append(el('span', 'tick', '[↗]'), document.createTextNode('Support'));
+    li.appendChild(a); links.appendChild(li);
+  }
+  const EDITOR_URL = 'https://claude.ai/artifact/QmSbiNLRVP8Zz3r7Q9gaZ1';
+  const SUPPORT_URL = 'https://example.com/moirebench/support';
+  function syncRoute(replace) {
+    const E = BY_ID[S.effect];
+    const want = '#/' + E.route;
+    if (location.hash !== want) { try { history[replace ? 'replaceState' : 'pushState'](null, '', want); } catch (e) { location.hash = want; } }
+    markNav();
+  }
+  function markNav() {
+    const E = BY_ID[S.effect];
+    document.querySelectorAll('#nav .nav-item').forEach((a) => {
+      const on = a.dataset.id === E.id;
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      a.firstChild.textContent = on ? '[*]' : '[ ]';
+    });
+    document.title = E.name + ' · moirebench';
+    document.body.classList.toggle('embed', !!E.embed);
+    if (E.embed) { const f = $('embed-frame'); if (!f.getAttribute('src')) f.setAttribute('src', 'liquid-type.html'); syncEmbedTheme(); }
+    refreshFmtButtons(); updateVbar();
+  }
+  function onHash() {
+    const m = /^#\/([a-z-]+)$/.exec(location.hash);
+    const e = m && Object.prototype.hasOwnProperty.call(BY_ROUTE, m[1]) ? BY_ROUTE[m[1]] : null;
+    if (!e) { syncRoute(true); return; }
+    if (e.id !== S.effect) { animStop(); S.effect = e.id; pushHistory(); buildPanel(); scheduleRender(false); }
+    markNav();
+  }
+
+  /* ================= dialogs ================= */
+  const DLG = {
+    about: ['About moirebench ' + VERSION, [
+      'Lo-fi image, video and type effects for designers: stippling, halftone, dithering, edge, ASCII, CRT, animated Slide and Stack, and Liquid Type.',
+      'Designed and built by Deep Patel (typodeep). Interface in the Apple design language.',
+      'Everything runs in your browser. Your media and settings never leave your device; the page makes no network requests while you edit or export.',
+      'SVG exports come from the same computed shapes as the preview. Show effect only changes the preview; exports always contain the effect.',
+      'Released under the MIT licence. No third-party code is bundled (see THIRD_PARTY.md).',
+    ]],
+    changelog: ['Changelog', ['1.4.0: welcome screen with a built-in sample; the full Liquid Type Grid editor is now built in under Type (OTF, TTF, WOFF and SVG export); the image text effect is now Type on Image; spacing polish. 1.3.0: new Type group with Liquid Type (pixel type with liquid joins; SVG, PNG, video export); Apple-style interface.', '1.0.0: first release. Stippling, Dots, Dithering, Edge, ASCII and CRT; PNG/JPG/WebP/SVG export; WebM/MP4 video export where supported; presets, undo/redo, themes.', '1.2.0: WebM and MP4 export are now available for images too (animated effects record one loop; other effects give a 3 s still clip); Slide and Stack have a play bar with a time scrubber and a loop length. 1.1.1: Bevel depth now runs from -20 to +20 on the slider (negative = embossed, positive = debossed). 1.1.0: Stippling now draws vertical bars like line-screen prints; added Patterns, Distort, Displace, Bevel, Recolor, Scatter, Cellular Automata, Gradients and the Slide and Stack animate tools (raster output; PNG/JPG/WebP, Cellular Automata also SVG).']],
+    support: ['Support', ['Report issues where you host this file.']],
+  };
+  function openDialog(k) {
+    const d = DLG[k];
+    $('dlg-title').textContent = d[0];
+    const b = $('dlg-body'); b.textContent = '';
+    d[1].forEach((t) => b.appendChild(el('p', null, t)));
+    const dlg = $('dlg');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+
+  function syncEmbedTheme() {
+    try {
+      const f = $('embed-frame'), d = f.contentDocument; if (!d || !d.documentElement) return;
+      const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      d.documentElement.setAttribute('data-theme', t);
+    } catch (e) { /* cross-origin or not loaded: ignore */ }
+  }
+  /* ================= theme ================= */
+  const SUN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>';
+  const MOON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>';
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { if (document.body.classList.contains('embed')) syncEmbedTheme(); } catch (e) { /* ignore */ }
+    const b = $('theme-btn');
+    b.innerHTML = t === 'dark' ? SUN : MOON;
+    b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'dark' ? '#121214' : '#f4f2ec');
+  }
+  function initTheme() {
+    const saved = lsGet(THEME_KEY);
+    const t = saved === 'dark' || saved === 'light' ? saved : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(t);
+    $('theme-btn').addEventListener('click', () => {
+      const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(n); lsSet(THEME_KEY, n);
+    });
+  }
+
+  /* ================= pixel type dock (glyph editor) ================= */
+  const BASE_FONT = engineFactory().LIQ_FONT;
+  const pix = { ch: 'A', tool: 'draw', down: false, built: false };
+  const glyphRows = (ch) => (S.font[ch] ? S.font[ch].slice() : (BASE_FONT[ch] || BASE_FONT['?']).split(' '));
+  function pixRender() {
+    const rows = glyphRows(pix.ch), C = 36;
+    const svg = $('pix-grid'); svg.textContent = '';
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) {
+      const rc = document.createElementNS(NS, 'rect');
+      rc.setAttribute('x', c * C + 1); rc.setAttribute('y', r * C + 1); rc.setAttribute('width', C - 2); rc.setAttribute('height', C - 2); rc.setAttribute('rx', 7);
+      rc.setAttribute('class', rows[r][c] === '1' ? 'on' : 'off'); rc.dataset.r = r; rc.dataset.c = c;
+      svg.appendChild(rc);
+    }
+    document.querySelectorAll('#pix-chars button').forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.ch === pix.ch ? 'true' : 'false');
+      b.classList.toggle('mod', !!S.font[b.dataset.ch]);
+    });
+    $('pix-name').textContent = pix.ch === ' ' ? 'Space' : pix.ch;
+    $('pix-tool-draw').setAttribute('aria-pressed', String(pix.tool === 'draw'));
+    $('pix-tool-erase').setAttribute('aria-pressed', String(pix.tool === 'erase'));
+  }
+  function pixSet(r, c, on) {
+    const rows = glyphRows(pix.ch);
+    if ((rows[r][c] === '1') === on) return false;
+    rows[r] = rows[r].slice(0, c) + (on ? '1' : '0') + rows[r].slice(c + 1);
+    S.font[pix.ch] = rows;
+    return true;
+  }
+  function pixCommit() { pixRender(); pushHistory(); autosave(); scheduleRender(false); }
+  function pixEdit(fn) { const rows = glyphRows(pix.ch); S.font[pix.ch] = fn(rows); pixCommit(); }
+  function buildDock() {
+    if (pix.built) return; pix.built = true;
+    const chars = $('pix-chars');
+    Object.keys(BASE_FONT).filter((k) => k !== ' ').forEach((k) => {
+      const b = el('button', null, k); b.type = 'button'; b.dataset.ch = k; b.setAttribute('aria-label', 'Edit ' + k);
+      b.addEventListener('click', () => { pix.ch = k; pixRender(); });
+      chars.appendChild(b);
+    });
+    const svg = $('pix-grid');
+    const hit = (e) => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.dataset && t.dataset.r !== undefined && svg.contains(t) ? t : null; };
+    let changed = false;
+    svg.addEventListener('pointerdown', (e) => { const t = hit(e); if (!t) return; svg.setPointerCapture(e.pointerId); pix.down = true; changed = false; if (pixSet(+t.dataset.r, +t.dataset.c, pix.tool === 'draw')) { changed = true; pixRender(); scheduleRender(true); } });
+    svg.addEventListener('pointermove', (e) => { if (!pix.down) return; const t = hit(e); if (t && pixSet(+t.dataset.r, +t.dataset.c, pix.tool === 'draw')) { changed = true; pixRender(); scheduleRender(true); } });
+    const up = () => { if (!pix.down) return; pix.down = false; if (changed) pixCommit(); };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    $('pix-tool-draw').addEventListener('click', () => { pix.tool = 'draw'; pixRender(); });
+    $('pix-tool-erase').addEventListener('click', () => { pix.tool = 'erase'; pixRender(); });
+    $('pix-clear').addEventListener('click', () => pixEdit(() => Array(7).fill('00000')));
+    $('pix-reset').addEventListener('click', () => { delete S.font[pix.ch]; pixCommit(); });
+    $('pix-mirror').addEventListener('click', () => pixEdit((r) => r.map((s) => s.split('').reverse().join(''))));
+    $('pix-left').addEventListener('click', () => pixEdit((r) => r.map((s) => s.slice(1) + '0')));
+    $('pix-right').addEventListener('click', () => pixEdit((r) => r.map((s) => '0' + s.slice(0, 4))));
+    $('pix-up').addEventListener('click', () => pixEdit((r) => r.slice(1).concat(['00000'])));
+    $('pix-down').addEventListener('click', () => pixEdit((r) => ['00000'].concat(r.slice(0, 6))));
+    $('pix-resetall').addEventListener('click', () => { S.font = {}; pixCommit(); });
+  }
+  function updateDock() {
+    const on = S.effect === 'pixel';
+    $('pixdock').hidden = !on;
+    if (on) { buildDock(); pixRender(); }
+    requestAnimationFrame(applyZoom);
+  }
+
+  /* ================= video ================= */
+  let playing = false, exporting = false, vloop = 0;
+  const isAnimEffect = () => BY_ID[S.effect].group === 'animate';
+  const animImage = () => media.kind === 'image' && isAnimEffect();
+  let anim = { on: false, raf: 0, t0: 0, from: 0 };
+  function updateVbar() {
+    updateDock();
+    $('vbar').classList.toggle('on', media.kind === 'video' || animImage());
+    if (animImage()) syncAnimUI(); else if (media.kind === 'video') updateScrub();
+    if (!animImage() && anim.on) animStop();
+  }
+  function syncAnimUI() {
+    const p = S.settings[S.effect].p, L = Math.max(0.5, p.loop);
+    $('scrub').value = String(Math.round(clamp(p.time, 0, 1) * 1000));
+    $('vtime').textContent = (clamp(p.time, 0, 1) * L).toFixed(1) + 's / ' + L.toFixed(1) + 's';
+  }
+  function animTick(now) {
+    if (!anim.on) return;
+    const p = S.settings[S.effect].p, L = Math.max(0.5, p.loop);
+    p.time = (anim.from + (now - anim.t0) / 1000 / L) % 1;
+    syncAnimUI();
+    if (!videoBusy) { videoBusy = true; stamp++; if (!startJob(false)) videoBusy = false; }
+    anim.raf = requestAnimationFrame(animTick);
+  }
+  function animPlay() {
+    if (anim.on || !animImage()) return;
+    anim.on = true; anim.from = S.settings[S.effect].p.time || 0; anim.t0 = performance.now();
+    $('play-btn').textContent = 'pause';
+    anim.raf = requestAnimationFrame(animTick);
+  }
+  function animStop() {
+    if (!anim.on) return;
+    anim.on = false; cancelAnimationFrame(anim.raf); videoBusy = false;
+    $('play-btn').textContent = 'play';
+    buildPanel(); scheduleRender(false);
+  }
+  const fmtTime = (s) => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+  function frameTick() {
+    if (!playing) return;
+    if (videoBusy) { dropped++; return; }
+    videoBusy = true;
+    stamp++;
+    if (!startJob(false)) videoBusy = false;
+  }
+  function loopStart() {
+    const v = media.video;
+    const myLoop = ++vloop;
+    if ('requestVideoFrameCallback' in v) {
+      const cb = () => { if (myLoop !== vloop || !playing) return; frameTick(); updateScrub(); v.requestVideoFrameCallback(cb); };
+      v.requestVideoFrameCallback(cb);
+    } else {
+      const cb = () => { if (myLoop !== vloop || !playing) return; frameTick(); updateScrub(); requestAnimationFrame(cb); };
+      requestAnimationFrame(cb);
+    }
+  }
+  async function playVideo() {
+    if (media.kind !== 'video') return;
+    const v = media.video;
+    if (v.ended || v.currentTime >= v.duration - 0.05) v.currentTime = 0;
+    try { await v.play(); } catch (e) { showMsg('Could not play the video: ' + e.message, 'err'); return; }
+    playing = true; dropped = 0; frameCount = 0; videoBusy = false;
+    $('play-btn').textContent = 'pause';
+    loopStart();
+  }
+  function stopVideo() {
+    if (media.kind === 'video' && media.video) { try { media.video.pause(); } catch (e) { /* ignore */ } }
+    playing = false; vloop++; videoBusy = false;
+    $('play-btn').textContent = 'play';
+  }
+  function pauseVideo() { if (playing) { stopVideo(); scheduleRender(false); } }
+  function onVideoEnded() { stopVideo(); updateScrub(); if (!exporting) scheduleRender(false); }
+  function updateScrub() {
+    const v = media.video; if (!v || !media.dur) return;
+    $('scrub').value = String(Math.round((v.currentTime / media.dur) * 1000));
+    $('vtime').textContent = fmtTime(v.currentTime) + ' / ' + fmtTime(media.dur);
+  }
+
+  /* ================= export ================= */
+  const FORMATS = [['png', 'PNG'], ['jpg', 'JPG'], ['webp', 'WebP'], ['svg', 'SVG'], ['webm', 'WebM'], ['mp4', 'MP4']];
+  function recorderMime(fmt) {
+    if (typeof MediaRecorder === 'undefined') return null;
+    const cands = fmt === 'mp4' ? ['video/mp4;codecs=avc1', 'video/mp4'] : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    return cands.find((m) => MediaRecorder.isTypeSupported(m)) || null;
+  }
+  function refreshFmtButtons() {
+    const box = $('fmt');
+    box.textContent = '';
+    const E = BY_ID[S.effect];
+    FORMATS.forEach(([k, label]) => {
+      const b = el('button', null, label); b.type = 'button'; b.dataset.fmt = k;
+      let dis = false, why = '';
+      if (k === 'svg' && !E.vector) { dis = true; why = 'SVG is not available for this effect'; }
+      if ((k === 'webm' || k === 'mp4')) {
+        if (!media.kind) { dis = true; why = 'Load an image or video first'; }
+        else if (!recorderMime(k)) { dis = true; why = 'This browser cannot record ' + label; }
+      }
+      b.disabled = dis; if (why) b.title = why;
+      b.setAttribute('aria-pressed', S.fmt === k ? 'true' : 'false');
+      b.addEventListener('click', () => { S.fmt = k; refreshFmtButtons(); });
+      box.appendChild(b);
+    });
+    const cur = box.querySelector('[data-fmt="' + S.fmt + '"]');
+    if (cur && cur.disabled) { S.fmt = 'png'; refreshFmtButtons(); return; }
+    $('q-wrap').hidden = !(S.fmt === 'jpg' || S.fmt === 'webp');
+    $('scale-sel').disabled = S.fmt === 'svg' || S.fmt === 'webm' || S.fmt === 'mp4';
+  }
+  function safeBase(n) {
+    n = String(n || '').replace(/\.[^.]*$/, '').normalize('NFKC').replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/-+/g, '-').replace(/^[-_]+|[-_]+$/g, '').slice(0, 40);
+    return n || 'untitled';
+  }
+  function fileName(ext, scale) {
+    return safeBase(media.name) + '-' + BY_ID[S.effect].route + '-' + W + 'x' + H + (scale > 1 ? '-' + scale + 'x' : '') + '.' + ext;
+  }
+  function download(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  }
+  async function ensureFull() {
+    if (lastFull && lastFull.stamp === stamp && lastFull.eff === S.effect) return lastFull;
+    for (let i = 0; i < 3; i++) {
+      const ok = await renderAwait(false);
+      if (!ok) break;
+      if (lastFull && lastFull.stamp === stamp && lastFull.eff === S.effect) return lastFull;
+    }
+    throw new Error('Could not render the current settings.');
+  }
+  function toBlob(canvas, type, q) { return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('Browser could not encode ' + type + '.'))), type, q)); }
+
+  async function doExport() {
+    if (!media.kind) return showMsg('Load an image or video first.', 'err');
+    if (exporting) return;
+    const fmt = S.fmt;
+    if (fmt === 'webm' || fmt === 'mp4') return media.kind === 'video' ? exportVideo(fmt) : exportClip(fmt);
+    const scale = fmt === 'svg' ? 1 : Number($('scale-sel').value);
+    $('export-btn').disabled = true;
+    try {
+      pauseVideo();
+      showMsg('Rendering export…', 'ok');
+      const lf = await ensureFull();
+      let blob, ext = fmt;
+      if (fmt === 'svg') {
+        blob = new Blob([sceneToSVG(lf.res)], { type: 'image/svg+xml' });
+      } else {
+        const ow = Math.round(W * scale), oh = Math.round(H * scale);
+        if (ow > 16384 || oh > 16384 || ow * oh > 120e6) throw new Error('Export size ' + ow + '×' + oh + ' is too large for this browser. Use a smaller scale or canvas size.');
+        const c = newCanvas(ow, oh);
+        const ctx = c.getContext('2d');
+        if (fmt === 'jpg') {
+          const bgc = lf.res.paper || '#ffffff';
+          ctx.fillStyle = lf.res.transparent ? '#ffffff' : bgc; ctx.fillRect(0, 0, ow, oh);
+          const t = newCanvas(ow, oh);
+          await paintResult(t.getContext('2d'), lf.res, scale, { params: lf.params, pre: lf.pre });
+          ctx.drawImage(t, 0, 0);
+          ext = 'jpg';
+          blob = await toBlob(c, 'image/jpeg', S.quality);
+        } else {
+          await paintResult(ctx, lf.res, scale, { params: lf.params, pre: lf.pre });
+          blob = await toBlob(c, fmt === 'webp' ? 'image/webp' : 'image/png', S.quality);
+          if (fmt === 'webp' && blob.type !== 'image/webp') throw new Error('This browser cannot encode WebP.');
+        }
+      }
+      download(blob, fileName(ext, scale));
+      showMsg('Exported ' + fileName(ext, scale) + ' (' + (blob.size / 1024).toFixed(0) + ' KB).', 'ok');
+      say('Export complete');
+    } catch (e) {
+      showMsg(e && e.message ? e.message : 'Export failed.', 'err');
+    } finally { $('export-btn').disabled = false; }
+  }
+
+  let exportCancel = false;
+  async function exportVideo(fmt) {
+    const mime = recorderMime(fmt);
+    if (!mime) return showMsg('This browser cannot record ' + fmt.toUpperCase() + '.', 'err');
+    if (!view.captureStream) return showMsg('This browser cannot capture canvas video.', 'err');
+    const v = media.video;
+    exporting = true; exportCancel = false;
+    $('export-btn').disabled = true; $('prog').hidden = false; $('prog-bar').value = 0;
+    const wasShow = S.showEffect; S.showEffect = true;
+    let rec = null, stream = null, timer = 0;
+    try {
+      stopVideo();
+      v.currentTime = 0;
+      await new Promise((r) => { const h = () => { v.removeEventListener('seeked', h); r(); }; v.addEventListener('seeked', h); if (v.currentTime === 0) setTimeout(r, 30); });
+      const ok = await renderAwait(false);
+      if (!ok) throw new Error('Could not render the first frame.');
+      stream = view.captureStream(30);
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: clamp(W * H * 30 * 0.12, 2e6, 30e6) });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      const stopped = new Promise((r) => (rec.onstop = r));
+      rec.start(500);
+      await playVideo();
+      timer = setInterval(() => { $('prog-bar').value = media.dur ? v.currentTime / media.dur : 0; }, 200);
+      await new Promise((r) => {
+        const chk = setInterval(() => { if (exportCancel || v.ended || !playing) { clearInterval(chk); r(); } }, 100);
+      });
+      await new Promise((r) => setTimeout(r, 400));
+      rec.stop(); await stopped;
+      if (exportCancel) { showMsg('Video export cancelled.', 'warn'); }
+      else {
+        const blob = new Blob(chunks, { type: mime.split(';')[0] });
+        if (!blob.size) throw new Error('The recording was empty.');
+        download(blob, fileName(fmt, 1));
+        showMsg('Exported ' + fileName(fmt, 1) + ' (' + (blob.size / 1048576).toFixed(1) + ' MB' + (dropped ? '; ' + dropped + ' frames skipped to keep real time' : '') + ').', 'ok');
+      }
+    } catch (e) {
+      showMsg(e && e.message ? e.message : 'Video export failed.', 'err');
+      try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (x) { /* ignore */ }
+    } finally {
+      clearInterval(timer);
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      stopVideo();
+      exporting = false; S.showEffect = wasShow;
+      $('export-btn').disabled = false; $('prog').hidden = true;
+      scheduleRender(false);
+    }
+  }
+
+  /* Image source: record the animated effect for one loop (or a 3 s still clip for static effects). */
+  async function exportClip(fmt) {
+    const mime = recorderMime(fmt);
+    if (!mime) return showMsg('This browser cannot record ' + fmt.toUpperCase() + '.', 'err');
+    if (!view.captureStream) return showMsg('This browser cannot capture canvas video.', 'err');
+    const st = S.settings[S.effect], animated = isAnimEffect();
+    const dur = animated ? clamp(st.p.loop, 0.5, 60) : 3, oldTime = st.p.time;
+    if (anim.on) { anim.on = false; cancelAnimationFrame(anim.raf); $('play-btn').textContent = 'play'; }
+    exporting = true; exportCancel = false;
+    $('export-btn').disabled = true; $('prog').hidden = false; $('prog-bar').value = 0;
+    const wasShow = S.showEffect; S.showEffect = true;
+    let rec = null, stream = null;
+    try {
+      if (animated) st.p.time = 0;
+      if (!(await renderAwait(false))) throw new Error('Could not render the first frame.');
+      stream = view.captureStream(0);
+      const track = stream.getVideoTracks()[0];
+      const push = () => { if (track && track.requestFrame) track.requestFrame(); };
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: clamp(W * H * 30 * 0.12, 2e6, 30e6) });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      const stopped = new Promise((r) => (rec.onstop = r));
+      rec.start(500); push();
+      const t0 = performance.now();
+      let frames = 0;
+      for (;;) {
+        const el2 = (performance.now() - t0) / 1000;
+        if (exportCancel || el2 >= dur) break;
+        $('prog-bar').value = el2 / dur;
+        if (animated) { st.p.time = el2 / dur; if (!(await renderAwait(false))) throw new Error('Render failed during export.'); }
+        push(); frames++;
+        await new Promise((r) => setTimeout(r, 33));
+      }
+      push();
+      await new Promise((r) => setTimeout(r, 300));
+      rec.stop(); await stopped;
+      if (exportCancel) showMsg('Video export cancelled.', 'warn');
+      else {
+        const blob = new Blob(chunks, { type: mime.split(';')[0] });
+        if (!blob.size) throw new Error('The recording was empty.');
+        download(blob, fileName(fmt, 1));
+        showMsg('Exported ' + fileName(fmt, 1) + ' (' + dur.toFixed(1) + ' s, ' + (blob.size / 1048576).toFixed(1) + ' MB).', 'ok');
+      }
+    } catch (e) {
+      showMsg(e && e.message ? e.message : 'Video export failed.', 'err');
+      try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (x) { /* ignore */ }
+    } finally {
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      st.p.time = oldTime;
+      exporting = false; S.showEffect = wasShow;
+      $('export-btn').disabled = false; $('prog').hidden = true;
+      buildPanel(); updateVbar(); scheduleRender(false);
+    }
+  }
+
+  /* ================= presets ================= */
+  function savePreset() {
+    const blob = new Blob([JSON.stringify(exportState(), null, 2)], { type: 'application/json' });
+    download(blob, 'moirebench-preset.json');
+    showMsg('Preset downloaded.', 'ok');
+  }
+  async function loadPreset(file) {
+    if (!file) return;
+    try {
+      if (file.size > LIMITS.preset) throw new Error('Preset file is too large (limit ' + LIMITS.preset / 1024 + ' KB).');
+      const text = await file.text();
+      let obj;
+      try { obj = JSON.parse(text); } catch (e) { throw new Error('Preset is not valid JSON.'); }
+      const clean = sanitizeState(obj);
+      applyState(clean);
+      pushHistory();
+      afterStateReplaced();
+      showMsg('Preset restored.', 'ok');
+    } catch (e) {
+      showMsg('Preset not loaded: ' + String(e.message || e).replace(/\.$/, '') + '. Your current settings are unchanged.', 'err');
+    }
+  }
+
+  /* ================= wiring ================= */
+  function openPicker() { $('file-in').value = ''; $('file-in').click(); }
+  function init() {
+    probeStorage();
+    initTheme();
+    $('upload-kbd').textContent = MOD + 'O'; $('export-kbd').textContent = MOD + 'S';
+    buildNav();
+    // restore saved state
+    const saved = lsGet(STORE_KEY);
+    if (saved) { try { applyState(sanitizeState(JSON.parse(saved))); } catch (e) { /* ignore corrupt autosave */ } }
+    const m = /^#\/([a-z-]+)$/.exec(location.hash);
+    if (m && Object.prototype.hasOwnProperty.call(BY_ROUTE, m[1])) S.effect = BY_ROUTE[m[1]].id;
+    syncRoute(true);
+    buildTop(); buildPanel(); refreshFmtButtons();
+    pushHistory();
+    window.addEventListener('hashchange', onHash);
+
+    $('upload-btn').addEventListener('click', openPicker);
+    $('start-btn').addEventListener('click', () => { loadSample(); });
+    $('file-in').addEventListener('change', (e) => loadFile(e.target.files[0]));
+    $('preset-save').addEventListener('click', savePreset);
+    $('preset-load').addEventListener('click', () => { $('preset-in').value = ''; $('preset-in').click(); });
+    $('preset-in').addEventListener('change', (e) => loadPreset(e.target.files[0]));
+    $('dlg-close').addEventListener('click', () => { const d = $('dlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
+    $('undo-btn').addEventListener('click', undo);
+    $('redo-btn').addEventListener('click', redo);
+    $('reset-btn').addEventListener('click', () => { S.settings[S.effect] = defaultsFor(BY_ID[S.effect]); pushHistory(); buildPanel(); scheduleRender(false); });
+    $('export-btn').addEventListener('click', doExport);
+    $('prog-cancel').addEventListener('click', () => { exportCancel = true; });
+    $('scale-sel').addEventListener('change', (e) => { S.scale = Number(e.target.value); });
+    $('q-rng').addEventListener('input', (e) => { S.quality = Number(e.target.value); $('q-out').textContent = S.quality.toFixed(2); });
+    $('zoom-sel').addEventListener('change', (e) => { S.zoom = e.target.value; applyZoom(); });
+    $('menu-btn').addEventListener('click', () => { const n = $('nav'); const o = n.classList.toggle('open'); $('menu-btn').setAttribute('aria-expanded', String(o)); });
+    $('play-btn').addEventListener('click', () => { if (animImage()) return anim.on ? animStop() : animPlay(); return playing ? pauseVideo() : playVideo(); });
+    $('scrub').addEventListener('input', (e) => { if (animImage()) { if (anim.on) animStop(); S.settings[S.effect].p.time = Number(e.target.value) / 1000; syncAnimUI(); scheduleRender(true); return; } if (!media.video) return; pauseVideo(); media.video.currentTime = (Number(e.target.value) / 1000) * media.dur; });
+    new ResizeObserver(applyZoom).observe($('stage'));
+
+    // drag and drop / paste
+    const wrap = $('stage-wrap');
+    window.addEventListener('dragover', (e) => { e.preventDefault(); wrap.classList.add('drag'); });
+    window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) wrap.classList.remove('drag'); });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault(); wrap.classList.remove('drag');
+      const fs = e.dataTransfer && e.dataTransfer.files;
+      if (!fs || !fs.length) return showMsg('Drop an image or MP4 file.', 'err');
+      if (fs.length > 1) showMsg('Only the first file is used.', 'warn');
+      loadFile(fs[0]);
+    });
+    window.addEventListener('paste', (e) => {
+      const fs = e.clipboardData && e.clipboardData.files;
+      if (fs && fs.length) { e.preventDefault(); loadFile(fs[0]); }
+    });
+    window.addEventListener('keydown', (e) => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (!mod) return;
+      const k = e.key.toLowerCase();
+      const inField = e.target && (e.target.type === 'text' || e.target.type === 'number');
+      if (k === 'o') { e.preventDefault(); openPicker(); }
+      else if (k === 's') { e.preventDefault(); doExport(); }
+      else if (k === 'z' && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+      else if (k === 'y' && !inField) { e.preventDefault(); redo(); }
+    });
+    window.addEventListener('error', (e) => { showMsg('Unexpected error: ' + (e.message || 'see console'), 'err'); });
+    window.addEventListener('unhandledrejection', (e) => { showMsg('Unexpected error: ' + ((e.reason && e.reason.message) || 'see console'), 'err'); });
+    // test/automation hook, read-only information
+    window.__mb = { EFFECTS, PRE_CONTROLS, TOP_CANVAS, get state() { return S; }, get media() { return media; }, get lastFull() { return lastFull; }, sceneToSVG, paintResult, loadFile, doExport, GL, get W() { return W; }, get H() { return H; }, get status() { return lastStatus; }, renderAwait, sanitizeState, setStorageOK: (v) => { storageOK = v; } };
+  }
+  init();
+})();
+</script>
+</body>
+</html>
