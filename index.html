@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uJ+OsV0f8ojJpi0/caPbnFCS0mI0APF54lx2k4tRo8U='; style-src 'sha256-PrAFOJTVFwcEdVUUkxwpDm/DL4KhlKvr8WPRxm/ivCI='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9WoHoec/4MuNjHAdqArPEVBJet3HGHi2HupwPJKZU8U='; style-src 'sha256-PrAFOJTVFwcEdVUUkxwpDm/DL4KhlKvr8WPRxm/ivCI='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>moirebench · lo-fi image and video effects</title>
 <meta name="description" content="moirebench: apply stippling, halftone, dithering, patterns, distortion, bevel, animation and pixel type effects to images and video in your browser. Export PNG, JPG, WebP, SVG and WebM. Everything runs on your device.">
@@ -295,7 +295,7 @@ body.embed #app{grid-template-columns:216px minmax(0,1fr)}
     </div>
   </section>
 
-  <iframe id="embed-frame" title="Liquid Type Grid" hidden></iframe>
+  <iframe id="embed-frame" title="Type tool" hidden></iframe>
   <main id="stage-wrap" aria-label="Preview">
     <div id="pixdock" hidden>
       <div class="pix-col pix-chars-col"><div class="pix-h">Characters</div><div id="pix-chars" role="group" aria-label="Characters"></div></div>
@@ -1332,7 +1332,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
 /* moirebench app: UI, state, rendering, export. No network access of any kind. */
 (function () {
   'use strict';
-  const VERSION = '1.4.0';
+  const VERSION = '1.5.0';
   const SCHEMA = 1;
   const STORE_KEY = 'moirebench.v1';
   const THEME_KEY = 'moirebench.theme';
@@ -1599,8 +1599,8 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       ],
     },
   ];
-  { const lq = EFFECTS.find((x) => x.id === 'liquid'); EFFECTS.splice(EFFECTS.indexOf(lq), 1, { id: 'ltg', route: 'liquid-type', name: 'Liquid Type', embed: true, vector: true, controls: [] }); }
-  EFFECTS.forEach((e) => { e.group = (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
+  { const lq = EFFECTS.find((x) => x.id === 'liquid'); EFFECTS.splice(EFFECTS.indexOf(lq), 1, { id: 'ltg', route: 'liquid-pixel', name: 'Liquid Pixel', embed: 'liquid-type.html', vector: true, controls: [] }); EFFECTS.splice(EFFECTS.indexOf(EFFECTS.find((x) => x.id === 'ltg')) + 1, 0, { id: 'hand', route: 'handwriting', name: 'Handwriting', embed: 'handwriting.html', vector: true, controls: [] }); }
+  EFFECTS.forEach((e) => { e.group = (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg' || e.id === 'hand') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
   const BY_ID = {}; const BY_ROUTE = {};
   EFFECTS.forEach((e) => { BY_ID[e.id] = e; BY_ROUTE[e.route] = e; });
   const PRE_BY_KEY = {}; PRE_CONTROLS.forEach((c) => (PRE_BY_KEY[c.key] = c));
@@ -2541,10 +2541,11 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     });
     document.title = E.name + ' · moirebench';
     document.body.classList.toggle('embed', !!E.embed);
-    if (E.embed) { const f = $('embed-frame'); if (!f.getAttribute('src')) f.setAttribute('src', 'liquid-type.html'); syncEmbedTheme(); }
+    if (E.embed) { const f = $('embed-frame'); if (f.getAttribute('src') !== E.embed) { f.setAttribute('src', E.embed); f.addEventListener('load', syncEmbedTheme, { once: true }); } syncEmbedTheme(); }
     refreshFmtButtons(); updateVbar();
   }
   function onHash() {
+    if (location.hash === '#/liquid-type') { location.replace('#/liquid-pixel'); return; }
     const m = /^#\/([a-z-]+)$/.exec(location.hash);
     const e = m && Object.prototype.hasOwnProperty.call(BY_ROUTE, m[1]) ? BY_ROUTE[m[1]] : null;
     if (!e) { syncRoute(true); return; }
@@ -2555,13 +2556,13 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   /* ================= dialogs ================= */
   const DLG = {
     about: ['About moirebench ' + VERSION, [
-      'Lo-fi image, video and type effects for designers: stippling, halftone, dithering, edge, ASCII, CRT, animated Slide and Stack, and Liquid Type.',
+      'Lo-fi image, video and type effects for designers: stippling, halftone, dithering, edge, ASCII, CRT, animated Slide and Stack, Liquid Pixel and a Handwriting font maker.',
       'Designed and built by Deep Patel (typodeep). Interface in the Apple design language.',
       'Everything runs in your browser. Your media and settings never leave your device; the page makes no network requests while you edit or export.',
       'SVG exports come from the same computed shapes as the preview. Show effect only changes the preview; exports always contain the effect.',
       'Released under the MIT licence. No third-party code is bundled (see THIRD_PARTY.md).',
     ]],
-    changelog: ['Changelog', ['1.4.0: welcome screen with a built-in sample; the full Liquid Type Grid editor is now built in under Type (OTF, TTF, WOFF and SVG export); the image text effect is now Type on Image; spacing polish. 1.3.0: new Type group with Liquid Type (pixel type with liquid joins; SVG, PNG, video export); Apple-style interface.', '1.0.0: first release. Stippling, Dots, Dithering, Edge, ASCII and CRT; PNG/JPG/WebP/SVG export; WebM/MP4 video export where supported; presets, undo/redo, themes.', '1.2.0: WebM and MP4 export are now available for images too (animated effects record one loop; other effects give a 3 s still clip); Slide and Stack have a play bar with a time scrubber and a loop length. 1.1.1: Bevel depth now runs from -20 to +20 on the slider (negative = embossed, positive = debossed). 1.1.0: Stippling now draws vertical bars like line-screen prints; added Patterns, Distort, Displace, Bevel, Recolor, Scatter, Cellular Automata, Gradients and the Slide and Stack animate tools (raster output; PNG/JPG/WebP, Cellular Automata also SVG).']],
+    changelog: ['Changelog', ['1.5.0: Liquid Type is now Liquid Pixel; new Handwriting font editor under Type (draw letters with the mouse, tune thickness, roundness and smoothness, export OTF, TTF, WOFF). 1.4.0: welcome screen with a built-in sample; the full Liquid Type Grid editor is now built in under Type (OTF, TTF, WOFF and SVG export); the image text effect is now Type on Image; spacing polish. 1.3.0: new Type group with Liquid Type (pixel type with liquid joins; SVG, PNG, video export); Apple-style interface.', '1.0.0: first release. Stippling, Dots, Dithering, Edge, ASCII and CRT; PNG/JPG/WebP/SVG export; WebM/MP4 video export where supported; presets, undo/redo, themes.', '1.2.0: WebM and MP4 export are now available for images too (animated effects record one loop; other effects give a 3 s still clip); Slide and Stack have a play bar with a time scrubber and a loop length. 1.1.1: Bevel depth now runs from -20 to +20 on the slider (negative = embossed, positive = debossed). 1.1.0: Stippling now draws vertical bars like line-screen prints; added Patterns, Distort, Displace, Bevel, Recolor, Scatter, Cellular Automata, Gradients and the Slide and Stack animate tools (raster output; PNG/JPG/WebP, Cellular Automata also SVG).']],
     support: ['Support', ['Report issues where you host this file.']],
   };
   function openDialog(k) {
@@ -2974,6 +2975,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     // restore saved state
     const saved = lsGet(STORE_KEY);
     if (saved) { try { applyState(sanitizeState(JSON.parse(saved))); } catch (e) { /* ignore corrupt autosave */ } }
+    if (location.hash === '#/liquid-type') { location.replace('#/liquid-pixel'); return; }
     const m = /^#\/([a-z-]+)$/.exec(location.hash);
     if (m && Object.prototype.hasOwnProperty.call(BY_ROUTE, m[1])) S.effect = BY_ROUTE[m[1]].id;
     syncRoute(true);
