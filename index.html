@@ -2,10 +2,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oHFifQ8Ol0I21n+KTUiL0ErQd1J6a2MtFyo4aM8Si0c='; style-src 'sha256-6ZMgb/5y2ZfMysAMwaxR32z7rUornECEuFPHjPJkhEc='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JlelieOvOX2Edm1p3H1VuMwcvNXMw7BLNKpDKWEhHKE='; style-src 'sha256-6ZMgb/5y2ZfMysAMwaxR32z7rUornECEuFPHjPJkhEc='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>moirebench · lo-fi image and video effects</title>
-<meta name="description" content="moirebench: apply stippling, halftone, dithering, patterns, distortion, bevel, animation and pixel type effects to images and video, and make 23 kinetic-type animations, in your browser. Export PNG, JPG, WebP, SVG and WebM. Everything runs on your device.">
+<meta name="description" content="moirebench: apply stippling, halftone, dithering, patterns, distortion, bevel, animation and pixel type effects to images and video, and make 22 kinetic-type animations, in your browser. Export PNG, JPG, WebP, SVG and WebM. Everything runs on your device.">
 <meta name="author" content="moirebench contributors">
 <link rel="canonical" href="https://moirebench.vercel.app/">
 <meta name="theme-color" content="#f2f2f7">
@@ -273,8 +273,6 @@ body.kin #view{cursor:default}#view.orbit{cursor:grabbing}
       <ul id="nav-animate"></ul>
       <h2 class="g-type">Type</h2>
       <ul id="nav-type"></ul>
-      <h2 class="g-atype">Animate type</h2>
-      <ul id="nav-atype"></ul>
       <div class="nav-spacer"></div>
       <ul id="nav-links"></ul>
     </div>
@@ -582,7 +580,7 @@ const KC = (function () {
   Sim.prototype.at = function (key, frame, init, step) {
     if (this.key !== key || this.frame > frame || !this.state) { this.key = key; this.state = init(); this.frame = 0; }
     let guard = 0;
-    while (this.frame < frame && guard++ < 6000) { step(this.state, this.frame); this.frame++; }
+    while (this.frame < frame && guard++ < 9000) { step(this.state, this.frame); this.frame++; }
     return this.state;
   };
 
@@ -1324,7 +1322,7 @@ const KIN_DEFS = (function () {
     if (!m.noText) c.push(AREA('text', 'Text (one or more lines)', m.text, { max: 600, rows: 3 }));
     if (!m.noText) c.push(B('upper', 'Uppercase', true));
     if (m.fonts) c.push(SEL('font', 'Font', 0, FONTS));
-    c.push(N('speedMul', 'Speed', 0.25, 4, 0.05, 1, { unit: '× speed; the loop gets shorter as speed goes up', hard: [0.05, 20] }));
+    c.push(N('duration', 'Timeline length', 3, 120, 1, 6, { unit: 'seconds for one full loop of the animation (3 to 120)', hard: [1, 600], int: false }));
     c.push(SEL('aspect', 'Shape of the picture', 0, ASPECTS));
     c.push(B('transp', 'Transparent background in PNG, SVG and PNG sequence', false));
     m.controls.forEach((x) => c.push(x));
@@ -1334,7 +1332,7 @@ const KIN_DEFS = (function () {
     if (bgd && pld && KC.lum(bgd.def) > 0.42 && pld.def.c.every((h) => KC.lum(h) > 0.25)) pld.def = { c: ['#e4002b', '#0057b8', '#008a4b', '#ff8a00', '#7b2cbf'], on: [true, true, true, true, true] };
     c.push({ type: 'kinexp', nv: true });
     const E = {
-      id: m.id, route: m.route, name: m.name, kin: true, group: 'atype', vector: true, controls: c, presets: m.presets || [], mode: m,
+      id: m.id, route: m.route, name: m.name, kin: true, group: 'animate', vector: true, controls: c, presets: m.presets || [], mode: m,
       warn: (p) => {
         if (m.id === 'flash') return NOTES.flash + (p.limit ? '' : ' The limiter is OFF.');
         if (m.id === 'snap' && p.flash > 0.2 && p.beats > 6) return NOTES.snap;
@@ -1343,7 +1341,7 @@ const KIN_DEFS = (function () {
     };
     return E;
   }
-  const list = KM.MODES.map(wrap);
+  const list = KM.MODES.filter((m) => m.id !== 'troupe').map(wrap);
   return { list, ASP, FONT_CSS };
 })();
 
@@ -2574,7 +2572,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       id: 'slide', route: 'slide', name: 'Slide', vector: false,
       controls: [
         { key: 'time', type: 'num', label: 'Time (0–1 loop)', min: 0, max: 1, step: 0.01, def: 0.3, hard: [-1000, 1000] },
-        { key: 'loop', type: 'num', label: 'Loop length (s)', min: 1, max: 30, step: 0.5, def: 4, hard: [0.5, 600] },
+        { key: 'loop', type: 'num', label: 'Loop length (s)', min: 1, max: 120, step: 0.5, def: 4, hard: [0.5, 600] },
         { key: 'dir', type: 'select', label: 'Direction', def: 0, options: [[0, 'Horizontal bands'], [1, 'Vertical bands']] },
         { key: 'mode', type: 'select', label: 'Motion', def: 0, options: [[0, 'Loop scroll'], [1, 'Wobble']] },
         { key: 'bands', type: 'num', label: 'Bands', min: 1, max: 100, step: 1, int: true, def: 12, hard: [1, 4000] },
@@ -2588,7 +2586,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       id: 'stack', route: 'stack', name: 'Stack', vector: false,
       controls: [
         { key: 'time', type: 'num', label: 'Time (0–1 loop)', min: 0, max: 1, step: 0.01, def: 0, hard: [-1000, 1000] },
-        { key: 'loop', type: 'num', label: 'Loop length (s)', min: 1, max: 30, step: 0.5, def: 4, hard: [0.5, 600] },
+        { key: 'loop', type: 'num', label: 'Loop length (s)', min: 1, max: 120, step: 0.5, def: 4, hard: [0.5, 600] },
         { key: 'layers', type: 'num', label: 'Layers', min: 1, max: 40, step: 1, int: true, def: 8, hard: [1, 64] },
         { key: 'shrink', type: 'num', label: 'Shrink per layer (%)', min: 0, max: 40, step: 0.5, def: 10, hard: [0, 90] },
         { key: 'twist', type: 'num', label: 'Twist per layer (°)', min: -90, max: 90, step: 1, def: 6, hard: [-BIG, BIG] },
@@ -2602,7 +2600,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   ];
   { const lq = EFFECTS.find((x) => x.id === 'liquid'); EFFECTS.splice(EFFECTS.indexOf(lq), 1, { id: 'ltg', route: 'liquid-pixel', name: 'Liquid Pixel', embed: 'liquid-type.html', vector: true, controls: [] }); EFFECTS.splice(EFFECTS.indexOf(EFFECTS.find((x) => x.id === 'ltg')) + 1, 0, { id: 'hand', route: 'handwriting', name: 'Handwriting', embed: 'handwriting.html', vector: true, controls: [] }); }
   EFFECTS.push(...KIN_DEFS.list);
-  EFFECTS.forEach((e) => { e.group = e.kin ? 'atype' : (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg' || e.id === 'hand') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
+  EFFECTS.forEach((e) => { e.group = e.kin ? 'animate' : (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg' || e.id === 'hand') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
   const BY_ID = {}; const BY_ROUTE = {};
   EFFECTS.forEach((e) => { BY_ID[e.id] = e; BY_ROUTE[e.route] = e; });
   const PRE_BY_KEY = {}; PRE_CONTROLS.forEach((c) => (PRE_BY_KEY[c.key] = c));
@@ -3516,7 +3514,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       const li = el('li'); const a = el('a', 'nav-item'); a.href = '#/' + e.route; a.dataset.id = e.id;
       a.append(el('span', 'tick', '[ ]'), document.createTextNode(e.name));
       a.addEventListener('click', () => { $('nav').classList.remove('open'); if (!BY_ID[a.dataset.id].embed && !BY_ID[a.dataset.id].kin) loadSample(); });
-      li.appendChild(a); (e.group === 'animate' ? $('nav-animate') : e.group === 'type' ? $('nav-type') : e.group === 'atype' ? $('nav-atype') : ul).appendChild(li);
+      li.appendChild(a); (e.group === 'animate' ? $('nav-animate') : e.group === 'type' ? $('nav-type') : ul).appendChild(li);
     });
     const an = $('nav-animate');
     [].forEach((n) => {
@@ -3550,7 +3548,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       a.firstChild.textContent = on ? '[*]' : '[ ]';
     });
-    document.title = E.name + (E.kin ? ' · Animate type · moirebench' : ' · moirebench');
+    document.title = E.name + (E.kin ? ' · Animate · moirebench' : ' · moirebench');
     document.body.classList.toggle('embed', !!E.embed);
     if (E.kin) { if (!KIN.on) kinEnter(); else { kinSize(); kinApplyCanvas(); KIN.sim.key = ''; KIN.frame = 0; KIN.dirty = true; kinSyncPlayBtns(); } } else if (KIN.on) kinLeave();
     if (E.embed) { const f = $('embed-frame'); if (f.getAttribute('src') !== E.embed) { f.setAttribute('src', E.embed); f.addEventListener('load', syncEmbedTheme, { once: true }); } syncEmbedTheme(); }
@@ -3569,13 +3567,13 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   /* ================= dialogs ================= */
   const DLG = {
     about: ['About moirebench ' + VERSION, [
-      'Lo-fi image, video and type effects for designers: stippling, halftone, dithering, edge, ASCII, CRT, animated Slide and Stack, Liquid Pixel, a Handwriting font maker, and 23 kinetic-type modes under Animate type.',
+      'Lo-fi image, video and type effects for designers: stippling, halftone, dithering, edge, ASCII, CRT, animated Slide and Stack, Liquid Pixel, a Handwriting font maker, and 23 kinetic-type modes under Animate.',
       'Designed and built by Deep Patel (typodeep). Interface in the Apple design language.',
       'Everything runs in your browser. Your media and settings never leave your device; the page makes no network requests while you edit or export.',
       'SVG exports come from the same computed shapes as the preview. Show effect only changes the preview; exports always contain the effect.',
       'Released under the MIT licence. No third-party code is bundled (see THIRD_PARTY.md).',
     ]],
-    changelog: ['Changelog', ['1.6.0: new Animate type area with 23 kinetic-type modes (Drum, Field, Bands, Spiral, Banner, Lens, Steps, Strip, Layers, Hazard, Cord, Badge, Pile, Strips, Snap, Flash, Burst, Collision, Tick, Vessel, Gleam, Thrust, Troupe), each with presets, Randomise, seamless loops, share links and PNG, SVG, WebM, MP4, GIF, PNG-sequence and JSON export. 1.5.0: Liquid Type is now Liquid Pixel; new Handwriting font editor under Type (draw letters with the mouse, tune thickness, roundness and smoothness, export OTF, TTF, WOFF). 1.4.0: welcome screen with a built-in sample; the full Liquid Type Grid editor is now built in under Type (OTF, TTF, WOFF and SVG export); the image text effect is now Type on Image; spacing polish. 1.3.0: new Type group with Liquid Type (pixel type with liquid joins; SVG, PNG, video export); Apple-style interface.', '1.0.0: first release. Stippling, Dots, Dithering, Edge, ASCII and CRT; PNG/JPG/WebP/SVG export; WebM/MP4 video export where supported; presets, undo/redo, themes.', '1.2.0: WebM and MP4 export are now available for images too (animated effects record one loop; other effects give a 3 s still clip); Slide and Stack have a play bar with a time scrubber and a loop length. 1.1.1: Bevel depth now runs from -20 to +20 on the slider (negative = embossed, positive = debossed). 1.1.0: Stippling now draws vertical bars like line-screen prints; added Patterns, Distort, Displace, Bevel, Recolor, Scatter, Cellular Automata, Gradients and the Slide and Stack animate tools (raster output; PNG/JPG/WebP, Cellular Automata also SVG).']],
+    changelog: ['Changelog', ['1.6.0: new kinetic-type modes in the Animate group (22 modes: Drum, Field, Bands, Spiral, Banner, Lens, Steps, Strip, Layers, Hazard, Cord, Badge, Pile, Strips, Snap, Flash, Burst, Collision, Tick, Vessel, Gleam, Thrust), each with presets, a 3 to 120 second timeline length, Randomise, seamless loops, share links and PNG, SVG, WebM, MP4, GIF, PNG-sequence and JSON export. 1.5.0: Liquid Type is now Liquid Pixel; new Handwriting font editor under Type (draw letters with the mouse, tune thickness, roundness and smoothness, export OTF, TTF, WOFF). 1.4.0: welcome screen with a built-in sample; the full Liquid Type Grid editor is now built in under Type (OTF, TTF, WOFF and SVG export); the image text effect is now Type on Image; spacing polish. 1.3.0: new Type group with Liquid Type (pixel type with liquid joins; SVG, PNG, video export); Apple-style interface.', '1.0.0: first release. Stippling, Dots, Dithering, Edge, ASCII and CRT; PNG/JPG/WebP/SVG export; WebM/MP4 video export where supported; presets, undo/redo, themes.', '1.2.0: WebM and MP4 export are now available for images too (animated effects record one loop; other effects give a 3 s still clip); Slide and Stack have a play bar with a time scrubber and a loop length. 1.1.1: Bevel depth now runs from -20 to +20 on the slider (negative = embossed, positive = debossed). 1.1.0: Stippling now draws vertical bars like line-screen prints; added Patterns, Distort, Displace, Bevel, Recolor, Scatter, Cellular Automata, Gradients and the Slide and Stack animate tools (raster output; PNG/JPG/WebP, Cellular Automata also SVG).']],
     support: ['Support', ['Report issues where you host this file.']],
   };
   function openDialog(k) {
@@ -3682,7 +3680,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
 
   /* ================= video ================= */
   let playing = false, exporting = false, vloop = 0;
-  const isAnimEffect = () => BY_ID[S.effect].group === 'animate';
+  const isAnimEffect = () => BY_ID[S.effect].group === 'animate' && !BY_ID[S.effect].kin;
   const animImage = () => media.kind === 'image' && isAnimEffect();
   let anim = { on: false, raf: 0, t0: 0, from: 0 };
   function updateVbar() {
@@ -4029,7 +4027,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       if (c.int || c.cyc) { v = Math.round(v); if (c.min >= 1) v = Math.max(1, v); }
       q[c.key] = v;
     }
-    q.speedMul = clamp(q.speedMul || 1, 0.05, 20);
+    q.duration = clamp(Number(q.duration) || 6, 1, 600);
     const pl = q.pal; q._cols = pl ? pl.c.filter((_, i) => pl.on[i]) : [];
     if (!q._cols.length) q._cols = [lum(q.bg) > 0.42 ? '#111111' : '#ffffff'];
     q.fg = q.fg || q._cols[0];
@@ -4051,7 +4049,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
 
   /* ---------- building one frame into a display list ---------- */
   function kinBuild(frame, w, h, forExport) {
-    const E = BY_ID[S.effect], q = kinPrep(E, S.settings[E.id].p), LS = 6 / q.speedMul, LF = Math.max(1, Math.round(LS * 60));
+    const E = BY_ID[S.effect], q = kinPrep(E, S.settings[E.id].p), LS = q.duration, LF = Math.max(1, Math.round(LS * 60));
     KIN.LS = LS; KIN.LF = LF;
     const D = new KC.Disp(w, h); D.sorted = true; D.sysFont = KIN_DEFS.FONT_CSS[clamp(Math.round(q.font || 0), 0, 3)];
     const fr = ((frame % LF) + LF) % LF;
@@ -4091,7 +4089,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     }
     if (KIN.dirty) { try { kinDraw(); } catch (e) { KIN.dirty = false; showMsg('This mode could not draw: ' + (e && e.message ? e.message : e), 'err'); } }
   }
-  function kinWrap() { const E = BY_ID[S.effect], q = kinPrep(E, S.settings[E.id].p), LF = Math.max(1, Math.round(6 / q.speedMul * 60)); KIN.LF = LF; if (KIN.frame >= LF) { KIN.cycle += Math.floor(KIN.frame / LF); KIN.frame %= LF; } }
+  function kinWrap() { const E = BY_ID[S.effect], q = kinPrep(E, S.settings[E.id].p), LF = Math.max(1, Math.round(q.duration * 60)); KIN.LF = LF; if (KIN.frame >= LF) { KIN.cycle += Math.floor(KIN.frame / LF); KIN.frame %= LF; } }
   function kinDirty() { KIN.dirty = true; }
   function kinSetPlaying(on) { KIN.playing = !!on; KIN.acc = 0; kinSyncPlayBtns(); KIN.dirty = true; say(on ? 'Playing' : 'Paused'); }
   function kinSyncPlayBtns() {
@@ -4119,7 +4117,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     const E = BY_ID[S.effect], st = S.settings[E.id], p = st.p, r = Math.random;
     const cur = kinPickBg(), cs = cur.c.slice().sort(() => r() - 0.5);
     for (const c of E.controls) {
-      if (c.nv || c.key === 'text' || c.key === 'speedMul' || c.key === 'aspect' || c.key === 'font') continue;
+      if (c.nv || c.key === 'text' || c.key === 'duration' || c.key === 'aspect' || c.key === 'font') continue;
       if (c.type === 'num') {
         const span = c.max - c.min; let lo = c.min + span * 0.1, hi = c.max - span * 0.1;
         if (/^(cam|tw)/.test(c.key)) { lo = c.min + span * 0.35; hi = c.max - span * 0.35; }
@@ -4136,7 +4134,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   }
   function kinApplyPreset(E, i) {
     const st = S.settings[E.id], pr = E.presets[i]; if (!pr) return;
-    const keep = {}; ['text', 'speedMul', 'aspect', 'upper', 'transp', 'font'].forEach((k) => (keep[k] = st.p[k]));
+    const keep = {}; ['text', 'duration', 'aspect', 'upper', 'transp', 'font'].forEach((k) => (keep[k] = st.p[k]));
     const np = Object.assign(defaultsFor(E).p, kinClone(pr[1]));
     Object.keys(keep).forEach((k) => { if (!Object.prototype.hasOwnProperty.call(pr[1], k) && keep[k] !== undefined) np[k] = keep[k]; });
     st.p = np; KIN.sim.key = ''; pushHistory(); buildPanel(); kinDirty(); say('Preset ' + pr[0]);
@@ -4269,7 +4267,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   function kinTakeLink(s) {
     const E = BY_ID[S.effect];
     try {
-      if (!E.kin) throw new Error('This link is for an Animate type mode.');
+      if (!E.kin) throw new Error('This link is for an Animate mode.');
       const b = s.replace(/-/g, '+').replace(/_/g, '/'); const json = decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4))));
       if (json.length > 12000) throw new Error('Link is too long.');
       const o = JSON.parse(json); if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('Link settings are not an object.');
@@ -4332,7 +4330,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   async function kinVideo(fmt) {
     const mime = recorderMime(fmt); if (!mime) throw new Error('This browser cannot record ' + fmt.toUpperCase() + '.');
     if (!view.captureStream) throw new Error('This browser cannot capture canvas video.');
-    const pl = kinPlan(); if (pl.n > 3000) throw new Error('That is too many frames (' + pl.n + '). Use fewer loops or a lower frame rate.');
+    const pl = kinPlan(); if (pl.n > 8000) throw new Error('That is too many frames (' + pl.n + '). Use fewer loops or a lower frame rate.');
     $('prog').hidden = false; $('prog-bar').value = 0; KIN.kq = 1; kinApplyCanvas();
     const stream = view.captureStream(0), track = stream.getVideoTracks()[0]; let rec = null;
     try {

@@ -52,16 +52,16 @@ All effects share an "Image preprocessing" group (blur, seeded grain, gamma, bla
 
 Preview renders a downscaled draft while a slider moves and a full-quality pass shortly after. Stale renders are cancelled. Compute runs in a Web Worker (built from a Blob; falls back to the main thread if workers are blocked).
 
-## Animate type (1.6.0)
+## Animate: kinetic type (1.6.0)
 
-A third area in the left nav, **Animate type**, holds 23 kinetic-type modes. They are built into the same app, so they reuse the exact same panel, sliders, export bar, undo/redo, presets, theme and routing as the image effects. They need no image: type text, pick a preset, press Pause/Play.
+The **Animate** group in the left nav, next to Slide and Stack, holds 22 kinetic-type modes. They are built into the same app, so they reuse the exact same panel, sliders, export bar, undo/redo, presets, theme and routing as the image effects. They need no image: type text, pick a preset, press Pause/Play.
 
-Every mode has: a multi-line text box (data only, never HTML; 600 characters, 12 lines), a Preset menu (6 to 8 original presets each), Randomise (stays inside the slider ranges, keeps readable contrast and a minimum letter size), Reset, Pause/Play (button, play bar or Space), a Speed multiplier, a light/dark "Picture theme", sections with small headings, a unit tooltip on every slider, a 5-slot palette (per-slot on/off, Invert, Flag palette), a Background colour, an aspect choice and a Transparent option for PNG/SVG/PNG sequence. Typed values beyond a slider's range are kept exactly in the settings and drawn clamped to about three times the slider span so a typo cannot freeze the tab.
+Every mode has: a multi-line text box (data only, never HTML; 600 characters, 12 lines), a Preset menu (6 to 8 original presets each), Randomise (stays inside the slider ranges, keeps readable contrast and a minimum letter size), Reset, Pause/Play (button, play bar or Space), a **Timeline length** (3 to 120 seconds, the length of one full loop; it also sets the exported video length, and Slide and Stack's loop length goes up to 120 s too), a light/dark "Picture theme", sections with small headings, a unit tooltip on every slider, a 5-slot palette (per-slot on/off, Invert, Flag palette), a Background colour, an aspect choice and a Transparent option for PNG/SVG/PNG sequence. Typed values beyond a slider's range are kept exactly in the settings and drawn clamped to about three times the slider span so a typo cannot freeze the tab.
 
 Engine facts:
 
 - **Type**: an original single-line stroke font (A–Z, 0–9 and common punctuation, drawn as strokes, lowercase maps to capitals) is built in. System fonts (sans, serif, mono) can be picked for **preview and raster export only**; they have no outlines here, so SVG is disabled for them.
-- **Time**: a fixed 1/60 s timestep. The loop is 6 s divided by Speed; every motion speed is a whole number of cycles per loop, so the loop closes seamlessly. The status bar shows the loop length and frame count. Randomness is seeded and deterministic.
+- **Time**: a fixed 1/60 s timestep. The loop is the Timeline length (default 6 s); every motion speed is a whole number of cycles per loop, so the loop closes seamlessly. The status bar shows the loop length and frame count. Randomness is seeded and deterministic.
 - **Physics modes** (Collision, Tick) re-run a deterministic simulation from frame 0 and fade/restart at the loop end. They are not mathematically seamless; Pile uses seeded placement instead of physics. Flash and Snap cut between lines on purpose.
 - **3D modes** (Drum, Field, Banner, Strip, Layers, Hazard, Cord, Badge, Vessel) have Rotate X/Y/Z, Zoom, a Reset camera button and drag-to-orbit on the picture.
 - **Performance**: 60 fps was measured in headless Chrome with a 30-character line in Drum; the preview resolution drops automatically (down to 40%) if frames take too long.
@@ -69,20 +69,20 @@ Engine facts:
 - **Sharing**: "Copy settings link" puts the changed settings into the URL after `?s=` (`#/drum?s=...`). The link is validated like an imported preset; a bad link leaves your settings untouched.
 - **Presets/JSON**: the usual `preset ↓/↑` buttons and the JSON export format save everything (schema 1); imports are validated (finite numbers only, size caps, hex colours, 600 characters of text) and a failed import changes nothing.
 
-### Exports for Animate type
+### Exports for the kinetic-type modes
 
 | Format | What you get |
 |---|---|
 | PNG | Current frame at 1×, 2× or 4×; transparent when ticked |
 | SVG | Current frame as real stroke paths (stroke font only; system-font letters are never included; Badge's picture is not included) |
 | WebM / MP4 | One loop, 2, 3 or 5 loops at 24, 30 or 60 fps, recorded in real time with progress and Cancel; MP4 only where the browser's MediaRecorder supports it |
-| GIF | Animated GIF at up to 640 px, 24/30 fps cap, adaptive palette of at most 256 colours, infinite loop |
-| PNG seq | Zip of numbered PNG frames at the chosen fps (store-only zip written in the page) |
+| GIF | Animated GIF (max 600 frames, so short timelines only) at up to 640 px, 24/30 fps cap, adaptive palette of at most 256 colours, infinite loop |
+| PNG seq | Zip of numbered PNG frames (max 600 frames) at the chosen fps (store-only zip written in the page) |
 | JSON | Versioned preset file |
 
 Buttons that cannot work (SVG with a system font, WebM/MP4 where the browser cannot record) are disabled with a tooltip that says why.
 
-### The 23 modes
+### The 22 modes
 
 Controls listed per mode are the mode's own; all modes also have the common controls above. The settings of the modes were designed for this project (the brief named panels, not parameters), so the names and ranges below are this project's own.
 
@@ -110,11 +110,10 @@ Controls listed per mode are the mode's own; all modes also have the common cont
 | 20 | Vessel | #/vessel | style: Size, Radius, Weight, Tracking, Fill vessel, Outline, Inner rings; motion: Morph speed, Easing, Amplitude, Rotation; camera: Rotate X, Rotate Y, Rotate Z, Zoom; tweak: Rotate X, Rotate Y, Rotate Z | Classic, Pebble, Squircle, Jelly, Single ring, Whirl, Dense, Tilted |
 | 21 | Gleam | #/gleam | Cycle random (new gleam each loop), All the sliders (also vary the look); style: Size, X-scale, Weight, Tracking, Base, Shade, Highlight, Gleam width, Gleam angle, Intensity, Metal shading; acceleration: Ease X1, Ease Y1, Ease X2, Ease Y2; scrub: Scrub by hand, Timeline | Chrome, Gold, Neon, Quick flash, Slow sweep, Upright, Steep |
 | 22 | Thrust | #/thrust | text: Size, X-scale, Weight, Tracking; style: Trail copies, Trail spacing, Streak length, Lean in motion, Type, Trail; acceleration: Ease X1, Ease Y1, Ease X2, Ease Y2, Hold, Seed | Classic, Launch, Smooth glide, Overshoot, Ghosts, Lean, Park |
-| 23 | Troupe | #/troupe | Columns, Rows, Pose set, Shuffle speed, Checker, Black and white, Debug, Figure size, Limb thickness, Seed | Classic, Dance floor, Yoga class, Mono, Big three, Crowd, Debug |
 
 Default texts and preset names are invented for this project.
 
-### Animate type limitations
+### Kinetic-type limitations
 
 - Only Chrome (headless, software rendering) has been tested. Firefox and Safari were not.
 - Cord's end points are set with sliders; they cannot be dragged on the picture yet.

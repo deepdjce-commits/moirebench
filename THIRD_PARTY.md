@@ -14,4 +14,4 @@ If a dependency is ever embedded, add its name, exact version, source URL and fu
 Bundled inside `liquid-type.html`. Boost Software License 1.0 (http://www.boost.org/LICENSE_1_0.txt). Copyright Angus Johnson.
 
 ## Animate type (1.6.0)
-No new third-party code, fonts, images or libraries. The stroke font, layout, 3D camera, GIF (LZW) writer, zip writer and CRC-32 were written for this project from public format descriptions (GIF89a, ZIP APPNOTE store method, CRC-32 polynomial 0xEDB88320). Figures in Troupe, all preset names and default texts are original to this project.
+No new third-party code, fonts, images or libraries. The stroke font, layout, 3D camera, GIF (LZW) writer, zip writer and CRC-32 were written for this project from public format descriptions (GIF89a, ZIP APPNOTE store method, CRC-32 polynomial 0xEDB88320). All preset names and default texts are original to this project.
