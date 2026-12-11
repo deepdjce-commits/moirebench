@@ -2,26 +2,26 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9WoHoec/4MuNjHAdqArPEVBJet3HGHi2HupwPJKZU8U='; style-src 'sha256-PrAFOJTVFwcEdVUUkxwpDm/DL4KhlKvr8WPRxm/ivCI='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oHFifQ8Ol0I21n+KTUiL0ErQd1J6a2MtFyo4aM8Si0c='; style-src 'sha256-6ZMgb/5y2ZfMysAMwaxR32z7rUornECEuFPHjPJkhEc='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>moirebench · lo-fi image and video effects</title>
-<meta name="description" content="moirebench: apply stippling, halftone, dithering, patterns, distortion, bevel, animation and pixel type effects to images and video in your browser. Export PNG, JPG, WebP, SVG and WebM. Everything runs on your device.">
+<meta name="description" content="moirebench: apply stippling, halftone, dithering, patterns, distortion, bevel, animation and pixel type effects to images and video, and make 23 kinetic-type animations, in your browser. Export PNG, JPG, WebP, SVG and WebM. Everything runs on your device.">
 <meta name="author" content="moirebench contributors">
-<link rel="canonical" href="https://example.com/moirebench/">
+<link rel="canonical" href="https://moirebench.vercel.app/">
 <meta name="theme-color" content="#f2f2f7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="moirebench">
 <meta property="og:title" content="moirebench · lo-fi image and video effects">
 <meta property="og:description" content="Halftone, stippling, dithering, edge, ASCII and CRT effects with live controls. Raster, SVG and video export. Runs entirely on your device.">
-<meta property="og:url" content="https://example.com/moirebench/">
-<meta property="og:image" content="https://example.com/moirebench/social-preview.png">
+<meta property="og:url" content="https://moirebench.vercel.app/">
+<meta property="og:image" content="https://moirebench.vercel.app/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="moirebench logo over a halftone dot gradient">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="moirebench · lo-fi image and video effects">
 <meta name="twitter:description" content="Halftone, stippling, dithering, edge, ASCII and CRT effects. Export PNG, SVG and WebM. Runs entirely on your device.">
-<meta name="twitter:image" content="https://example.com/moirebench/social-preview.png">
+<meta name="twitter:image" content="https://moirebench.vercel.app/social-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20rx%3D%225%22%20fill%3D%22%23f4f2ec%22%20stroke%3D%22%2316161a%22%20stroke-width%3D%222%22/%3E%3Cg%20fill%3D%22%2316161a%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%229%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%229%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2216%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2216%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2223%22%20r%3D%222.4%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2223%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%223.3%22/%3E%3C/g%3E%3C/svg%3E">
 <style>/* moirebench — Apple-style interface: system type, grouped surfaces, translucent materials, instant press feedback, springy settle */
 :root{
@@ -235,9 +235,21 @@ body.embed #app{grid-template-columns:216px minmax(0,1fr)}
 #nav h2.g-effects{color:#0071e3;background:rgba(0,113,227,.12)}
 #nav h2.g-animate{color:#c26400;background:rgba(255,149,0,.16)}
 #nav h2.g-type{color:#8e3cc4;background:rgba(175,82,222,.14)}
+#nav h2.g-atype{color:#0a7d5a;background:rgba(0,168,120,.14)}
 [data-theme=dark] #nav h2.g-effects{color:#64a8ff;background:rgba(10,132,255,.2)}
 [data-theme=dark] #nav h2.g-animate{color:#ffb340;background:rgba(255,159,10,.2)}
 [data-theme=dark] #nav h2.g-type{color:#d58cf5;background:rgba(191,90,242,.22)}
+[data-theme=dark] #nav h2.g-atype{color:#5fe0b4;background:rgba(48,209,160,.2)}
+
+/* Animate type */
+body.kin #upload-btn,body.kin #media-name,body.kin #top-controls .ctl:nth-child(2){display:none}
+.khead-wrap{margin:14px 4px 6px}.khead{margin:0;font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase}
+.ctl textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;background:var(--field);color:var(--fg);border:.5px solid var(--line);border-radius:8px;padding:7px 9px;resize:vertical;min-height:54px}
+.kin-note{font-size:12px;color:var(--muted);margin:6px 4px 8px}
+.scene-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}.scene-row input[type=number]{width:56px}.scene-row input[type=color]{width:34px;height:28px;padding:0}
+.curve-cv{width:100%;max-width:240px;height:auto;display:block;border-radius:8px;background:var(--field)}
+body.kin #view{cursor:default}#view.orbit{cursor:grabbing}
+.colors .swatch{flex-direction:column;gap:4px}
 </style>
 </head>
 <body>
@@ -261,6 +273,8 @@ body.embed #app{grid-template-columns:216px minmax(0,1fr)}
       <ul id="nav-animate"></ul>
       <h2 class="g-type">Type</h2>
       <ul id="nav-type"></ul>
+      <h2 class="g-atype">Animate type</h2>
+      <ul id="nav-atype"></ul>
       <div class="nav-spacer"></div>
       <ul id="nav-links"></ul>
     </div>
@@ -346,7 +360,994 @@ body.embed #app{grid-template-columns:216px minmax(0,1fr)}
 <input id="preset-in" type="file" accept=".json,application/json" hidden>
 <div id="live" class="sr" role="status" aria-live="polite"></div>
 <dialog id="dlg" aria-labelledby="dlg-title"><h3 id="dlg-title"></h3><div id="dlg-body"></div><button id="dlg-close" class="btn small" type="button" autofocus>close</button></dialog>
-<script>/* moirebench engine: pure compute, no DOM. Runs in a Worker (built from this function's source) or on the main thread as fallback. */
+<script>/* ===== Animate type: shared kinetic-type engine (original code, original stroke font) ===== */
+const KC = (function () {
+  const TAU = Math.PI * 2;
+  const clampK = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fract = (v) => v - Math.floor(v);
+  function rng(seed) { let a = (seed | 0) + 0x6d2b79f5; return function () { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const hexRGB = (h) => { const n = parseInt(String(h).slice(1), 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const rgbHex = (r, g, b) => '#' + [r, g, b].map((v) => clampK(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+  const mix = (a, b, t) => { const x = hexRGB(a), y = hexRGB(b); return rgbHex(lerp(x[0], y[0], t), lerp(x[1], y[1], t), lerp(x[2], y[2], t)); };
+  const lum = (h) => { const c = hexRGB(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const invertHex = (h) => { const c = hexRGB(h); return rgbHex(255 - c[0], 255 - c[1], 255 - c[2]); };
+  function bezier(x1, y1, x2, y2) { // cubic-bezier easing, x in [0,1]
+    x1 = clampK(x1, 0, 1); x2 = clampK(x2, 0, 1);
+    return (x) => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) { const cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t - x; const d = 3 * x1 * (1 - t) * (1 - t) + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t; if (Math.abs(cx) < 1e-5 || Math.abs(d) < 1e-6) break; t -= cx / d; }
+      t = clampK(t, 0, 1);
+      return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
+    };
+  }
+  const EASE = {
+    inOut: (t) => t * t * (3 - 2 * t), out: (t) => 1 - Math.pow(1 - t, 3), in: (t) => t * t * t,
+    back: (t) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); },
+    elastic: (t) => (t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -9 * t) * Math.sin((t * 9 - 0.75) * ((2 * Math.PI) / 3)) + 1),
+    lin: (t) => t,
+  };
+
+  /* ---------- palettes ---------- */
+  const FLAGS = [
+    ['#e4002b', '#ff8a00', '#ffd400', '#00a651', '#0057b8'],
+    ['#55cdfc', '#f7a8b8', '#ffffff', '#f7a8b8', '#55cdfc'],
+    ['#d60270', '#9b4f96', '#0038a8', '#9b4f96', '#d60270'],
+    ['#ff218c', '#ffd800', '#21b1ff', '#ffd800', '#ff218c'],
+    ['#5bcefa', '#ffffff', '#f5a9b8', '#ffffff', '#5bcefa'],
+    ['#078930', '#fcdd09', '#da121a', '#0f47af', '#ffffff'],
+  ];
+  const CURATED = [
+    { bg: '#111111', c: ['#f2f2f2', '#ff5a36', '#ffd23f', '#3bceac', '#5b8def'] },
+    { bg: '#f4f2ec', c: ['#16161a', '#d4351c', '#2b59c3', '#e3b505', '#1b998b'] },
+    { bg: '#1b1f3b', c: ['#ffe66d', '#ff6b6b', '#4ecdc4', '#f7fff7', '#c9a0ff'] },
+    { bg: '#fff1e0', c: ['#2d1e2f', '#e4572e', '#17bebb', '#ffc914', '#76b041'] },
+    { bg: '#0b3d2e', c: ['#f6f1d1', '#ffb703', '#fb8500', '#8ecae6', '#ffffff'] },
+    { bg: '#ffffff', c: ['#000000', '#ff2d55', '#0a84ff', '#30d158', '#ffd60a'] },
+  ];
+
+  /* ---------- original single-line (stroke) font, cap height 6 units ---------- */
+  const SRC = {
+    A: '0,0 2,6 4,0|0.8,2.2 3.2,2.2', B: '0,0 0,6 2.6,6 A(2.6,4.5,1.4,1.5,90,-90) 0,3|0,3 2.8,3 A(2.8,1.5,1.2,1.5,90,-90) 0,0',
+    C: 'A(2,3,2,3,40,320)', D: '0,0 0,6 1.5,6 A(1.5,3,2.5,3,90,-90) 0,0', E: '4,6 0,6 0,0 4,0|0,3 3,3', F: '4,6 0,6 0,0|0,3 3,3',
+    G: 'A(2,3,2,3,35,360) 2.2,3', H: '0,0 0,6|4,0 4,6|0,3 4,3', I: '1,0 1,6|0,0 2,0|0,6 2,6', J: '4,6 4,2 A(2,2,2,2,0,-180)',
+    K: '0,0 0,6|4,6 0,2.6|1.2,3.8 4,0', L: '0,6 0,0 4,0', M: '0,0 0,6 2.5,2.5 5,6 5,0', N: '0,0 0,6 4,0 4,6', O: 'A(2,3,2,3,0,360)',
+    P: '0,0 0,6 2.6,6 A(2.6,4.5,1.4,1.5,90,-90) 0,3', Q: 'A(2,3,2,3,0,360)|2.6,1.8 4.2,-0.4',
+    R: '0,0 0,6 2.6,6 A(2.6,4.5,1.4,1.5,90,-90) 0,3|2,3 4,0', S: 'A(2,4.5,2,1.5,10,270) A(2,1.5,2,1.5,90,-170)',
+    T: '0,6 4,6|2,6 2,0', U: '0,6 0,2 A(2,2,2,2,180,360) 4,6', V: '0,6 2,0 4,6', W: '0,6 1.5,0 3,4 4.5,0 6,6',
+    X: '0,0 4,6|0,6 4,0', Y: '0,6 2,3 4,6|2,3 2,0', Z: '0,6 4,6 0,0 4,0',
+    0: 'A(2,3,1.8,3,0,360)', 1: '0.6,4.8 2,6 2,0|0.8,0 3.2,0', 2: 'A(2,4.4,1.9,1.6,160,-35) 0,0 4,0',
+    3: 'A(2,4.5,1.8,1.5,150,-90) A(2,1.5,2,1.5,90,-150)', 4: '3.2,0 3.2,6 0,2 4.2,2', 5: '3.8,6 0.4,6 0.2,3.3 A(2,2.1,2,2.1,115,-150)',
+    6: '3.4,6 1.2,4.2 0,2.5 A(2,2,2,2,180,540)', 7: '0,6 4,6 1.6,0', 8: 'A(2,4.5,1.7,1.5,-90,270)|A(2,1.5,2,1.5,90,-270)',
+    9: '0.6,0 2.8,1.8 4,3.6|A(2,4,2,2,0,360)',
+    '.': '1,0 1,0.35', ',': '1,0.35 0.5,-1', '!': '1,6 1,2|1,0 1,0.35', '?': 'A(2,4.5,1.9,1.5,165,-45) 2,2.4 2,2|2,0 2,0.35',
+    '-': '0.4,3 3.6,3', ':': '1,1 1,1.3|1,4 1,4.3', ';': '1,4 1,4.3|1,1 0.6,-0.5', "'": '1,6 1,4.6', '"': '0.5,6 0.5,4.6|2,6 2,4.6',
+    '(': '2.4,6.5 1,4.5 1,1.5 2.4,-0.5', ')': '0.6,6.5 2,4.5 2,1.5 0.6,-0.5', '/': '0,0 4,6', '+': '0,3 4,3|2,1 2,5', '=': '0,2 4,2|0,4 4,4',
+    '&': '3.8,0 0.4,3.2 0.6,5.2 2,6 3.2,5 2.6,3.6 0,1.6 0.8,0 2,0 3.6,1.8', '@': 'A(2,3,2,3,30,330)|A(2,3,0.9,0.9,0,360)',
+    '#': '1,0 1.6,6|2.6,0 3.2,6|0,2 4,2|0,4 4,4', '%': '0.5,0 3.5,6|A(0.8,5,0.7,0.7,0,360)|A(3.2,1,0.7,0.7,0,360)',
+    '$': 'A(2,4.5,2,1.5,10,270) A(2,1.5,2,1.5,90,-170)|2,-0.5 2,6.5', '*': '2,5 2,2|0.6,4.2 3.4,2.8|0.6,2.8 3.4,4.2', _: '0,-0.8 4,-0.8',
+    '<': '3.5,5 0.5,3 3.5,1', '>': '0.5,5 3.5,3 0.5,1', '[': '2.4,6.5 1,6.5 1,-0.5 2.4,-0.5', ']': '0.6,6.5 2,6.5 2,-0.5 0.6,-0.5', '|': '1,6.5 1,-0.5',
+  };
+  const GCACHE = {};
+  function parseStroke(s) {
+    const pts = [];
+    const re = /A\(([^)]*)\)|(-?[\d.]+),(-?[\d.]+)/g; let m;
+    while ((m = re.exec(s))) {
+      if (m[1]) {
+        const a = m[1].split(',').map(Number); const n = Math.max(6, Math.ceil(Math.abs(a[5] - a[4]) / 12));
+        for (let i = 0; i <= n; i++) { const t = (a[4] + (a[5] - a[4]) * i / n) * Math.PI / 180; pts.push(a[0] + a[2] * Math.cos(t), a[1] + a[3] * Math.sin(t)); }
+      } else pts.push(+m[2], +m[3]);
+    }
+    return pts;
+  }
+  function glyph(ch) {
+    const k = ch.toUpperCase();
+    if (GCACHE[k]) return GCACHE[k];
+    let strokes, w;
+    if (k === ' ') { strokes = []; w = 3; } else {
+      const src = SRC[k];
+      if (src) { strokes = src.split('|').map(parseStroke); } else { strokes = [[0, 0, 4, 0, 4, 6, 0, 6, 0, 0]]; }
+      let mx = 0; strokes.forEach((s) => { for (let i = 0; i < s.length; i += 2) mx = Math.max(mx, s[i]); });
+      w = Math.max(2, Math.ceil(mx * 2) / 2);
+    }
+    // dense copies: every segment cut to <= 0.45 units so bends stay smooth
+    const dense = strokes.map((s) => { const o = [s[0], s[1]]; for (let i = 2; i < s.length; i += 2) { const dx = s[i] - s[i - 2], dy = s[i + 1] - s[i - 1], n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 0.45)); for (let j = 1; j <= n; j++) o.push(s[i - 2] + dx * j / n, s[i - 1] + dy * j / n); } return o; });
+    return (GCACHE[k] = { w, strokes, dense });
+  }
+  const ADV = 1.0;
+
+  /* ---------- layout: text -> glyph instances in glyph units ---------- */
+  function layout(text, o) {
+    const lines = String(text == null ? '' : text).replace(/\r/g, '').split('\n').slice(0, 12);
+    const sx = o.xs == null ? 1 : o.xs, track = o.tracking == null ? 1 : o.tracking, ls = o.lineSpace == null ? 9 : o.lineSpace;
+    const small = o.upper === false;
+    const gl = []; let wmax = 0; let n = 0;
+    lines.forEach((ln, li) => {
+      let x = 0;
+      const chars = Array.from(ln).slice(0, 200);
+      chars.forEach((ch, ci) => {
+        const lower = small && ch !== ch.toUpperCase();
+        const g = glyph(ch); const sc = lower ? 0.74 : 1;
+        gl.push({ ch, x, y: -li * ls, w: g.w * sx * sc, sc, sx, line: li, col: ci, i: n++, g });
+        x += (g.w * sc + track) * sx;
+      });
+      wmax = Math.max(wmax, x - track * sx);
+    });
+    return { gl, w: Math.max(wmax, 1), h: Math.max(lines.length - 1, 0) * ls + 6, lines: lines.length, n };
+  }
+
+  /* ---------- display list + painters ---------- */
+  function Disp(W, H) { this.W = W; this.H = H; this.items = []; this.sorted = false; this.sysText = false; }
+  Disp.prototype = {
+    line(pts, col, w, a, z, closed) { this.items.push({ k: 'l', p: pts, c: col, w, a: a == null ? 1 : a, z: z || 0, cl: !!closed }); },
+    poly(pts, f, a, z, s, sw) { this.items.push({ k: 'p', p: pts, f, a: a == null ? 1 : a, z: z || 0, s, sw: sw || 0 }); },
+    circ(x, y, r, f, a, z, s, sw) { this.items.push({ k: 'c', x, y, r, f, a: a == null ? 1 : a, z: z || 0, s, sw: sw || 0 }); },
+    text(ch, m, col, a, z, wt) { this.sysText = true; this.items.push({ k: 't', ch, m, c: col, a: a == null ? 1 : a, z: z || 0, wt: wt || 400 }); },
+  };
+  function order(D) { if (D.sorted) D.items.sort((p, q) => (q.z + (q.k === 'p' ? 1e5 : 0)) - (p.z + (p.k === 'p' ? 1e5 : 0))); }
+  function paint(ctx, D, bg, scale) {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, D.W, D.H);
+    if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, D.W, D.H); }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (D.sysImg) { const m = D.sysImg; ctx.globalAlpha = m.a == null ? 1 : m.a; try { ctx.drawImage(m.img, m.x, m.y, m.w, m.h); } catch (e) { /* ignore */ } ctx.globalAlpha = 1; }
+    order(D);
+    for (const it of D.items) {
+      ctx.globalAlpha = it.a;
+      if (it.k === 'l') {
+        const p = it.p; if (p.length < 4) continue;
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); if (it.cl) ctx.closePath();
+        ctx.strokeStyle = it.c; ctx.lineWidth = Math.max(0.1, it.w); ctx.stroke();
+      } else if (it.k === 'p') {
+        const p = it.p; if (p.length < 6) continue;
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); ctx.closePath();
+        if (it.f) { ctx.fillStyle = it.f; ctx.fill(); }
+        if (it.s && it.sw > 0) { ctx.strokeStyle = it.s; ctx.lineWidth = it.sw; ctx.stroke(); }
+      } else if (it.k === 'c') {
+        ctx.beginPath(); ctx.arc(it.x, it.y, Math.max(0.01, it.r), 0, TAU);
+        if (it.f) { ctx.fillStyle = it.f; ctx.fill(); }
+        if (it.s && it.sw > 0) { ctx.strokeStyle = it.s; ctx.lineWidth = it.sw; ctx.stroke(); }
+      } else if (it.k === 't') {
+        const m = it.m; ctx.save(); ctx.transform(m[0], m[1], m[2], m[3], m[4], m[5]); ctx.scale(1, -1);
+        ctx.font = it.wt + ' 8.3px ' + (D.sysFont || 'sans-serif'); ctx.fillStyle = it.c; ctx.textBaseline = 'alphabetic'; ctx.fillText(it.ch, 0, 0); ctx.restore();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  const f2 = (v) => (Math.round(v * 100) / 100).toString();
+  function toSVG(D, bg, transparent) {
+    order(D);
+    const o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + D.W + ' ' + D.H + '" width="' + D.W + '" height="' + D.H + '" stroke-linecap="round" stroke-linejoin="round">'];
+    if (bg && !transparent) o.push('<rect width="100%" height="100%" fill="' + bg + '"/>');
+    let skipped = 0;
+    const path = (p, cl) => { let d = 'M' + f2(p[0]) + ' ' + f2(p[1]); for (let i = 2; i < p.length; i += 2) d += 'L' + f2(p[i]) + ' ' + f2(p[i + 1]); return d + (cl ? 'Z' : ''); };
+    for (const it of D.items) {
+      const op = it.a < 0.999 ? ' opacity="' + f2(it.a) + '"' : '';
+      if (it.k === 'l') { if (it.p.length >= 4) o.push('<path d="' + path(it.p, it.cl) + '" fill="none" stroke="' + it.c + '" stroke-width="' + f2(it.w) + '"' + op + '/>'); }
+      else if (it.k === 'p') { if (it.p.length >= 6) o.push('<path d="' + path(it.p, true) + '" fill="' + (it.f || 'none') + '"' + (it.s ? ' stroke="' + it.s + '" stroke-width="' + f2(it.sw) + '"' : '') + op + '/>'); }
+      else if (it.k === 'c') o.push('<circle cx="' + f2(it.x) + '" cy="' + f2(it.y) + '" r="' + f2(it.r) + '" fill="' + (it.f || 'none') + '"' + (it.s ? ' stroke="' + it.s + '" stroke-width="' + f2(it.sw) + '"' : '') + op + '/>');
+      else skipped++;
+    }
+    o.push('</svg>');
+    return { svg: o.join('\n'), skipped };
+  }
+
+  /* ---------- 3D camera ---------- */
+  function rotMat(rx, ry, rz) {
+    const a = rx * Math.PI / 180, b = ry * Math.PI / 180, c = rz * Math.PI / 180;
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
+    // R = Rz * Ry * Rx
+    return [cc * cb, cc * sb * sa - sc * ca, cc * sb * ca + sc * sa, sc * cb, sc * sb * sa + cc * ca, sc * sb * ca - cc * sa, -sb, cb * sa, cb * ca];
+  }
+  function makeCam(p, W, H) {
+    const m = rotMat(p.camX || 0, p.camY || 0, p.camZ || 0);
+    const t = (p.twX || p.twY || p.twZ) ? rotMat(p.twX || 0, p.twY || 0, p.twZ || 0) : null;
+    const zoom = (p.zoom == null ? 1 : p.zoom) || 1, S = Math.min(W, H) / 100;
+    const f = Math.max(W, H) * 1.5 / Math.max(zoom, 0.05), cx = W / 2 + (p.panX || 0) * S, cy = H / 2 - (p.panY || 0) * S;
+    return function (x, y, z) { // x,y,z in 1% units of short edge
+      if (t) { const a = t[0] * x + t[1] * y + t[2] * z, b = t[3] * x + t[4] * y + t[5] * z, c = t[6] * x + t[7] * y + t[8] * z; x = a; y = b; z = c; }
+      const X = (m[0] * x + m[1] * y + m[2] * z) * S, Y = (m[3] * x + m[4] * y + m[5] * z) * S, Z = (m[6] * x + m[7] * y + m[8] * z) * S;
+      const s = f / Math.max(f - Z, f * 0.05);
+      return [cx + X * s * zoom, cy - Y * s * zoom, s * zoom, -Z];
+    };
+  }
+
+  /* ---------- glyph emission through an arbitrary mapper ---------- */
+  // map(gx, gy) -> [sx, sy, s(scale), depth]  (gx,gy in glyph units, glyph origin at its baseline-left)
+  function emitGlyph(D, g, map, st) {
+    const gs = g.g;
+    const sc = g.sc || 1, sx = g.sx || 1;
+    if (st.sys) {
+      const o = map(0, 0), ex = map(1, 0), ey = map(0, 1);
+      const m = [(ex[0] - o[0]) * sc * sx, (ex[1] - o[1]) * sc * sx, (ey[0] - o[0]) * sc, (ey[1] - o[1]) * sc, o[0], o[1]];
+      D.text(g.ch, m, st.color, st.alpha, o[3], st.wt || 400);
+      return;
+    }
+    const outs = []; let sa = 0, sn = 0, zsum2 = 0;
+    gs.dense.forEach((s) => {
+      const out = new Array(s.length);
+      for (let i = 0; i < s.length; i += 2) { const q = map(s[i] * sc * sx, s[i + 1] * sc); out[i] = q[0]; out[i + 1] = q[1]; sa += q[2]; zsum2 += q[3]; sn++; }
+      outs.push(out);
+    });
+    if (!sn) return;
+    const z = zsum2 / sn, wpx = st.width * (sa / sn);
+    const col = typeof st.color === 'function' ? st.color(z) : st.color;
+    for (const out of outs) D.line(out, col, wpx, st.alpha == null ? 1 : st.alpha, z);
+  }
+
+  /* ---------- tiny deterministic simulations ---------- */
+  function Sim() { this.key = ''; this.frame = -1; this.state = null; }
+  Sim.prototype.at = function (key, frame, init, step) {
+    if (this.key !== key || this.frame > frame || !this.state) { this.key = key; this.state = init(); this.frame = 0; }
+    let guard = 0;
+    while (this.frame < frame && guard++ < 6000) { step(this.state, this.frame); this.frame++; }
+    return this.state;
+  };
+
+  return { TAU, clampK, lerp, fract, rng, hexRGB, rgbHex, mix, lum, contrast, invertHex, bezier, EASE, FLAGS, CURATED, glyph, layout, ADV, Disp, paint, toSVG, makeCam, rotMat, emitGlyph, Sim };
+})();
+
+/* ===== Animate type: control builders + the 23 modes (part 1: helpers, modes 1-12) ===== */
+const KM = (function () {
+  const { TAU, clampK: cl, lerp, rng, mix, lum, contrast } = KC;
+  const N = (key, label, min, max, step, def, o) => Object.assign({ key, type: 'num', label, min, max, step, def, hard: [-100000, 100000] }, o);
+  const I = (key, label, min, max, def, o) => N(key, label, min, max, 1, def, Object.assign({ int: true }, o));
+  const CYC = (key, label, min, max, def, o) => I(key, label, min, max, def, Object.assign({ cyc: true, unit: 'cycles per loop (negative reverses)' }, o));
+  const B = (key, label, def, o) => Object.assign({ key, type: 'bool', label, def }, o);
+  const SEL = (key, label, def, options, o) => Object.assign({ key, type: 'select', label, def, options }, o);
+  const COL = (key, label, def, o) => Object.assign({ key, type: 'color', label, def }, o);
+  const HD = (label) => ({ type: 'head', label, nv: true });
+  const GRP = (label) => ({ type: 'grp', label, nv: true });
+  const NOTE = (text) => ({ type: 'note', label: text, nv: true });
+  const ACT = (items) => ({ type: 'acts', items, nv: true });
+  const PAL = (key) => ({ key: key || 'pal', type: 'pal5', label: 'Colours', def: { c: KC.CURATED[0].c.slice(), on: [true, true, true, true, true] } });
+  const AREA = (key, label, def, o) => Object.assign({ key, type: 'area', label, def }, o);
+  const CURVE = (pre, o) => [N(pre + 'x1', 'Ease X1', 0, 1, 0.01, o[0], { unit: 'curve handle 1, horizontal (0 to 1)' }), N(pre + 'y1', 'Ease Y1', -1, 2, 0.01, o[1], { unit: 'curve handle 1, vertical' }), N(pre + 'x2', 'Ease X2', 0, 1, 0.01, o[2], { unit: 'curve handle 2, horizontal (0 to 1)' }), N(pre + 'y2', 'Ease Y2', -1, 2, 0.01, o[3], { unit: 'curve handle 2, vertical' })];
+  const TYPEC = (d) => [HD('TYPE'), N('xs', 'X-scale', 0.3, 3, 0.05, d.xs || 1, { unit: '× glyph width' }), N('ys', 'Y-scale', 0.3, 3, 0.05, d.ys || 1, { unit: '× glyph height' }), N('wt', 'Weight', 0.15, 2.5, 0.05, d.wt || 0.7, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, d.tracking == null ? 1 : d.tracking, { unit: 'glyph units between letters' })];
+  const CAMC = (d) => [HD('CAMERA'), N('camX', 'Rotate X', -180, 180, 1, d.x || 0, { unit: 'degrees' }), N('camY', 'Rotate Y', -180, 180, 1, d.y || 0, { unit: 'degrees' }), N('camZ', 'Rotate Z', -180, 180, 1, d.z || 0, { unit: 'degrees' }), N('zoom', 'Zoom', 0.3, 3, 0.01, d.zoom || 1, { unit: '× magnification' }), ACT([['Reset camera', 'camreset']])];
+  const TWK = () => [HD('TWEAK'), N('twX', 'Rotate X', -180, 180, 1, 0, { unit: 'degrees (object)' }), N('twY', 'Rotate Y', -180, 180, 1, 0, { unit: 'degrees (object)' }), N('twZ', 'Rotate Z', -180, 180, 1, 0, { unit: 'degrees (object)' })];
+  const SIZE = (d, mx) => N('size', 'Size', 2, mx || 30, 0.5, d, { unit: '% of the short edge (letter height)', rndMin: 4 });
+  const PRE = (list) => list;
+
+  /* ---------- shared drawing helpers ---------- */
+  const inkFor = (bg) => (lum(bg) > 0.42 ? '#111111' : '#ffffff');
+  function layoutOf(X, o) {
+    const p = X.p; return KC.layout(o && o.text != null ? o.text : p.text, { xs: p.xs, tracking: p.tracking, lineSpace: (o && o.ls) || p.lineSp || 9, upper: p.upper });
+  }
+  function put(X, g, map, color, wUnits, alpha) {
+    const p = X.p; if (X.D.items.length > 90000) return;
+    KC.emitGlyph(X.D, g, map, { color, width: (wUnits == null ? p.wt : wUnits) * X.us * X.k, alpha, sys: p.font > 0, wt: Math.round(cl(p.wt * 300, 100, 900) / 100) * 100 });
+  }
+  const colAt = (X, i) => X.cols[((i % X.cols.length) + X.cols.length) % X.cols.length];
+  function flatMap(X, ox, oy, us, ys, rot) {
+    const c = rot ? Math.cos(rot) : 1, s = rot ? Math.sin(rot) : 0;
+    return (gx, gy) => { const x = gx * us, y = gy * us * ys; return [X.W / 2 + ox + x * c - y * s, X.H / 2 - (oy + x * s + y * c), 1, 0]; };
+  }
+  const easeOf = (n) => [KC.EASE.inOut, KC.EASE.out, KC.EASE.back, KC.EASE.elastic, KC.EASE.lin, KC.EASE.in][n] || KC.EASE.inOut;
+  const wrap1 = (v) => v - Math.floor(v);
+
+  const MODES = [];
+  const add = (m) => MODES.push(m);
+
+  /* 1. DRUM */
+  add({
+    id: 'drum', route: 'drum', name: 'Drum', cam3d: true, text: 'ROLL WITH IT', fonts: true,
+    controls: [SIZE(7, 16), HD('DRUM'), N('radius', 'Radius', 12, 70, 0.5, 30, { unit: 'units (1% of short edge)' }), I('count', 'Count (rings)', 1, 14, 6, { unit: 'rings' }), CYC('rotate', 'Rotate', -4, 4, 1), N('offset', 'Offset', 0, 180, 1, 24, { unit: 'degrees of twist between rings' }),
+      HD('WAVE'), I('wcount', 'Count', 0, 8, 2, { unit: 'waves around the drum' }), CYC('wspeed', 'Speed', -4, 4, 1), N('lat', 'Latitude', 0, 20, 0.5, 4, { unit: 'units, vertical ripple' }), N('lon', 'Longitude', 0, 30, 0.5, 6, { unit: 'degrees, sideways drift' }), N('ripple', 'Ripple', 0, 15, 0.5, 2, { unit: 'units, radial swell' }), N('wxs', 'X-scale', 0.2, 4, 0.05, 1, { unit: '× wave around' }), N('wys', 'Y-scale', 0.2, 4, 0.05, 1, { unit: '× wave along the axis' }),
+      NOTE('Latitude, Longitude and Ripple stack up quickly. If the type looks torn, lower one of them or raise Count or Size.'),
+      ...TYPEC({ wt: 0.6 }), ...TWK(), ...CAMC({ x: -12, y: 0 })],
+    draw(X) {
+      const { p, k, u } = X; const lay = layoutOf(X, { text: p.text.replace(/\n/g, '  ') });
+      const us = X.us = p.size / 6, R = p.radius, C = TAU * R, Wt = lay.w * us + 3 * us, rep = Math.max(1, Math.round(C / Wt)), adj = C / (rep * Wt), rings = Math.max(1, Math.round(p.count)), ph = TAU * p.wspeed * u;
+      for (let r = 0; r < rings; r++) {
+        const yC = (r - (rings - 1) / 2) * p.size * 1.75 * p.ys, th0 = TAU * p.rotate * u + r * p.offset * Math.PI / 180, col = colAt(X, r);
+        for (let q = 0; q < rep; q++) for (const g of lay.gl) {
+          const base = q * Wt * adj + g.x * us * adj, ac = th0 + (base + g.w * us * 0.5) / R, front = Math.cos(ac) >= 0;
+          const map = (gx, gy) => {
+            let a = th0 + (base + gx * us * adj) / R;
+            a += p.lon * 0.0175 * Math.sin(r * 1.3 * p.wys + a * p.wcount * p.wxs + ph);
+            const rr = R + p.ripple * Math.sin(a * p.wcount * p.wxs * 2 - ph + r * p.wys), dy = p.lat * Math.sin(a * p.wcount * p.wxs + r * 0.7 * p.wys + ph);
+            return X.cam(rr * Math.sin(a), yC + (gy - 3) * us * p.ys + dy, rr * Math.cos(a));
+          };
+          put(X, g, map, col, p.wt * (front ? 1 : 0.7), front ? 1 : 0.24);
+        }
+      }
+    },
+    presets: [['Classic', {}], ['Slot reel', { count: 5, radius: 26, rotate: 1, wcount: 0, lat: 0, lon: 0, ripple: 0, camX: 0 }], ['Barrel roll', { rotate: -2, camX: -30, camZ: 20, wcount: 3 }], ['Tight coil', { count: 11, size: 4.5, radius: 22, offset: 60, wcount: 1 }], ['Wobble drum', { lat: 9, lon: 14, ripple: 6, wcount: 3, wspeed: 2 }], ['Top view', { camX: -78, count: 4, radius: 34, size: 8 }], ['Sideways', { camZ: 90, count: 5, size: 6 }], ['Heavy', { wt: 1.3, size: 9, count: 4, tracking: 0.6 }]],
+  });
+
+  /* 2. FIELD */
+  add({
+    id: 'field', route: 'field', name: 'Field', cam3d: true, text: 'WAVE', fonts: true,
+    controls: [HD('GRID'), I('cols', 'Columns', 2, 40, 10, { unit: 'letters across' }), I('rows', 'Rows', 1, 30, 7, { unit: 'letters down' }), N('tracking', 'Tracking', 0.5, 1.6, 0.01, 1, { unit: '× column spacing' }), N('lineSp', 'Line space', 0.5, 1.6, 0.01, 1, { unit: '× row spacing' }), B('fill', 'Fill text', true),
+      HD('TYPE'), N('xs', 'X-scale', 0.3, 2, 0.05, 1, { unit: '× glyph width' }), N('ys', 'Y-scale', 0.3, 2, 0.05, 1, { unit: '× glyph height' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.6, { unit: 'stroke width in glyph units' }),
+      HD('WAVE'), CYC('wspeed', 'Speed', -4, 4, 1), N('wsx', 'X-size', 0.2, 4, 0.05, 1, { unit: 'waves across' }), N('wsy', 'Y-size', 0.2, 4, 0.05, 0.6, { unit: 'waves down' }),
+      HD('AMPLITUDE'), N('az', 'Z', 0, 30, 0.5, 10, { unit: 'units toward the camera' }), B('oz', 'Z offset', false), N('ax', 'X', 0, 10, 0.1, 0, { unit: 'units sideways' }), B('ox', 'X offset', false), N('ay', 'Y', 0, 10, 0.1, 0, { unit: 'units up and down' }), B('oy', 'Y offset', false), N('stx', 'X-stretch', 0, 1, 0.01, 0.2, { unit: 'fraction of width' }), N('sty', 'Y-stretch', 0, 1, 0.01, 0.2, { unit: 'fraction of height' }), N('zs', 'Z-smooth', 0, 1, 0.01, 0.3, { unit: 'softens the peaks (0 sharp)' }),
+      PAL(), COL('bg', 'Background', '#111111'), ...CAMC({ x: -18, y: 14 }), ...TWK()],
+    draw(X) {
+      const { p, u, W, H } = X; const cols = Math.max(1, Math.round(p.cols)), rows = Math.max(1, Math.round(p.rows)); const lay = KC.layout(p.text, { xs: 1, tracking: 1, upper: p.upper });
+      const chars = lay.gl.filter((g) => g.ch.trim()); if (!chars.length) return;
+      const asp = W / H, gw = 100 * asp * 0.86, gh = 100 * 0.86, cw = gw / cols * p.tracking, rh = gh / rows * p.lineSp, ph = TAU * p.wspeed * u;
+      const us = X.us = Math.min(cw * 0.78 / 4.2, rh * 0.8 / 6.6) * p.xs; const usy = us * p.ys / p.xs;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const idx = p.fill ? (r * cols + c) : (r * cols + c); let g;
+        if (p.fill) g = chars[idx % chars.length]; else { const j = c - Math.floor((cols - chars.length) / 2); if (r !== Math.floor(rows / 2) || j < 0 || j >= chars.length) continue; g = chars[j]; }
+        const w = TAU * (c / (cols / p.wsx) + r / (rows / p.wsy)) + ph, sm = (v) => (1 - p.zs) * v + p.zs * Math.sign(v) * Math.pow(Math.abs(v), 1.6);
+        const wz = sm(Math.sin(w + (p.oz ? 1.2 : 0))), wx = Math.sin(w + (p.ox ? 1.9 : 0.6)), wy = Math.sin(w + (p.oy ? 2.6 : 1.3));
+        const cx = (c - (cols - 1) / 2) * cw + wx * p.ax, cy = -(r - (rows - 1) / 2) * rh + wy * p.ay, z = wz * p.az;
+        const sxs = 1 + wz * p.stx, sys = 1 + wz * p.sty, gwid = g.g.w * us * sxs;
+        const map = (gx, gy) => X.cam(cx - gwid / 2 + gx * us * sxs / 1, cy + (gy - 3) * usy * sys, z);
+        put(X, { ch: g.ch, g: g.g, sc: 1, sx: 1 }, map, colAt(X, c + r), p.wt);
+      }
+    },
+    presets: [['Ripple', {}], ['Flat grid', { az: 0, ax: 0, ay: 0, stx: 0, sty: 0, camX: 0, camY: 0 }], ['Swell', { az: 22, stx: 0.5, sty: 0.5, wsx: 0.6, wsy: 0.4 }], ['Shear', { ax: 6, ay: 0, az: 4, wsx: 1.5 }], ['Matrix', { cols: 22, rows: 14, wt: 0.4, bg: '#06130b', pal: { c: ['#33ff77', '#9dffbd', '#1c9c4a', '#d6ffe6', '#0f6d33'], on: [true, true, true, false, false] } }], ['Poster', { cols: 5, rows: 3, wt: 1.2, az: 6, camX: 0, camY: 0 }], ['Single line', { fill: false, rows: 1, cols: 8, camX: 0, camY: 0, az: 14 }]],
+  });
+
+  /* 3. BANDS */
+  add({
+    id: 'bands', route: 'bands', name: 'Bands', text: 'RIBBON WAVE', fonts: true,
+    controls: [SIZE(7, 20), HD('RIBBONS'), I('n', 'Ribbon count', 1, 12, 5, { unit: 'ribbons' }), N('xsp', 'X-space', -30, 30, 0.5, 0, { unit: 'units of shift per ribbon' }), N('ysp', 'Y-space', 4, 40, 0.5, 14, { unit: 'units between ribbons' }), N('thick', 'Size', 2, 30, 0.5, 11, { unit: 'units, ribbon thickness' }), N('offs', 'Offset', 0, 1, 0.01, 0.12, { unit: 'fraction of a wave between ribbons' }),
+      HD('WAVE'), N('wsz', 'Size', 0, 30, 0.5, 8, { unit: 'units, wave height' }), CYC('wspd', 'Speed', -4, 4, 1), N('wl', 'Wavelength', 20, 200, 1, 80, { unit: 'units' }), N('slope', 'Slope', -45, 45, 1, 0, { unit: 'degrees, tilt of every ribbon' }), CYC('scroll', 'Text scroll', -4, 4, 1),
+      ...TYPEC({ wt: 0.55 }), PAL(), COL('bg', 'Background', '#111111'), ACT2([['Save loop', 'saveloop']])],
+    draw(X) {
+      const { p, u, W, H } = X; const us = X.us = p.thick * 0.5 / 3 * p.ys * 0.9, lay = layoutOf(X); const Wt = lay.w * us + 4 * us, n = Math.max(1, Math.round(p.n)), half = 100 * (W / H) * 0.62 + 20;
+      const sl = Math.tan(p.slope * Math.PI / 180);
+      for (let b = 0; b < n; b++) {
+        const y0 = (b - (n - 1) / 2) * p.ysp, x0 = b * p.xsp, fill = colAt(X, b), ink = X.D.sysText ? inkFor(fill) : inkFor(fill), ph = TAU * (p.wspd * u + b * p.offs);
+        const yc = (x) => y0 + sl * x + p.wsz * Math.sin(TAU * (x - x0) / p.wl + ph);
+        const top = [], bot = [], stepx = 4;
+        for (let x = -half; x <= half; x += stepx) { const y = yc(x), a = [x, y + p.thick / 2], c = [x, y - p.thick / 2]; top.push(X.cam(a[0], a[1], 0)); bot.push(X.cam(c[0], c[1], 0)); }
+        const pts = []; top.forEach((q) => pts.push(q[0], q[1])); for (let i = bot.length - 1; i >= 0; i--) pts.push(bot[i][0], bot[i][1]);
+        X.D.poly(pts, fill, 1, 10 - b * 0.01);
+        const sc = (TAU > 0 ? p.scroll : 0) * u * Wt; const reps = Math.ceil((half * 2) / Wt) + 2;
+        for (let q = -1; q < reps; q++) for (const g of lay.gl) {
+          const bx = -half + q * Wt + g.x * us + wrap1(sc / Wt) * Wt - (sc ? 0 : 0);
+          const map = (gx, gy) => { const x = bx + gx * us, y = yc(x) + (gy - 3) * us * 1; return X.cam(x, y, 0.1); };
+          const cx = bx + g.w * us / 2; if (cx < -half - 6 || cx > half + 6) continue;
+          put(X, g, map, ink, p.wt);
+        }
+      }
+    },
+    presets: [['Classic', {}], ['Calm', { wsz: 3, wspd: 1, n: 4 }], ['Heavy', { n: 3, thick: 20, ysp: 24, wt: 1, size: 12 }], ['Waterfall', { slope: 20, n: 8, thick: 8, ysp: 10 }], ['Sheared stack', { xsp: 12, offs: 0.25, n: 6 }], ['Tight', { n: 9, ysp: 9, thick: 8, wsz: 4 }], ['Thin lines', { thick: 4, wt: 0.3, ysp: 9, n: 9 }]],
+  });
+  function ACT2(a) { return ACT(a); }
+
+  /* 4. SPIRAL */
+  add({
+    id: 'spiral', route: 'spiral', name: 'Spiral', text: 'ROUND AND ROUND', fonts: true,
+    controls: [SIZE(6, 16), HD('RIBBON'), I('n', 'Ribbon count', 1, 6, 2, { unit: 'arms' }), N('thick', 'Size', 2, 24, 0.5, 9, { unit: 'units, ribbon width' }), SEL('caps', 'Caps', 0, [[0, 'Round'], [1, 'Flat']]), B('nostripe', 'No stripes', false),
+      HD('SPIRAL'), N('r0', 'Start', 0, 40, 0.5, 6, { unit: 'units, inner radius' }), N('space', 'Spacing', 4, 40, 0.5, 14, { unit: 'units per turn' }), N('rad', 'Radius', 20, 110, 1, 58, { unit: 'units, outer edge' }), CYC('spin', 'Spin', -4, 4, 1),
+      HD('WAVE'), N('wsz', 'Size', 0, 12, 0.1, 2, { unit: 'units' }), I('wc', 'Count', 0, 12, 4, { unit: 'waves per turn' }), CYC('wspd', 'Speed', -4, 4, 1), N('slope', 'Slope', -2, 2, 0.05, 0, { unit: 'drift of the wave along the arm' }),
+      HD('TYPE'), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.55, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }),
+      PAL(), COL('bg', 'Background', '#111111'), ...CAMC({ x: 0, y: 0 }), ...TWK()],
+    draw(X) {
+      const { p, u } = X; const lay = layoutOf(X), us = X.us = p.thick * 0.5 / 3, n = Math.max(1, Math.round(p.n)), turns = Math.max(0.3, (p.rad - p.r0) / p.space);
+      const tab = []; let s = 0; const dth = 0.03; let prev = null;
+      for (let th = 0; th <= turns * TAU + 1e-6; th += dth) { const r = p.r0 + p.space * th / TAU + p.wsz * Math.sin(p.wc * th - TAU * p.wspd * u + p.slope * th); const x = r * Math.cos(th), y = r * Math.sin(th); if (prev) s += Math.hypot(x - prev[0], y - prev[1]); tab.push([th, r, s]); prev = [x, y]; }
+      const total = s; const spin = TAU * p.spin * u;
+      const at = (arm, dist) => { // dist along the arm
+        let lo = 0, hi = tab.length - 1; dist = cl(dist, 0, total);
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tab[m][2] < dist) lo = m; else hi = m; }
+        const a = tab[lo], b = tab[hi], t = b[2] > a[2] ? (dist - a[2]) / (b[2] - a[2]) : 0, th = lerp(a[0], b[0], t) + arm * TAU / n + spin, r = lerp(a[1], b[1], t);
+        const th2 = th + 0.002, r2 = r; return { x: r * Math.cos(th), y: r * Math.sin(th), tx: -Math.sin(th) * r + Math.cos(th) * (b[1] - a[1]) / (dth || 1) * 0, a: th, r };
+      };
+      const pos = (arm, d, off) => { const A = at(arm, d), B2 = at(arm, d + 0.5); let tx = B2.x - A.x, ty = B2.y - A.y; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l; return [A.x - ty * off, A.y + tx * off]; };
+      for (let arm = 0; arm < n; arm++) {
+        const col = colAt(X, arm), ink = inkFor(col);
+        if (!p.nostripe) {
+          const L = [], Rr = []; for (let d = 0; d <= total; d += 2.5) { const a = pos(arm, d, p.thick / 2), b = pos(arm, d, -p.thick / 2); const pa = X.cam(a[0], a[1], 0), pb = X.cam(b[0], b[1], 0); L.push(pa[0], pa[1]); Rr.push(pb[0], pb[1]); }
+          const pts = L.slice(); for (let i = Rr.length - 2; i >= 0; i -= 2) pts.push(Rr[i], Rr[i + 1]); X.D.poly(pts, col, 1, 20);
+          if (p.caps === 0) { const e0 = pos(arm, 0, 0), e1 = pos(arm, total, 0), q0 = X.cam(e0[0], e0[1], 0), q1 = X.cam(e1[0], e1[1], 0), sc = q0[2] * X.k; X.D.circ(q0[0], q0[1], p.thick / 2 * sc, col, 1, 20); X.D.circ(q1[0], q1[1], p.thick / 2 * sc, col, 1, 20); }
+        }
+        const Wt = lay.w * us + 4 * us, reps = Math.ceil(total / Wt) + 1;
+        for (let q = 0; q < reps; q++) for (const g of lay.gl) {
+          const base = q * Wt + g.x * us + 2 * us; if (base + g.w * us > total) continue;
+          const map = (gx, gy) => { const q2 = pos(arm, base + gx * us, (gy - 3) * us); return X.cam(q2[0], q2[1], 0.2); };
+          put(X, g, map, p.nostripe ? col : ink, p.wt);
+        }
+      }
+    },
+    presets: [['Classic', {}], ['Single arm', { n: 1, space: 18, thick: 12 }], ['Triple', { n: 3, thick: 7, space: 24 }], ['Naked type', { nostripe: true, n: 2 }], ['Flat ends', { caps: 1, thick: 11 }], ['Squirm', { wsz: 6, wc: 7, wspd: 2 }], ['Tilted', { camX: -50, camZ: 25 }], ['Tight coil', { space: 9, thick: 6, rad: 48, size: 4 }]],
+  });
+
+  /* 5. BANNER */
+  add({
+    id: 'banner', route: 'banner', name: 'Banner', cam3d: true, text: 'WAVING ABOUT', fonts: true,
+    controls: [HD('TEXT'), N('xs', 'Type X', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('ys', 'Type Y', 0.3, 3, 0.05, 1, { unit: '× glyph height' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.6, { unit: 'stroke width in glyph units' }), N('pad', 'Padding', 0, 0.6, 0.01, 0.12, { unit: 'fraction of the stripe height' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }),
+      HD('GRID'), I('rows', 'Rows', 1, 12, 5, { unit: 'stripes' }), N('bw', 'Banner width', 30, 130, 1, 84, { unit: 'units' }), N('bh', 'Banner height', 20, 110, 1, 52, { unit: 'units' }),
+      HD('WAVE'), N('wx', 'X-size', 10, 160, 1, 60, { unit: 'units, wavelength along the banner' }), N('wy', 'Y-size', 10, 160, 1, 90, { unit: 'units, wavelength down the banner' }), N('wz', 'Z-size', 0, 24, 0.2, 7, { unit: 'units, fold depth' }), N('woff', 'Offset', 0, 1, 0.01, 0.1, { unit: 'fraction of a wave' }), CYC('wspd', 'Speed', -4, 4, 1), N('roff', 'Row offset', 0, 1, 0.01, 0.05, { unit: 'fraction of a wave per row' }), N('timing', 'Timing', 0, 1, 0.01, 0, { unit: 'delay of the type behind the cloth' }),
+      B('adjust', 'Type & stripe adjust', true), B('nostripe', 'No stripes', false), PAL(), COL('bg', 'Background', '#101418'), ...CAMC({ x: -8, y: 22, zoom: 1 }), ...TWK()],
+    draw(X) {
+      const { p, u } = X; const rows = Math.max(1, Math.round(p.rows)), sh = p.bh / rows, lay = layoutOf(X);
+      const us = X.us = sh * (1 - p.pad * 2) / 6 * (p.adjust ? 1 : 0.8) * p.ys / Math.max(p.ys, 1) , ph = TAU * p.wspd * u + TAU * p.woff;
+      const zf = (x, y, row, t) => p.wz * Math.sin(TAU * x / p.wx + ph + row * p.roff * TAU - t) * Math.cos(TAU * y / p.wy + ph) + p.wz * 0.4 * Math.sin(TAU * (x / p.wx + y / p.wy) * 0.7 - ph);
+      const pt = (x, y, row, t) => X.cam(x, y, zf(x, y, row, t));
+      const segs = 40, x0 = -p.bw / 2;
+      for (let r = 0; r < rows; r++) {
+        const yt = p.bh / 2 - r * sh, yb = yt - sh, col = colAt(X, r), ink = inkFor(col);
+        if (!p.nostripe) for (let s = 0; s < segs; s++) {
+          const xa = x0 + p.bw * s / segs, xb = x0 + p.bw * (s + 1) / segs; const a = pt(xa, yt, r, 0), b = pt(xb, yt, r, 0), c = pt(xb, yb, r, 0), d = pt(xa, yb, r, 0);
+          const shade = cl(0.5 + (zf(xb, yt, r, 0) - zf(xa, yt, r, 0)) * 0.12, 0.15, 0.95); X.D.poly([a[0], a[1], b[0], b[1], c[0], c[1], d[0], d[1]], mix('#000000', col, 0.55 + shade * 0.45), 1, (a[3] + c[3]) / 2 + 0.05, mix('#000000', col, 0.55 + shade * 0.45), 0.6);
+        }
+        const Wt = lay.w * us + 4 * us, reps = Math.ceil(p.bw / Wt) + 1;
+        for (let q = 0; q < reps; q++) for (const g of lay.gl.filter((g2) => g2.line === 0)) {
+          const base = x0 + p.bw * p.pad * 0.3 + q * Wt + g.x * us; if (base + g.w * us > p.bw / 2) continue;
+          const map = (gx, gy) => { const x = base + gx * us, y = yb + sh * 0.5 + (gy - 3) * us; const q2 = X.cam(x, y, zf(x, y, r, TAU * p.timing)); q2[3] -= 0.2; return q2; };
+          put(X, g, map, p.nostripe ? col : ink, p.wt);
+        }
+      }
+    },
+    presets: [['Classic', {}], ['Still air', { wz: 2, wspd: 1 }], ['Gale', { wz: 14, wx: 40, wspd: 2, roff: 0.2 }], ['Flag stripes', { rows: 3, pad: 0.1 }], ['Naked type', { nostripe: true, rows: 4 }], ['Cinema', { rows: 1, bw: 110, bh: 30, wt: 0.9, camX: 0, camY: 10 }], ['Billboard', { rows: 2, bw: 100, bh: 70, wt: 1.1 }]],
+  });
+
+  /* 6. LENS */
+  add({
+    id: 'lens', route: 'lens', name: 'Lens', text: 'LOOK CLOSER', fonts: true,
+    controls: [HD('ROWS'), I('rows', 'Rows', 1, 16, 7, { unit: 'rows above the centre line' }), N('hint', 'Hint', 0, 2.5, 0.05, 1.2, { unit: 'lens strength (0 = even rows)' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }), N('lineSp', 'Line space', 0.5, 1.5, 0.01, 1, { unit: '× row height' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.8, { unit: 'stroke width in glyph units' }), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }),
+      HD('MOTION'), CYC('scroll', 'Scroll speed', -4, 4, 1), N('matte', 'Matte', 0, 1, 0.01, 0.5, { unit: 'fade at the centre line (0 none)' }), B('mirror', 'Mirror', true), B('flip', 'Flip speed', true), B('flux', 'Row flux', true),
+      COL('fg', 'Type', '#f4f2ec'), COL('bg', 'Background', '#16161a'), ACT2([['Save flux loop', 'saveloop'], ['Save scroll loop', 'saveloop:flux=0']])],
+    draw(X) {
+      const { p, u, W, H } = X; const rows = Math.max(1, Math.round(p.rows)), lay = KC.layout(p.text.replace(/\n/g, '  '), { xs: p.xs, tracking: p.tracking, upper: p.upper }), halfH = 52;
+      let tot = 0; const hs = []; for (let i = 0; i < rows; i++) { const h = Math.pow((i + 1) / rows, p.hint) + 0.08; hs.push(h); tot += h; } const kH = halfH / tot, wide = 100 * (W / H);
+      let yc = 0;
+      const doRow = (i, sgn, rowIdx) => {
+        const h = hs[i] * kH * p.lineSp, y0 = yc, y1 = yc + h * sgn; const us = (h / 7.4) * (rows < 2 ? 1 : 1); const Wt = (lay.w + 4 * p.xs) * us;
+        const dir = (p.flip && rowIdx % 2) ? -1 : 1, fl = p.flux ? 1 + 0.6 * Math.sin(TAU * u + rowIdx * 0.9) * 0 + (rowIdx % 3) * 0.0 : 1;
+        const flux = p.flux ? Math.round(1 + (rowIdx % 3)) : 1; const off = dir * p.scroll * flux * u * Wt;
+        const cyMid = (y0 + y1) / 2; const reps = Math.ceil(wide / Wt) + 2;
+        for (let q = -1; q < reps; q++) for (const g of lay.gl) {
+          const bx = -wide / 2 + q * Wt + g.x * us + wrap1(off / Wt) * Wt; if (bx + g.w * us < -wide / 2 - 4 || bx > wide / 2 + 4) continue;
+          const sy = sgn < 0 && p.mirror ? -1 : 1; const map = (gx, gy) => [W / 2 + (bx + gx * us) * X.k, H / 2 - (cyMid + sgn * (gy - 3) * us * (sgn < 0 && p.mirror ? -1 : 1) * 1) * X.k, 1, 0];
+          X.us = us; put(X, g, map, p.fg, p.wt);
+        }
+        yc = y1;
+      };
+      for (let i = rows - 1; i >= 0; i--) { /* outward rows are big: draw from centre out */ }
+      yc = 0; for (let i = 0; i < rows; i++) doRow(i, 1, i);
+      yc = 0; if (p.mirror) for (let i = 0; i < rows; i++) doRow(i, -1, i + 1); else for (let i = 0; i < rows; i++) doRow(i, -1, i + rows);
+      if (p.matte > 0) { for (let s = 0; s < 14; s++) { const a = p.matte * (1 - s / 14) * 0.5, hh = (s + 1) / 14 * 9 * X.k; X.D.poly([0, H / 2 - hh, W, H / 2 - hh, W, H / 2 + hh, 0, H / 2 + hh], p.bg, a, -5); } }
+    },
+    usesFg: true,
+    presets: [['Classic', {}], ['Even rows', { hint: 0, rows: 6 }], ['Deep lens', { hint: 2.2, rows: 10 }], ['One way', { flip: false, flux: false }], ['No mirror', { mirror: false }], ['Soft centre', { matte: 0.95 }], ['Bold', { wt: 1.5, rows: 5 }]],
+  });
+
+  /* 7. STEPS */
+  add({
+    id: 'steps', route: 'steps', name: 'Steps', text: 'STEP BY STEP', fonts: true,
+    controls: [HD('TYPE'), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.6, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }), N('lineSp', 'Line space', 0.5, 2, 0.01, 1, { unit: '× row height' }), B('nostripe', 'No stripes', false), B('gradient', 'Gradient mode', false),
+      HD('GRID'), I('rows', 'Rows', 1, 14, 6, { unit: 'rows of blocks' }), B('mirror', 'Mirror', false),
+      HD('WAVE'), N('wlen', 'Length', 0.2, 4, 0.05, 1, { unit: 'waves across the width' }), CYC('wspd', 'Speed', -4, 4, 1), N('phase', 'Phase', 0, 1, 0.01, 0.15, { unit: 'fraction of a wave per row' }), N('depth', 'Step depth', 0, 1, 0.01, 0.7, { unit: 'how far block heights vary'}),
+      PAL(), COL('bg', 'Background', '#16161a')],
+    draw(X) {
+      const { p, u, W, H } = X; const rows = Math.max(1, Math.round(p.rows)), lay = KC.layout(p.text.replace(/\n/g, ' '), { xs: p.xs, tracking: p.tracking, upper: p.upper }), chars = lay.gl.filter((g) => g.ch.trim());
+      if (!chars.length) return; const wide = 100 * (W / H), cols = Math.max(2, Math.round(wide / 7 / p.xs)), cw = wide / cols, rh = 100 / rows * p.lineSp, ph = TAU * p.wspd * u;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const w = Math.sin(TAU * (c / cols) * p.wlen + ph + r * p.phase * TAU) * 0.5 + 0.5, hgt = rh * (1 - p.depth + p.depth * w);
+        const x = -wide / 2 + c * cw, yBase = 50 - (r + 1) * rh + (rh - hgt) * 0, y = yBase;
+        const col = p.gradient ? mix(colAt(X, Math.floor(c / cols * X.cols.length)), colAt(X, Math.floor(c / cols * X.cols.length) + 1), fractGrad(c / cols * X.cols.length)) : colAt(X, c + r);
+        const draw1 = (yy, flip) => {
+          if (!p.nostripe) X.D.poly([(W / 2 + x * X.k), H / 2 - (yy + hgt) * X.k, W / 2 + (x + cw) * X.k, H / 2 - (yy + hgt) * X.k, W / 2 + (x + cw) * X.k, H / 2 - yy * X.k, W / 2 + x * X.k, H / 2 - yy * X.k], col, 1, 5);
+          const g = chars[(c + r * 3) % chars.length], us = X.us = Math.min(cw * 0.7 / 4.2, hgt * 0.7 / 6) * X.k / X.k * 1, ink = p.nostripe ? col : inkFor(col);
+          const map = (gx, gy) => [W / 2 + (x + cw / 2 + (gx - g.g.w * g.sc * g.sx / 2) * us) * X.k, H / 2 - (yy + hgt / 2 + (flip ? -1 : 1) * (gy - 3) * us) * X.k, 1, 0];
+          put(X, { ch: g.ch, g: g.g, sc: 1, sx: 1 }, map, ink, p.wt);
+        };
+        draw1(y, false); if (p.mirror) draw1(-y - hgt, true);
+      }
+    },
+    presets: [['Cascade', {}], ['Checker', { depth: 0, nostripe: false, rows: 8, wlen: 2 }], ['Mosaic', { rows: 10, depth: 0.4, gradient: true, wlen: 3 }], ['Ticker', { rows: 1, depth: 0, lineSp: 1, wspd: 2 }], ['Sparkle', { depth: 1, phase: 0.6, wlen: 3, rows: 9 }], ['Pixel gradient', { gradient: true, rows: 12, depth: 0.2, nostripe: false }], ['Mirror steps', { mirror: true, rows: 4, depth: 0.9 }]],
+  });
+  const fractGrad = (v) => v - Math.floor(v);
+
+  /* 8. STRIP */
+  add({
+    id: 'strip', route: 'strip', name: 'Strip', cam3d: true, text: 'TWIST AND TURN', fonts: true,
+    controls: [HD('SEGMENTS'), N('segSp', 'Segment space', 0.5, 6, 0.1, 2, { unit: 'units between segments' }), I('segN', 'Segment count', 8, 120, 60, { unit: 'segments' }),
+      HD('TYPE'), N('th', 'Type height', 2, 24, 0.5, 8, { unit: 'units, letter height' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }), N('wt', 'Type stroke', 0.15, 2.5, 0.05, 0.7, { unit: 'stroke width in glyph units' }),
+      HD('RIBBON'), CYC('speed', 'Speed', -4, 4, 1), N('rh', 'Ribbon height', 4, 40, 0.5, 14, { unit: 'units' }), N('stretch', 'Stretch', 0.2, 3, 0.05, 1, { unit: '× length' }), I('count', 'Ribbon count', 1, 6, 1, { unit: 'ribbons' }), N('spacing', 'Spacing', 0, 40, 0.5, 16, { unit: 'units' }), N('roff', 'Offset', 0, 1, 0.01, 0.25, { unit: 'fraction of a twist' }), B('alt', 'Alternate', true), N('scale', 'Scale', 0.4, 2, 0.01, 1, { unit: '× overall size' }), N('twists', 'Twists', 0, 6, 0.1, 1.5, { unit: 'twists along the ribbon' }), B('grad', 'Gradient mode', false), B('nostripe', 'No stripes', false),
+      COL('aCol', 'A-side colour', '#ff5a36'), COL('bCol', 'B-side colour', '#ffd23f'), COL('fg', 'B-side / text colour', '#111111'), COL('bg', 'Background', '#f4f2ec'), ...CAMC({ x: -14, y: 18 }), ...TWK()],
+    draw(X) {
+      const { p, u } = X; const lay = KC.layout(p.text.replace(/\n/g, '  '), { xs: 1, tracking: p.tracking, upper: p.upper }), us = X.us = p.th / 6;
+      const n = Math.max(8, Math.round(p.segN)), len = n * p.segSp * p.stretch * p.scale, cnt = Math.max(1, Math.round(p.count));
+      for (let r = 0; r < cnt; r++) {
+        const yy = (r - (cnt - 1) / 2) * p.spacing * p.scale, dirn = p.alt && r % 2 ? -1 : 1, ph = TAU * (p.speed * u * dirn + r * p.roff);
+        const centre = (s) => [-len / 2 + s * len, yy + Math.sin(s * TAU * 1.2 + ph) * 3 * p.scale, Math.cos(s * TAU * 0.9 + ph) * 6 * p.scale];
+        const twist = (s) => TAU * p.twists * s + ph, hw = p.rh / 2 * p.scale;
+        const P = (s, v) => { const c = centre(s), a = twist(s); return [c[0], c[1] + hw * v * Math.cos(a), c[2] + hw * v * Math.sin(a)]; };
+        for (let i = 0; i < n; i++) {
+          const s0 = i / n, s1 = (i + 1) / n, a = P(s0, 1), b = P(s1, 1), c = P(s1, -1), d = P(s0, -1);
+          const pa = X.cam(a[0], a[1], a[2]), pb = X.cam(b[0], b[1], b[2]), pc = X.cam(c[0], c[1], c[2]), pd = X.cam(d[0], d[1], d[2]);
+          const cross = (pb[0] - pa[0]) * (pd[1] - pa[1]) - (pb[1] - pa[1]) * (pd[0] - pa[0]), front = cross < 0;
+          const base = p.grad ? mix(p.aCol, p.bCol, s0) : (front ? p.aCol : p.bCol), col = front ? base : (p.grad ? mix(p.bCol, p.aCol, s0) : p.bCol);
+          if (!p.nostripe) X.D.poly([pa[0], pa[1], pb[0], pb[1], pc[0], pc[1], pd[0], pd[1]], col, 1, (pa[3] + pc[3]) / 2, col, 0.5);
+        }
+        const Wt = lay.w * us + 5 * us, reps = Math.max(1, Math.floor(len / Wt)), adj = len / (reps * Wt);
+        for (let q = 0; q < reps; q++) for (const g of lay.gl) {
+          const base = q * Wt * adj + g.x * us * adj; const s = (base + g.w * us * 0.5) / len; if (s < 0 || s > 1) continue;
+          const mk = (flip) => (gx, gy) => { const s2 = (base + gx * us * adj) / len, v = (gy - 3) * us / hw * (flip ? 1 : 1); const pp = P(cl(s2, 0, 1), flip ? v : v); const q2 = X.cam(pp[0], pp[1], pp[2]); q2[3] -= 0.3; return q2; };
+          // which side faces the camera at this glyph?
+          const a0 = P(s, 1), b0 = P(Math.min(s + 0.01, 1), 1), d0 = P(s, -1); const A = X.cam(a0[0], a0[1], a0[2]), Bq = X.cam(b0[0], b0[1], b0[2]), Dq = X.cam(d0[0], d0[1], d0[2]);
+          const fr = (Bq[0] - A[0]) * (Dq[1] - A[1]) - (Bq[1] - A[1]) * (Dq[0] - A[0]) < 0;
+          if (fr) put(X, g, mk(false), p.fg, p.wt); else { const g2 = Object.assign({}, g); put(X, g2, (gx, gy) => { const s2 = (base + (g.w * 0.5 + (g.w * 0.5 - gx / (g.sc * g.sx || 1) * 1)) * 0 + (gx) * us * adj) / len; const pp = P(cl(s2, 0, 1), -(gy - 3) * us / hw); const q2 = X.cam(pp[0], pp[1], pp[2]); q2[3] -= 0.3; return q2; }, mix(p.fg, p.bCol, 0), p.wt); }
+        }
+      }
+    },
+    usesFg: true,
+    presets: [['Classic', {}], ['Slow twist', { twists: 0.7, speed: 1 }], ['Corkscrew', { twists: 4, rh: 18 }], ['Triple', { count: 3, spacing: 22, rh: 12, th: 6 }], ['Rainbow', { grad: true, aCol: '#ff3b5c', bCol: '#3b6cff' }], ['Naked', { nostripe: true, wt: 1.2, fg: '#ff5a36' }], ['Long', { stretch: 1.8, scale: 0.8, segN: 100 }]],
+  });
+
+  /* 9. STACK */
+  add({
+    id: 'stack3', route: 'layers', name: 'Layers', cam3d: true, text: 'DEPTH', fonts: true,
+    controls: [SIZE(14, 40), HD('LAYERS'), I('layers', 'Layer count', 1, 24, 10, { unit: 'copies' }), N('lsp', 'Layer spacing', 0, 20, 0.2, 4, { unit: 'units of depth' }), N('offx', 'Offset X', -10, 10, 0.1, 0.8, { unit: 'units per layer' }), N('offy', 'Offset Y', -10, 10, 0.1, -0.8, { unit: 'units per layer' }), N('sstep', 'Scale step', -0.1, 0.1, 0.005, 0, { unit: 'scale change per layer' }), N('ostep', 'Opacity step', 0, 0.4, 0.01, 0.06, { unit: 'opacity lost per layer' }), N('tint', 'Tint per layer', 0, 1, 0.01, 0.6, { unit: 'blend toward the next colour' }),
+      HD('MOTION'), CYC('spd', 'Motion speed', -4, 4, 1), N('wob', 'Depth wobble', 0, 3, 0.05, 0.7, { unit: 'units' }), ...TYPEC({ wt: 0.9 }), PAL(), COL('bg', 'Background', '#101216'), ...CAMC({ x: -16, y: 24 }), ...TWK()],
+    draw(X) {
+      const { p, u } = X; const lay = layoutOf(X), us = X.us = p.size / 6, L = Math.max(1, Math.round(p.layers)), w = lay.w * us, ph = TAU * p.spd * u;
+      for (let i = L - 1; i >= 0; i--) {
+        const z = -i * p.lsp + p.wob * Math.sin(ph + i * 0.5), sc = Math.max(0.1, 1 - i * p.sstep), ox = i * p.offx + p.wob * Math.cos(ph + i * 0.4), oy = i * p.offy;
+        const t = L > 1 ? i / (L - 1) : 0, col = mix(colAt(X, 0), colAt(X, 1 + Math.floor(t * (X.cols.length - 1))), t * p.tint), a = cl(1 - i * p.ostep, 0.05, 1);
+        for (const g of lay.gl) {
+          const map = (gx, gy) => X.cam(((g.x + gx / (g.sx || 1) * 0 + 0) * 0) + (-w / 2 + (g.x * us + gx * us)) * sc + ox, (-(lay.h - 6) / 2 * us + (g.y + gy - 3 + 3 - lay.h / 2 + lay.h / 2 - 3) * us * p.ys) * sc + oy - 0, z);
+          put(X, g, map, col, p.wt, a);
+        }
+      }
+    },
+    presets: [['Classic', {}], ['Extrude', { layers: 18, lsp: 1.2, offx: 0.3, offy: -0.3, ostep: 0.0, tint: 0 }], ['Echo', { layers: 6, lsp: 0, offx: 2.4, offy: 0, ostep: 0.15 }], ['Tunnel', { layers: 14, lsp: 7, sstep: 0.045, offx: 0, offy: 0, ostep: 0.05 }], ['Parallax', { camY: 38, camX: -6, lsp: 8 }], ['Flutter', { wob: 2.4, spd: 2 }], ['Hairline', { wt: 0.25, layers: 16 }]],
+  });
+
+  /* 10. HAZARD */
+  add({
+    id: 'hazard', route: 'hazard', name: 'Hazard', cam3d: true, text: 'CAUTION WET PAINT', fonts: true,
+    controls: [HD('TAPE'), N('ang', 'Stripe angle', -80, 80, 1, 45, { unit: 'degrees' }), N('sw', 'Stripe width', 2, 30, 0.5, 8, { unit: 'units' }), COL('cA', 'Colour A', '#ffcc00'), COL('cB', 'Colour B', '#16161a'), CYC('scroll', 'Scroll speed', -4, 4, 1), N('tape', 'Tape width', 10, 60, 0.5, 26, { unit: 'units' }), N('tilt', 'Tape tilt', -60, 60, 1, -12, { unit: 'degrees' }), SEL('edge', 'Edge style', 0, [[0, 'Solid'], [1, 'Dashed'], [2, 'None']]),
+      HD('TYPE'), N('size', 'Text size', 3, 24, 0.5, 11, { unit: '% of short edge (letter height)', rndMin: 4 }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1.2, { unit: 'glyph units' }), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 1.1, { unit: 'stroke width in glyph units' }), N('persp', 'Perspective', 0, 60, 1, 20, { unit: 'degrees of fold' }), N('wob', 'Wobble', 0, 12, 0.1, 3, { unit: 'units' }),
+      COL('bg', 'Background', '#d9d4c8'), COL('fg', 'Text', '#111111'), ...CAMC({ x: 0, y: 0 }), ...TWK()],
+    usesFg: true,
+    draw(X) {
+      const { p, u, W, H } = X; const lay = KC.layout(p.text.replace(/\n/g, '  '), { xs: p.xs, tracking: p.tracking, upper: p.upper }), us = X.us = p.size / 6, len = 150, segs = 90;
+      const ar = p.tilt * Math.PI / 180, ca = Math.cos(ar), sa = Math.sin(ar), pf = p.persp * Math.PI / 180;
+      const pos = (s, v, fold) => { const x = (s - 0.5) * len, wb = p.wob * Math.sin(TAU * (s * 1.5 + u)); const th = Math.sin(TAU * s * 1.2 + TAU * u) * pf; const yy = v * p.tape / 2 * Math.cos(th), zz = v * p.tape / 2 * Math.sin(th) * (fold ? 1 : 1) + wb; return X.cam(x * ca - yy * sa, x * sa + yy * ca, zz); };
+      const stripeW = p.sw, sc = p.scroll * u * stripeW * 2, angTan = Math.tan(p.ang * Math.PI / 180);
+      for (let i = 0; i < segs; i++) {
+        const s0 = i / segs, s1 = (i + 1) / segs, a = pos(s0, 1), b = pos(s1, 1), c = pos(s1, -1), d = pos(s0, -1), xm = ((s0 + s1) / 2 - 0.5) * len;
+        // diagonal stripes: sample colour by (x + y*tan) / stripe width
+        const sub = 4; for (let j = 0; j < sub; j++) { const v0 = 1 - 2 * j / sub, v1 = 1 - 2 * (j + 1) / sub, vm = (v0 + v1) / 2; const q = (xm + vm * p.tape / 2 * angTan - sc) / stripeW; const col = Math.floor(q) % 2 === 0 ? p.cA : p.cB;
+          const a2 = pos(s0, v0), b2 = pos(s1, v0), c2 = pos(s1, v1), d2 = pos(s0, v1); X.D.poly([a2[0], a2[1], b2[0], b2[1], c2[0], c2[1], d2[0], d2[1]], col, 1, (a2[3] + c2[3]) / 2, col, 0.4); }
+        if (p.edge !== 2 && (p.edge === 0 || i % 4 < 2)) { X.D.line([a[0], a[1], b[0], b[1]], '#000000', 2, 0.55, a[3] - 0.1); X.D.line([c[0], c[1], d[0], d[1]], '#000000', 2, 0.55, c[3] - 0.1); }
+      }
+      const Wt = lay.w * us + 6 * us, off = ((p.scroll ? p.scroll * u : 0) * Wt) % Wt; const reps = Math.ceil(len / Wt) + 2;
+      for (let q = -1; q < reps; q++) for (const g of lay.gl) {
+        const bx = q * Wt + g.x * us + (off % Wt + Wt) % Wt - len / 2 * 0; const s0 = bx / len; if (s0 < 0 || s0 > 1) continue;
+        const map = (gx, gy) => { const s = cl((bx + gx * us) / len, 0, 1), v = (gy - 3) * us / (p.tape / 2); const q2 = pos(s, v, true); q2[3] -= 0.5; return q2; };
+        // plate behind the type for legibility
+        put(X, g, map, p.fg, p.wt);
+      }
+    },
+    presets: [['Classic', {}], ['Flat tape', { persp: 0, wob: 0, tilt: 0 }], ['Barricade', { ang: -45, sw: 12, tape: 34 }], ['Slow roll', { scroll: 1, wob: 0 }], ['Twisted', { persp: 50, wob: 6, tilt: 20 }], ['Red alert', { cA: '#e4002b', cB: '#ffffff', fg: '#111111' }], ['Thin tape', { tape: 14, size: 6, sw: 4 }]],
+  });
+
+  /* 11. CORD */
+  add({
+    id: 'cord', route: 'cord', name: 'Cord', text: 'HANG ON', fonts: true,
+    controls: [SIZE(9, 20), HD('CORD'), N('ax', 'Anchor A X', -60, 60, 0.5, -42, { unit: 'units (also drag on the canvas)' }), N('ay', 'Anchor A Y', -50, 50, 0.5, 14, { unit: 'units' }), N('bx', 'Anchor B X', -60, 60, 0.5, 42, { unit: 'units' }), N('by', 'Anchor B Y', -50, 50, 0.5, 14, { unit: 'units' }), N('slack', 'Slack', 0, 1.2, 0.01, 0.25, { unit: 'extra rope length (fraction)' }), N('grav', 'Gravity', 0, 3, 0.05, 1, { unit: '× gravity' }), I('stiff', 'Stiffness', 1, 30, 14, { unit: 'solver passes' }), N('damp', 'Damping', 0, 0.3, 0.005, 0.03, { unit: 'fraction of speed lost per step' }), N('wind', 'Wind', 0, 3, 0.05, 0.8, { unit: 'sideways push (loops once per cycle)' }), B('showRope', 'Show cord', true),
+      N('tracking', 'Tracking', 0.5, 3, 0.05, 1.1, { unit: '× spacing' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.9, { unit: 'stroke width in glyph units' }), PAL(), COL('bg', 'Background', '#16161a')],
+    draw(X) {
+      const { p, W, H, k, frame } = X; const lay = KC.layout(p.text.replace(/\n/g, ' '), { xs: 1, tracking: 0, upper: p.upper }), ch = lay.gl;
+      const n = Math.max(2, ch.length + 1), us = X.us = p.size / 6; const A = [p.ax, p.ay], Bp = [p.bx, p.by], dist = Math.hypot(Bp[0] - A[0], Bp[1] - A[1]), rest = dist * (1 + p.slack) / (n - 1);
+      const key = [n, A, Bp, p.slack, p.grav, p.stiff, p.damp, p.wind].join('|'), loopF = X.loopFrames;
+      const st = X.sim.at(key, 120 + frame, () => { const pts = []; for (let i = 0; i < n; i++) { const t = i / (n - 1); pts.push({ x: lerp(A[0], Bp[0], t), y: lerp(A[1], Bp[1], t) - 0.01 * Math.sin(t * Math.PI), px: lerp(A[0], Bp[0], t), py: lerp(A[1], Bp[1], t) }); } return pts; }, (pts, f) => {
+        const w = p.wind * 0.02 * Math.sin(TAU * f / loopF);
+        for (let i = 1; i < n - 1; i++) { const q = pts[i], vx = (q.x - q.px) * (1 - p.damp), vy = (q.y - q.py) * (1 - p.damp); q.px = q.x; q.py = q.y; q.x += vx + w; q.y += vy - 0.018 * p.grav; }
+        pts[0].x = A[0]; pts[0].y = A[1]; pts[n - 1].x = Bp[0]; pts[n - 1].y = Bp[1];
+        for (let it = 0; it < p.stiff; it++) { for (let i = 0; i < n - 1; i++) { const a = pts[i], b = pts[i + 1]; let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy) || 1e-6, diff = (d - rest) / d * 0.5; const fa = i === 0 ? 0 : 1, fb = i + 1 === n - 1 ? 0 : 1, tot = fa + fb || 1; a.x += dx * diff * 2 * fa / tot; a.y += dy * diff * 2 * fa / tot; b.x -= dx * diff * 2 * fb / tot; b.y -= dy * diff * 2 * fb / tot; } }
+      });
+      const P = (q) => [W / 2 + q.x * k, H / 2 - q.y * k];
+      if (p.showRope) { const arr = []; st.forEach((q) => arr.push(...P(q))); X.D.line(arr, colAt(X, 0), 0.5 * k, 0.9, 5); }
+      X.D.circ(...P({ x: A[0], y: A[1] }), 1.1 * k, colAt(X, 1), 1, 4); X.D.circ(...P({ x: Bp[0], y: Bp[1] }), 1.1 * k, colAt(X, 1), 1, 4);
+      ch.forEach((g, i) => {
+        const q = st[i + 1], q0 = st[i], q1 = st[Math.min(i + 2, n - 1)]; const ang = Math.atan2(q1.y - q0.y, q1.x - q0.x), cs = Math.cos(ang), sn = Math.sin(ang);
+        const map = (gx, gy) => { const x = (gx - g.g.w * g.sc / 2) * us * 1, y = -(gy) * us - 0.0; const px = q.x + x * cs - (-y) * sn * 0 - (y + 6 * us * 0) * sn * 0; return [W / 2 + (q.x + x * cs - (y) * sn * -1 * 0 + (-y) * 0) * k + (-(gy) * us * 0) * k, H / 2 - (q.y + x * sn + (gy) * us * cs - 0) * k + 0, 1, 0]; };
+        const map2 = (gx, gy) => { const x = (gx - g.g.w * g.sc * g.sx / 2) * us, y = -(gy) * us; return [W / 2 + (q.x + x * cs + y * sn) * k, H / 2 - (q.y + x * sn - y * cs) * k, 1, 0]; };
+        put(X, g, map2, colAt(X, i), p.wt);
+      });
+    },
+    presets: [['Clothesline', {}], ['Taut', { slack: 0.02, grav: 0.4 }], ['Deep sag', { slack: 0.9, grav: 1.5 }], ['Gusty', { wind: 2.6, slack: 0.4 }], ['Vertical', { ax: 0, ay: 40, bx: 0, by: -40, slack: 0.1 }], ['Diagonal', { ax: -40, ay: 30, bx: 40, by: -20, slack: 0.3 }], ['Bouncy', { damp: 0.005, stiff: 4, wind: 1.4 }]],
+    physics: true,
+  });
+
+  /* 12. BADGE */
+  add({
+    id: 'badge', route: 'badge', name: 'Badge', cam3d: true, text: 'MADE WITH CARE * ', fonts: true,
+    controls: [N('main', 'Main radius', 8, 50, 0.5, 26, { unit: 'units' }),
+      GRP('STRIP'), N('size', 'Text size', 2, 14, 0.2, 6, { unit: '% of short edge (letter height)', rndMin: 3 }), N('sw', 'Strip width', 0, 20, 0.2, 9, { unit: 'units (0 hides the band)' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.7, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }), B('upper', 'Uppercase', true),
+      GRP('ORBIT'), I('ocount', 'Orbits', 0, 6, 2, { unit: 'orbiting rings' }), N('orad', 'Orbit radius', 0.2, 2.5, 0.01, 1.35, { unit: '× main radius' }), N('otilt', 'Tilt', -90, 90, 1, 62, { unit: 'degrees' }), CYC('ospd', 'Speed', -4, 4, 1),
+      GRP('TUNNEL'), I('tn', 'Rings', 0, 14, 4, { unit: 'rings receding in depth' }), N('tdepth', 'Depth', 0, 40, 0.5, 18, { unit: 'units' }), N('tsp', 'Spacing', 0.3, 2, 0.01, 0.8, { unit: 'radius shrink per ring' }),
+      GRP('RING'), N('rrad', 'Radius', 0.3, 2, 0.01, 1, { unit: '× main radius' }), I('rcount', 'Count', 1, 8, 1, { unit: 'concentric copies' }), SEL('rdir', 'Direction', 0, [[0, 'Clockwise'], [1, 'Counter-clockwise'], [2, 'Alternating']]),
+      GRP('GATES'), I('gcount', 'Gates', 0, 12, 0, { unit: 'arches (0 = continuous text)' }), N('ggap', 'Gap', 0.05, 0.9, 0.01, 0.3, { unit: 'fraction of each arch left empty' }), N('gsize', 'Size', 0.2, 1.6, 0.01, 1, { unit: '× text size' }),
+      GRP('SPREAD'), N('sprd', 'Fan-out', 0, 3, 0.05, 0, { unit: 'units of separation per ring' }), N('sang', 'Angle', 0, 90, 1, 30, { unit: 'degrees of fan'}),
+      GRP('TRACK'), SEL('shape', 'Path shape', 0, [[0, 'Circle'], [1, 'Ellipse'], [2, 'Figure eight'], [3, 'Rounded square']]), CYC('tspd', 'Speed', -4, 4, 1), N('toff', 'Offset', 0, 1, 0.01, 0, { unit: 'fraction of a turn' }),
+      GRP('IMAGE'), { type: 'img', key: 'imgName', label: 'Image', def: '', nv: true }, N('isize', 'Image size', 0.1, 2, 0.01, 0.8, { unit: '× main radius' }), SEL('imode', 'Placement', 0, [[0, 'Centre'], [1, 'Texture on strip']]), N('ialpha', 'Image opacity', 0, 1, 0.01, 1, { unit: '0 to 1' }),
+      GRP('COLOUR'), COL('ink', 'Ink', '#16161a'), COL('bg', 'Paper', '#f4f2ec'), ACT([['Invert', 'invert:ink,bg']]),
+      GRP('CAMERA'), N('camX', 'Rotate X', -180, 180, 1, -20, { unit: 'degrees' }), N('camY', 'Rotate Y', -180, 180, 1, 18, { unit: 'degrees' }), N('camZ', 'Rotate Z', -180, 180, 1, 0, { unit: 'degrees' }), N('zoom', 'Zoom', 0.3, 3, 0.01, 1, { unit: '× magnification' }), ACT([['Reset camera', 'camreset']]), GRP('EXPORT'), NOTE('Use the export bar at the bottom: PNG, SVG, video, GIF or PNG sequence.'),
+      N('twX', 'Tweak X', -180, 180, 1, 0, { unit: 'degrees (object)', hide: true }), N('twY', 'Tweak Y', -180, 180, 1, 0, { unit: 'degrees (object)', hide: true }), N('twZ', 'Tweak Z', -180, 180, 1, 0, { unit: 'degrees (object)', hide: true })],
+    noPal: true,
+    draw(X) {
+      const { p, u, W, H, k } = X; const txt = p.text.replace(/\n/g, ' ') + ' '; const lay = KC.layout(txt, { xs: 1, tracking: p.tracking, upper: p.upper });
+      const shapeR = (a) => { // radius multiplier by path shape
+        if (p.shape === 1) return 1 / Math.sqrt(Math.pow(Math.cos(a) / 1.3, 2) + Math.pow(Math.sin(a) / 0.8, 2));
+        if (p.shape === 2) return 0.55 + 0.45 * Math.abs(Math.cos(a * 1)) * 1;
+        if (p.shape === 3) return 1 / Math.pow(Math.pow(Math.abs(Math.cos(a)), 4) + Math.pow(Math.abs(Math.sin(a)), 4), 0.25);
+        return 1;
+      };
+      const ringsDraw = (R, plane, spin, depth, dirn, size, gates, label, alpha) => {
+        // plane: [tiltX, tiltY, tiltZ] degrees
+        const us = (p.size * size) / 6, C = TAU * R, Wt = lay.w * us + 2 * us, rep = Math.max(1, Math.round(C / Wt)), adj = C / (rep * Wt); const m = KC.rotMat(plane[0], plane[1], plane[2]);
+        const gc = Math.round(gates);
+        if (p.sw > 0 && (label === 'main')) { const sw = p.sw, a0 = []; const pts1 = [], pts2 = []; for (let t = 0; t <= 96; t++) { const a = TAU * t / 96 + p.toff * TAU, sr = shapeR(a); const q1 = X.cam(...pt(R * sr + sw / 2, a, m, depth)), q2 = X.cam(...pt(R * sr - sw / 2, a, m, depth)); pts1.push(q1[0], q1[1]); pts2.push(q2[0], q2[1]); }
+          const loop = pts1.slice(); for (let i = pts2.length - 2; i >= 0; i -= 2) loop.push(pts2[i], pts2[i + 1]); X.D.poly(loop, p.ink, 1, depth * -1 + 50, null, 0); }
+        for (let q = 0; q < rep; q++) for (const g of lay.gl) {
+          const base = (q * Wt + g.x * us) * adj; const frac = (base / C); if (gc > 0) { const f2 = (frac * gc) % 1; if (f2 > 1 - p.ggap) continue; }
+          const map = (gx, gy) => { const a = dirn * (TAU * (spin) + (base + gx * us * adj) / R) + p.toff * TAU, sr = shapeR(a); const v = pt(R * sr + (gy - 3) * us * 0.55, a, m, depth); return X.cam(v[0], v[1], v[2]); };
+          X.us = us; put(X, g, map, label === 'main' && p.sw > 0 ? p.bg : p.ink, p.wt, alpha);
+        }
+      };
+      const pt = (r, a, m, d) => { const x = r * Math.cos(a), y = r * Math.sin(a); return [m[0] * x + m[1] * y, m[3] * x + m[4] * y, m[6] * x + m[7] * y + d]; };
+      const sp = TAU > 0 ? p.tspd * u : 0, base = p.main, rc = Math.max(1, Math.round(p.rcount));
+      if (X.img && p.imode === 0) { const r = p.isize * p.main * k; X.D.sysImg = { img: X.img, x: W / 2 - r, y: H / 2 - r, w: 2 * r, h: 2 * r, a: p.ialpha }; }
+      for (let i = 0; i < rc; i++) { const dir = p.rdir === 0 ? 1 : p.rdir === 1 ? -1 : (i % 2 ? -1 : 1); ringsDraw(base * p.rrad * (1 - i * 0.18), [90, 0, 0], sp + i * 0.1, i * p.sprd, dir, i ? 0.8 : 1, p.gcount, i ? 'ring' : 'main', 1); }
+      const oc = Math.round(p.ocount); for (let o = 0; o < oc; o++) { const rot = o * 360 / Math.max(oc, 1); ringsDraw(base * p.orad, [90 + p.otilt, rot + 360 * p.ospd * u, 0], -p.ospd * u * 0, 0, 1, 0.8, 0, 'orbit', 0.9); }
+      const tn = Math.round(p.tn); for (let t = 1; t <= tn; t++) ringsDraw(base * Math.pow(p.tsp, t) * p.rrad, [90, 0, 0], sp * (t % 2 ? 1 : -1), -t * p.tdepth / Math.max(tn, 1), 1, Math.pow(p.tsp, t), 0, 'tunnel', cl(1 - t / (tn + 1), 0.15, 1));
+      if (p.sprd > 0) for (let i = 1; i <= 3; i++) ringsDraw(base * 0.9, [90, p.sang * i * 0.5, 0], sp, 0, 1, 0.7, 0, 'spread', 0.7);
+    },
+    presets: [['Seal', { ocount: 0, tn: 0 }], ['Atom', { ocount: 3, tn: 0, otilt: 55 }], ['Tunnel', { tn: 9, tdepth: 30, ocount: 0, camX: -4, camY: 0 }], ['Gates', { gcount: 6, ggap: 0.4, ocount: 1 }], ['Fan', { sprd: 2, sang: 40, rcount: 4 }], ['Figure eight', { shape: 2, tn: 0, ocount: 0 }], ['Dark', { ink: '#f4f2ec', bg: '#16161a' }], ['Squircle', { shape: 3, ocount: 0, tn: 2 }]],
+  });
+
+  return { MODES, helpers: { N, I, B, SEL, COL, HD, ACT, NOTE, AREA, PAL, CURVE, TYPEC, CAMC, TWK, SIZE, CYC, GRP, inkFor, layoutOf, put, colAt, flatMap, easeOf, wrap1, add } };
+})();
+
+/* ===== Animate type: modes 13-23 ===== */
+(function () {
+  const { TAU, clampK: cl, lerp, rng, mix, lum } = KC;
+  const { N, I, B, SEL, COL, HD, ACT, NOTE, AREA, PAL, CURVE, TYPEC, CAMC, TWK, SIZE, CYC, inkFor, layoutOf, put, colAt, flatMap, easeOf, wrap1, add } = KM.helpers;
+  const hash2 = (a, b, s) => { let h = (a * 374761393 + b * 668265263 + s * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const sw = (X, wide) => X.W / 100; // px per unit
+
+  /* 13. PILE */
+  add({
+    id: 'pile', route: 'pile', name: 'Pile', text: 'HELLO\nWORLD\nTYPE\nPLAY\nMESS\nMOVE\nSTACK', fonts: true, multiline: true,
+    controls: [N('amount', 'Amount', 1, 80, 1, 24, { int: true, unit: 'words in the pile' }), B('auto', 'Auto-add (keep dropping)', true), B('pack', 'Avoid collisions', true), ACT([['New palette', 'newpal'], ['Clear', 'cleartext:text'], ['Re-drop', 'seed']]),
+      HD('LOOK'), N('smin', 'Min size', 2, 20, 0.5, 5, { unit: '% of short edge (letter height)', rndMin: 3 }), N('smax', 'Max size', 3, 40, 0.5, 15, { unit: '% of short edge (letter height)', rndMin: 5 }), N('rot', 'Max rotation', 0, 90, 1, 22, { unit: 'degrees' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.6, { unit: 'stroke width in glyph units' }), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 0.8, { unit: 'glyph units' }), I('seed', 'Seed', 1, 9999, 7, { unit: 'random seed' }), PAL(), COL('bg', 'Background', '#f4f2ec')],
+    draw(X) {
+      const { p, u, W, H, k } = X; const words = p.text.split('\n').map((s) => s.trim()).filter(Boolean); if (!words.length) return; const N_ = Math.max(1, Math.round(p.amount));
+      const r = rng(Math.round(p.seed)), placed = [], wide = 100 * W / H, items = [];
+      for (let j = 0; j < N_; j++) {
+        const w = words[j % words.length], size = lerp(Math.min(p.smin, p.smax), Math.max(p.smin, p.smax), r()), lay = KC.layout(w, { xs: p.xs, tracking: p.tracking, upper: p.upper }), us = size / 6, ww = lay.w * us, hh = size, ang = (r() * 2 - 1) * p.rot * Math.PI / 180;
+        let bx = 0, by = 0, tries = 0, ok = false; const bw = Math.abs(ww * Math.cos(ang)) + hh * Math.abs(Math.sin(ang)), bh = Math.abs(ww * Math.sin(ang)) + hh * Math.abs(Math.cos(ang));
+        while (tries++ < (p.pack ? 60 : 1)) { bx = (r() - 0.5) * Math.max(wide - bw - 6, 1); by = (r() - 0.5) * Math.max(100 - bh - 6, 1); ok = !p.pack || !placed.some((q) => Math.abs(q[0] - bx) < (q[2] + bw) / 2 && Math.abs(q[1] - by) < (q[3] + bh) / 2); if (ok) break; }
+        placed.push([bx, by, bw, bh]); items.push({ j, w, lay, us, ang, bx, by, col: colAt(X, j + Math.floor(r() * 5)), ww, size });
+      }
+      for (const it of items) {
+        const j = it.j; let t;
+        if (p.auto) { t = wrap1(u - j / N_); } else { t = u - (j / N_) * 0.55; if (t < 0) continue; }
+        const fall = 0.07; if (p.auto ? false : false) continue;
+        const dropT = cl(t / fall, 0, 1), bounce = dropT < 1 ? 1 - KC.EASE.out(dropT) : 0, fade = p.auto ? 1 : cl((0.96 - u) / 0.06, 0, 1);
+        const off = bounce * (60 + it.size); const settle = dropT >= 1 ? Math.max(0, Math.sin((t - fall) * 60) * 0.6 * Math.exp(-(t - fall) * 30)) : 0;
+        if (p.auto && t > 0.97) continue;
+        const dy = off + settle * it.size * 0.2, a = p.auto ? cl((0.99 - t) / 0.06, 0, 1) * cl(t / 0.01, 0, 1) : fade;
+        for (const g of it.lay.gl) { const mp = (gx, gy) => { const x = (g.x + gx) * it.us - it.lay.w * it.us / 2, y = (gy - 3) * it.us, c = Math.cos(it.ang), s = Math.sin(it.ang); return [W / 2 + (it.bx + x * c - y * s) * k, H / 2 - (it.by + x * s + y * c + dy) * k, 1, 0]; }; X.us = it.us; put(X, g, mp, it.col, p.wt, a); }
+      }
+    },
+    presets: [['Classic', {}], ['Slow heap', { amount: 40, auto: false, smax: 10 }], ['Big and few', { amount: 8, smin: 12, smax: 26 }], ['Chaos', { pack: false, rot: 80, amount: 50 }], ['Neat', { rot: 0, pack: true, amount: 18 }], ['Storm', { auto: true, amount: 60, smin: 3, smax: 8 }], ['Heavy ink', { wt: 1.6 }]],
+  });
+
+  /* 14. STRIPS (construct) */
+  add({
+    id: 'construct', route: 'strips', name: 'Strips', text: 'BUILD IT', fonts: false,
+    controls: [SIZE(18, 40), HD('STRIPS'), N('sh', 'Strip height', 0.3, 8, 0.1, 1.8, { unit: 'units, strip thickness' }), N('seglen', 'Strip length', 0.5, 6, 0.1, 1.6, { unit: 'glyph units per strip' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }),
+      HD('ASSEMBLY'), N('aspd', 'Assembly speed', 0.1, 1, 0.01, 0.55, { unit: 'fraction of the loop spent assembling' }), SEL('ease', 'Easing', 2, [[0, 'Smooth'], [1, 'Out'], [2, 'Back (overshoot)'], [3, 'Elastic'], [4, 'Linear'], [5, 'In']]), N('spread', 'Scatter', 10, 200, 1, 90, { unit: 'units, how far strips start away' }), I('seed', 'Seed', 1, 9999, 11, { unit: 'random seed' }), ACT([['Re-roll', 'seed'], ['Invert', 'invert:ink,bg']]),
+      COL('ink', 'Ink', '#f4f2ec'), COL('bg', 'Background', '#16161a'), PAL(), SEL('cmode', 'Colour set', 0, [[0, 'Ink only'], [1, 'Palette per letter'], [2, 'Palette per strip']])],
+    draw(X) {
+      const { p, u, W, H, k } = X; const lay = layoutOf(X), us = p.size / 6; X.us = p.sh / 2; const tot = lay.w * us, r = rng(Math.round(p.seed));
+      const asm = p.aspd * 0.5, hold = 0.18; const eas = easeOf(p.ease);
+      let gi = 0;
+      for (const g of lay.gl) {
+        if (!g.ch.trim()) { continue; } gi++;
+        g.g.strokes.forEach((s, si) => {
+          for (let i = 0; i + 3 < s.length; i += 2) { // each segment of the stroke -> subdivided into strips of seglen
+            const x0 = s[i] * g.sc * g.sx, y0 = s[i + 1] * g.sc, x1 = s[i + 2] * g.sc * g.sx, y1 = s[i + 3] * g.sc, L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L / p.seglen));
+            for (let q = 0; q < n; q++) {
+              const a = q / n, b = (q + 1) / n, ax = lerp(x0, x1, a), ay = lerp(y0, y1, a), bx = lerp(x0, x1, b), by = lerp(y0, y1, b);
+              const rr = [r(), r(), r(), r()], delay = (gi / Math.max(lay.gl.length, 1)) * asm * 0.6 + rr[0] * 0.05;
+              let t; const ph = u; if (ph < asm + 0.1) t = cl((ph - delay) / Math.max(asm * 0.5, 0.05), 0, 1); else if (ph < 0.5 + hold) t = 1; else t = 1 - cl((ph - (0.5 + hold) - delay * 0.5) / Math.max(asm * 0.5, 0.05), 0, 1);
+              const e = eas(t), sxo = (rr[1] - 0.5) * p.spread * 2, syo = (rr[2] - 0.5) * p.spread * 2, rot = (rr[3] - 0.5) * 6, k2 = 1 - e;
+              const cx = (g.x + (ax + bx) / 2) * us - tot / 2, cy = ((ay + by) / 2 - 3 + g.y) * us; const ang = Math.atan2(by - ay, bx - ax) + rot * k2, hl = Math.hypot(bx - ax, by - ay) * us / 2;
+              const px = cx + sxo * k2, py = cy + syo * k2; const c = Math.cos(ang), sn = Math.sin(ang);
+              const col = p.cmode === 0 ? p.ink : p.cmode === 1 ? colAt(X, gi) : colAt(X, gi + q + si);
+              X.D.line([W / 2 + (px - hl * c) * k, H / 2 - (py - hl * sn) * k, W / 2 + (px + hl * c) * k, H / 2 - (py + hl * sn) * k], col, p.sh * k, cl(0.2 + e, 0, 1), 1);
+            }
+          }
+        });
+      }
+    },
+    presets: [['Classic', {}], ['Thick slats', { sh: 3.5, seglen: 2.4 }], ['Fine thread', { sh: 0.6, seglen: 1, aspd: 0.8 }], ['Slow build', { aspd: 1 }], ['Explosive', { spread: 190, ease: 3 }], ['Rainbow', { cmode: 1 }], ['Per strip', { cmode: 2, sh: 2.4 }], ['Linear', { ease: 4 }]],
+  });
+
+  /* 15. SNAP */
+  add({
+    id: 'snap', route: 'snap', name: 'Snap', text: 'ONE\nTWO\nTHREE\nFOUR', fonts: true,
+    controls: [AREA0(), HD('TIMING'), I('beats', 'Beats per loop', 1, 16, 8, { unit: 'beats (one line per beat)' }), N('hold', 'Hold time', 0, 0.95, 0.01, 0.55, { unit: 'fraction of each beat held still' }),
+      HD('SNAP'), SEL('style', 'Snap style', 0, [[0, 'Cut'], [1, 'Shake'], [2, 'Stretch']]), N('amt', 'Strength', 0, 2, 0.05, 1, { unit: '× snap size' }), N('flash', 'Colour flash', 0, 1, 0.01, 0.6, { unit: 'strength of the flash on each snap' }),
+      SIZE(24, 50), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.8, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 0.8, { unit: 'glyph units' }), COL('fg', 'Type', '#ffffff'), PAL(), COL('bg', 'Background', '#16161a'), I('seed', 'Seed', 1, 9999, 3, { unit: 'random seed' })],
+    usesFg: true,
+    draw(X) {
+      const { p, u, W, H, k } = X; const lines = p.text.split('\n').map((s) => s.trim()).filter(Boolean); if (!lines.length) return; const bn = Math.max(1, Math.round(p.beats)), b = Math.floor(u * bn) % bn, tb = wrap1(u * bn);
+      const state = (i) => { const r = rng(Math.round(p.seed) * 977 + i * 131); return { w: lines[i % lines.length], sc: 0.8 + r() * 0.5, ox: (r() - 0.5) * 14, oy: (r() - 0.5) * 10, rot: (r() - 0.5) * 0.22, col: colAt(X, i) }; };
+      const cur = state(b), prev = state(b - 1 + (b === 0 ? bn : 0)); const snapEnd = Math.max(0.04, (1 - p.hold) * 0.55), e = cl(tb / snapEnd, 0, 1);
+      let sc = cur.sc, ox = cur.ox, oy = cur.oy, rot = cur.rot, sxk = 1, syk = 1;
+      if (p.style === 1) { const d = Math.exp(-tb * 12) * Math.sin(tb * 90) * 3 * p.amt; ox += d; oy += d * 0.6; }
+      else if (p.style === 2) { const o = KC.EASE.back(e); sc = lerp(prev.sc, cur.sc, o); ox = lerp(prev.ox, cur.ox, o); oy = lerp(prev.oy, cur.oy, o); rot = lerp(prev.rot, cur.rot, o); const st = (1 - e) * 0.5 * p.amt; sxk = 1 + st; syk = 1 - st * 0.7; }
+      const wide = 100 * W / H, lay = KC.layout(cur.w, { xs: p.xs, tracking: p.tracking, upper: p.upper }), us = Math.min(p.size / 6, wide * 0.82 / Math.max(lay.w, 1)) * sc;
+      const fl = p.flash * Math.exp(-tb * 7); if (fl > 0.01) X.D.poly([0, 0, W, 0, W, H, 0, H], cur.col, cl(fl, 0, 1), -1);
+      X.us = us; const c = Math.cos(rot), s = Math.sin(rot);
+      for (const g of lay.gl) { const mp = (gx, gy) => { const x = (g.x + gx - lay.w / 2) * us * sxk, y = (gy - 3) * us * syk; return [W / 2 + (ox + x * c - y * s) * k, H / 2 - (oy + x * s + y * c) * k, 1, 0]; }; put(X, g, mp, p.fg, p.wt); }
+    },
+    presets: [['Classic', {}], ['Fast cuts', { beats: 16, hold: 0.7 }], ['Shaky', { style: 1, amt: 1.6 }], ['Rubber', { style: 2, amt: 1.3 }], ['Calm', { beats: 4, hold: 0.9, flash: 0.15 }], ['Strobe-free', { flash: 0 }], ['Big type', { size: 34, wt: 1.6 }]],
+  });
+  function AREA0() { return { type: 'note', label: 'Each line of text is shown on its own beat.', nv: true }; }
+
+  /* 16. FLASH */
+  add({
+    id: 'flash', route: 'flash', name: 'Flash', text: 'FLASH POINT WORDS GO BY', fonts: true, flashy: true,
+    controls: [{ type: 'note', label: '⚠ Photosensitivity: flashing images can trigger seizures. The rate limiter is on by default (3 flashes per second at most).', nv: true }, B('warn', 'Show warning in the preview', true), B('limit', 'Limit flash rate (3 per second)', true),
+      HD('TIMING'), SEL('unit', 'Flash by', 0, [[0, 'Word'], [1, 'Letter']]), I('rate', 'Flashes per loop', 1, 60, 12, { unit: 'flashes in one loop' }), SIZE(24, 50), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.8, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 0.8, { unit: 'glyph units' }),
+      HD('SCENES'), { key: 'scenes', type: 'scenes', label: 'Scenes', def: [{ fg: '#ffffff', bg: '#e4002b', sc: 1, d: 1 }, { fg: '#111111', bg: '#ffd400', sc: 1.15, d: 1 }, { fg: '#ffffff', bg: '#0057b8', sc: 0.9, d: 1 }] }, COL('bg', 'Background', '#111111')],
+    draw(X) {
+      const { p, u, W, H, k } = X; const raw = p.text.replace(/\n/g, ' ').trim(); if (!raw) return; const units = p.unit === 0 ? raw.split(/\s+/) : Array.from(raw.replace(/\s+/g, ''));
+      let rate = Math.max(1, Math.round(p.rate)); if (p.limit) rate = Math.min(rate, Math.max(1, Math.floor(3 * X.loopSeconds))); X.status = 'flashes per second: ' + (rate / X.loopSeconds).toFixed(1);
+      const sc = (p.scenes && p.scenes.length) ? p.scenes : [{ fg: '#fff', bg: '#000', sc: 1, d: 1 }]; const tot = []; let sum = 0; for (let i = 0; i < rate; i++) { const s = sc[i % sc.length]; sum += Math.max(0.1, s.d); tot.push(sum); }
+      const q = u * sum; let idx = tot.findIndex((v) => q < v); if (idx < 0) idx = rate - 1; const s = sc[idx % sc.length], w = units[idx % units.length];
+      X.D.poly([0, 0, W, 0, W, H, 0, H], s.bg, 1, 1e6); const wide = 100 * W / H, lay = KC.layout(w, { xs: p.xs, tracking: p.tracking, upper: p.upper }), us = Math.min(p.size / 6, wide * 0.84 / Math.max(lay.w, 1)) * s.sc; X.us = us;
+      for (const g of lay.gl) put(X, g, flatMap(X, (g.x - lay.w / 2) * us * k, -3 * us * k, us * k, 1), s.fg, p.wt);
+    },
+    presets: [['Classic', {}], ['Slow words', { rate: 6 }], ['Letters', { unit: 1, rate: 24 }], ['Mono', { scenes: [{ fg: '#ffffff', bg: '#000000', sc: 1, d: 1 }, { fg: '#000000', bg: '#ffffff', sc: 1, d: 1 }] }], ['Pastel', { scenes: [{ fg: '#2d1e2f', bg: '#ffd6e0', sc: 1, d: 1 }, { fg: '#2d1e2f', bg: '#d6f0ff', sc: 1, d: 1 }, { fg: '#2d1e2f', bg: '#fff3c4', sc: 1, d: 1 }] }], ['Long hold', { scenes: [{ fg: '#fff', bg: '#e4002b', sc: 1, d: 3 }, { fg: '#111', bg: '#ffd400', sc: 1, d: 1 }] }]],
+  });
+
+  /* 17. BURST */
+  add({
+    id: 'burst', route: 'burst', name: 'Burst', text: 'POW', fonts: true,
+    controls: [HD('STYLE'), SIZE(22, 50), N('wt', 'Outline weight', 0.15, 3, 0.05, 0.9, { unit: 'stroke width in glyph units' }), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 0.8, { unit: 'glyph units' }), COL('fill', 'Fill', '#ffd400'), COL('ink', 'Outline', '#111111'), COL('shadow', 'Shadow', '#e4002b'), N('shx', 'Shadow offset', 0, 8, 0.1, 2.5, { unit: 'units' }),
+      HD('BLAST'), I('rays', 'Rays', 5, 40, 16, { unit: 'points on the burst' }), N('inner', 'Inner radius', 0.3, 0.95, 0.01, 0.68, { unit: 'fraction of the outer radius' }), N('bsize', 'Burst size', 20, 80, 0.5, 52, { unit: 'units, outer radius' }), N('jit', 'Ray jitter', 0, 1, 0.01, 0.3, { unit: 'how uneven the rays are' }), I('rep', 'Repeat', 1, 8, 2, { unit: 'pulses per loop' }), N('shake', 'Shake', 0, 6, 0.1, 1.5, { unit: 'units' }), COL('bg', 'Background', '#f4f2ec'), I('seed', 'Seed', 1, 9999, 5, { unit: 'random seed' })],
+    usesFg: true,
+    draw(X) {
+      const { p, u, W, H, k, frame } = X; const rep = Math.max(1, Math.round(p.rep)), t = wrap1(u * rep), pop = t < 0.35 ? 1 + 0.45 * Math.sin(Math.PI * Math.min(t / 0.35, 1)) * Math.exp(-t * 4) * 2 - 0.0 : 1; const ps = cl(KC.EASE.back(cl(t / 0.18, 0, 1)), 0, 1.4) * cl((1 - t) / 0.12, 0, 1);
+      const nR = Math.max(5, Math.round(p.rays)), r = rng(Math.round(p.seed)), pts = []; const R = p.bsize * ps, sh = p.shake * Math.exp(-t * 6) * Math.sin(frame * 2.1) , shy = p.shake * Math.exp(-t * 6) * Math.cos(frame * 1.7);
+      for (let i = 0; i < nR * 2; i++) { const a = TAU * i / (nR * 2) + 0.2, rr = (i % 2 ? p.inner : 1) * (1 - p.jit * 0.5 * r()) * R; pts.push(rr * Math.cos(a), rr * Math.sin(a)); }
+      const proj = (dx, dy) => { const o = []; for (let i = 0; i < pts.length; i += 2) o.push(W / 2 + (pts[i] + dx + sh) * k, H / 2 - (pts[i + 1] + dy + shy) * k); return o; };
+      X.D.poly(proj(p.shx, -p.shx), p.shadow, 1, 5); X.D.poly(proj(0, 0), p.fill, 1, 4, p.ink, p.wt * 0.9 * k * 0.6);
+      const lay = KC.layout(p.text.replace(/\n/g, ' '), { xs: p.xs, tracking: p.tracking, upper: p.upper }), wide = p.bsize * 1.5, us = Math.min(p.size / 6, wide / Math.max(lay.w, 1)) * Math.max(ps, 0.01) * (1 + 0.05 * Math.sin(TAU * t)); X.us = us;
+      for (const g of lay.gl) { const mp = (gx, gy) => [W / 2 + (((g.x + gx) - lay.w / 2) * us + sh) * k, H / 2 - ((gy - 3) * us + shy) * k, 1, 0]; put(X, g, mp, p.ink, p.wt); }
+    },
+    presets: [['Classic', {}], ['Whack', { rays: 12, inner: 0.55, jit: 0.5 }], ['Soft pop', { rays: 28, inner: 0.85, jit: 0.1, shake: 0.4 }], ['Night', { fill: '#4d9bff', shadow: '#001a52', bg: '#0b1020', ink: '#ffffff' }], ['Pink', { fill: '#ff8fc7', shadow: '#7a1a52', bg: '#fff0f7' }], ['Rapid', { rep: 6, shake: 3 }], ['Big words', { text: 'KABOOM', size: 15, bsize: 62 }]],
+  });
+
+  /* physics shared by Collision and Tick */
+  function physCommon(S, p, wideHalf, floor, fr) {
+    const g = 0.024 * p.grav;
+    const bodies = S.b;
+    for (const b of bodies) {
+      if (!b.dyn || fr < b.born) continue; b.vy -= g; b.x += b.vx; b.y += b.vy; b.a += b.w;
+      if (b.y - b.r < floor) { const imp = -b.vy; b.y = floor + b.r; b.vy = -b.vy * p.bounce; b.vx *= (1 - p.fric * 0.5); b.w = b.w * (1 - p.fric * 0.4) + b.vx / b.r * 0.3 * p.fric; if (imp > 0.35) spawnDebris(S, p, b.x, floor, imp, b.col, fr); if (Math.abs(b.vy) < 0.05) b.vy = 0; }
+      if (p.walls) { if (b.x - b.r < -wideHalf) { b.x = -wideHalf + b.r; b.vx = -b.vx * p.bounce; } if (b.x + b.r > wideHalf) { b.x = wideHalf - b.r; b.vx = -b.vx * p.bounce; } }
+    }
+    for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+      const a = bodies[i], c = bodies[j]; if (fr < a.born || fr < c.born) continue; if (!a.dyn && !c.dyn) continue;
+      const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), rr = a.r + c.r; if (d >= rr || d < 1e-6) continue;
+      const nx = dx / d, ny = dy / d, ia = a.dyn ? 1 / a.m : 0, ic = c.dyn ? 1 / c.m : 0, tot = ia + ic, pen = rr - d;
+      a.x -= nx * pen * ia / tot; a.y -= ny * pen * ia / tot; c.x += nx * pen * ic / tot; c.y += ny * pen * ic / tot;
+      const rvx = c.vx - a.vx, rvy = c.vy - a.vy, vn = rvx * nx + rvy * ny; if (vn > 0) continue; const jn = -(1 + p.bounce) * vn / tot;
+      a.vx -= jn * nx * ia; a.vy -= jn * ny * ia; c.vx += jn * nx * ic; c.vy += jn * ny * ic;
+      const tx = -ny, ty = nx, vt = rvx * tx + rvy * ty; a.w -= vt * p.fric * 0.05 * ia; c.w += vt * p.fric * 0.05 * ic;
+      if (-vn > 0.5) spawnDebris(S, p, (a.x + c.x) / 2, (a.y + c.y) / 2, -vn, a.col, fr);
+    }
+    for (const d of S.deb) { if (d.life <= 0) continue; d.vy -= g * 0.8; d.x += d.vx; d.y += d.vy; d.life--; }
+  }
+  function spawnDebris(S, p, x, y, imp, col, fr) {
+    const n = Math.min(Math.round(p.debris), 14); if (!n || S.deb.length > 600) return;
+    for (let i = 0; i < n; i++) { const a = S.rng() * Math.PI, s = (0.15 + S.rng() * 0.4) * Math.min(imp, 3); S.deb.push({ x, y, vx: Math.cos(a) * s * (S.rng() < 0.5 ? -1 : 1), vy: Math.sin(a) * s, life: p.dlife * 60, max: p.dlife * 60, r: p.dsize * (0.5 + S.rng() * 0.7), col }); }
+  }
+  const PHYS = (extra) => [HD('PHYSICS'), N('grav', 'Gravity', 0, 3, 0.05, 1, { unit: '× gravity' }), N('bounce', 'Bounce', 0, 1, 0.01, 0.45, { unit: 'energy kept in a bounce' }), N('fric', 'Friction', 0, 1, 0.01, 0.3, { unit: 'grip against floor and letters' }), N('mass', 'Mass', 0.2, 5, 0.05, 1, { unit: '× mass' }), B('walls', 'Walls', true), HD('DEBRIS'), I('debris', 'Fragments', 0, 14, 5, { unit: 'bits per hard hit' }), N('dsize', 'Fragment size', 0.1, 2, 0.05, 0.6, { unit: 'units' }), N('dlife', 'Fragment life', 0.1, 3, 0.05, 1, { unit: 'seconds' })];
+  const drawBodies = (X, S, lay, fade) => {
+    const { p, W, H, k } = X;
+    for (const b of S.b) { if (X.frame < b.born) continue; const a = b.alpha == null ? 1 : b.alpha; const c = Math.cos(b.a), s = Math.sin(b.a); X.us = b.us; const g = b.g;
+      const mp = (gx, gy) => { const x = (gx - g.g.w * g.sc / 2) * b.us, y = (gy - 3) * b.us; return [W / 2 + (b.x + x * c - y * s) * k, H / 2 - (b.y + x * s + y * c) * k, 1, 0]; };
+      put(X, { ch: g.ch, g: g.g, sc: 1, sx: 1 }, mp, b.col, p.wt, a * fade); }
+    for (const d of S.deb) { if (d.life <= 0) continue; X.D.circ(W / 2 + d.x * k, H / 2 - d.y * k, d.r * k, d.col, cl(d.life / d.max, 0, 1) * fade, 3); }
+  };
+
+  /* 18. COLLISION */
+  add({
+    id: 'crash', route: 'collision', name: 'Collision', text: 'CRASH', fonts: true, physics: true,
+    controls: [{ type: 'acts', items: [['Reset sim', 'resetsim']], nv: true }, SIZE(16, 40), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.7, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }), N('gap', 'Drop interval', 2, 90, 1, 22, { unit: 'frames between letters' }), I('seed', 'Seed', 1, 9999, 4, { unit: 'random seed' }), ...PHYS(), PAL(), COL('bg', 'Background', '#16161a')],
+    draw(X) {
+      const { p, W, H, frame } = X; const lay = KC.layout(p.text.replace(/\n/g, ' '), { xs: p.xs, tracking: p.tracking, upper: p.upper }), chars = lay.gl.filter((g) => g.ch.trim()), wideH = 50 * W / H, floor = -46, us = p.size / 6;
+      const key = [p.text, p.size, p.mass, p.seed, p.xs, p.tracking, p.gap, p.grav, p.bounce, p.fric, p.walls, p.debris, p.dsize, p.dlife, W, H].join('|');
+      const S = X.sim.at(key, frame, () => { const r = rng(Math.round(p.seed)); const b = chars.map((g, i) => { const rad = Math.max(2.2, Math.max(g.g.w * g.sc * g.sx * us, p.size) * 0.45); return { g, x: lerp(-wideH * 0.7, wideH * 0.7, r()), y: 62 + r() * 14, vx: (r() - 0.5) * 0.5, vy: 0, a: (r() - 0.5) * 1.2, w: (r() - 0.5) * 0.08, r: rad, m: rad * rad * 0.1 * p.mass * (0.7 + r() * 0.6), us, col: colAt(X, i), dyn: true, born: Math.round(i * p.gap) }; }); return { b, deb: [], rng: rng(Math.round(p.seed) + 99) }; }, (S2, f) => physCommon(S2, p, wideH, floor, f));
+      const fade = cl((X.loopFrames - frame) / 24, 0, 1); drawBodies(X, S, lay, fade);
+      X.D.line([0, H / 2 + (46) * X.k, W, H / 2 + 46 * X.k], '#888888', 1, 0.35, 8);
+    },
+    presets: [['Classic', {}], ['Rubber', { bounce: 0.85, fric: 0.1 }], ['Lead', { bounce: 0.1, mass: 3, grav: 1.6 }], ['Moon', { grav: 0.3, bounce: 0.6 }], ['Shatter', { debris: 14, dsize: 0.9, dlife: 1.6 }], ['No walls', { walls: false }], ['Rain', { gap: 6 }], ['Tiny', { size: 7, gap: 10 }]],
+  });
+
+  /* 19. TICK */
+  add({
+    id: 'tick', route: 'tick', name: 'Tick', text: '', fonts: true, physics: true, noText: true,
+    controls: [{ type: 'acts', items: [['Reset sim', 'resetsim']], nv: true }, HD('TYPE'), SIZE(20, 40), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.8, { unit: 'stroke width in glyph units' }), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }),
+      HD('CLOCK'), SEL('h24', 'Hours', 1, [[0, '12 hour'], [1, '24 hour']]), B('secs', 'Show seconds', true), SEL('tz', 'Time zone', 0, [[0, 'Custom start (fixed)'], [1, 'Local time at start'], [2, 'UTC at start']]), { key: 'start', type: 'text', label: 'Custom start (hh:mm:ss)', def: '10:09:52', max: 8, clockStart: true },
+      ...PHYS(), PAL(), COL('bg', 'Background', '#f4f2ec')],
+    draw(X) {
+      const { p, W, H, frame } = X; const us = p.size / 6, wideH = 50 * W / H, floor = -46;
+      let base = 0; const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(p.start || ''); if (p.tz === 0) base = m ? (+m[1] * 3600 + +m[2] * 60 + (+m[3] || 0)) : 0; else { const d = new Date(); base = p.tz === 1 ? d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() : d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds(); }
+      const fmt = (sec) => { sec = ((sec % 86400) + 86400) % 86400; let h = Math.floor(sec / 3600); const mi = Math.floor(sec / 60) % 60, s = sec % 60; if (p.h24 === 0) h = h % 12 || 12; const two = (v) => String(v).padStart(2, '0'); return two(h) + ':' + two(mi) + (p.secs ? ':' + two(s) : ''); };
+      const key = [p.size, p.mass, p.grav, p.bounce, p.fric, p.walls, p.debris, p.dsize, p.dlife, p.secs, p.h24, base, p.xs, W, H].join('|'); const TF = 60;
+      const slotsOf = (str) => { const w1 = us * 4.6 * p.xs, tot = str.length * w1; return Array.from(str).map((ch, i) => ({ ch, x: -tot / 2 + (i + 0.5) * w1, w1 })); };
+      const S = X.sim.at(key, frame, () => { const str = fmt(base), sl = slotsOf(str); const b = sl.map((q, i) => mk(q, i, 0, false)); return { b, deb: [], rng: rng(5), prev: str, slots: sl }; }, (S2, f) => {
+        if (f > 0 && f % TF === 0) { const str = fmt(base + f / TF), sl = slotsOf(str); sl.forEach((q, i) => { if (q.ch !== S2.prev[i] && q.ch !== ':') { const old = S2.b.find((b) => !b.dyn && b.slot === i); if (old) { old.dyn = true; old.vx = (S2.rng() - 0.5) * 0.6; old.vy = 0.1; old.w = (S2.rng() - 0.5) * 0.12; } S2.b.push(mk(q, i, f, false)); } }); S2.prev = str; }
+        physCommon(S2, p, wideH, floor, f); S2.b.forEach((b) => { if (b.dyn && f - b.born > 360) b.alpha = Math.max(0, (b.alpha == null ? 1 : b.alpha) - 0.01); });
+      });
+      function mk(q, i, born, dyn) { const g = { ch: q.ch, g: KC.glyph(q.ch), sc: 1, sx: p.xs }; const rad = Math.max(2.2, us * 3.2); return { g, x: q.x, y: 8, vx: 0, vy: 0, a: 0, w: 0, r: rad, m: rad * rad * 0.1 * p.mass, us, col: colAt(X, i), dyn, born, slot: i, alpha: 1 }; }
+      drawBodies(X, S, null, 1); X.D.line([0, H / 2 + 46 * X.k, W, H / 2 + 46 * X.k], '#888888', 1, 0.35, 8);
+    },
+    presets: [['Classic', {}], ['Digital', { h24: 1, secs: true, size: 26 }], ['Hours only', { secs: false, size: 30 }], ['Heavy drop', { mass: 3, bounce: 0.15 }], ['Bouncy', { bounce: 0.85 }], ['Confetti', { debris: 14, dlife: 2 }], ['Local clock', { tz: 1 }]],
+  });
+
+  /* 20. VESSEL */
+  add({
+    id: 'vessel', route: 'vessel', name: 'Vessel', cam3d: true, text: 'HOLD EVERYTHING IN ', fonts: true,
+    controls: [HD('STYLE'), SIZE(7, 16), N('radius', 'Radius', 10, 60, 0.5, 34, { unit: 'units' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.75, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 1, { unit: 'glyph units' }), B('fillShape', 'Fill vessel', true), N('outline', 'Outline', 0, 3, 0.05, 1, { unit: 'units' }), I('inner', 'Inner rings', 0, 3, 1, { unit: 'extra text rings inside' }),
+      HD('MOTION'), CYC('morph', 'Morph speed', -4, 4, 1), SEL('ease', 'Easing', 0, [[0, 'Smooth'], [1, 'Out'], [2, 'Back (overshoot)'], [3, 'Elastic'], [4, 'Linear']]), N('amp', 'Amplitude', 0, 1, 0.01, 0.8, { unit: 'how far from a circle (0 to 1)' }), CYC('spin', 'Rotation', -4, 4, 1), PAL(), COL('bg', 'Background', '#16161a'), ...CAMC({ x: 0, y: 0 }), ...TWK()],
+    draw(X) {
+      const { p, u } = X; const lay = KC.layout(p.text.replace(/\n/g, ' '), { xs: 1, tracking: p.tracking, upper: p.upper }), us = p.size / 6, eas = easeOf(p.ease);
+      const SH = [(a) => 1, (a) => 1 / Math.pow(Math.pow(Math.abs(Math.cos(a)), 4) + Math.pow(Math.abs(Math.sin(a)), 4), 0.25), (a) => 0.62 + 0.38 * Math.cos(5 * a) * 0.5 + 0.2, (a) => 1 + 0.18 * Math.sin(3 * a + 1) + 0.12 * Math.sin(5 * a), (a) => 0.7 + 0.3 * Math.pow(Math.abs(Math.cos(1.5 * a)), 1)];
+      const m = u * p.morph * SH.length * 1, i0 = ((Math.floor(m) % SH.length) + SH.length) % SH.length, i1 = (i0 + 1) % SH.length, f = eas(m - Math.floor(m));
+      const shape = (a) => lerp(1, lerp(SH[i0](a), SH[i1](a), f), p.amp);
+      const spin = TAU * p.spin * u, R0 = p.radius; const pts = []; for (let t = 0; t <= 120; t++) { const a = TAU * t / 120, r = R0 * shape(a - spin); const q = X.cam(r * Math.cos(a), r * Math.sin(a), 0); pts.push(q[0], q[1]); }
+      if (p.fillShape) X.D.poly(pts, mix(p.bg, colAt(X, 1), 0.18), 1, 100, colAt(X, 0), p.outline * X.k); else if (p.outline > 0) X.D.line(pts, colAt(X, 0), p.outline * X.k, 1, 100, true);
+      const rings = 1 + Math.round(p.inner);
+      for (let ring = 0; ring < rings; ring++) {
+        const sc = 1 - ring * 0.27; if (sc < 0.2) break; const R = R0 * sc * 0.86; const arc = []; let L = 0, prev = null; for (let t = 0; t <= 240; t++) { const a = TAU * t / 240, r = R * shape(a - spin), x = r * Math.cos(a), y = r * Math.sin(a); if (prev) L += Math.hypot(x - prev[0], y - prev[1]); arc.push([a, r, L]); prev = [x, y]; }
+        const at = (d) => { d = ((d % L) + L) % L; let lo = 0, hi = arc.length - 1; while (hi - lo > 1) { const mm = (lo + hi) >> 1; if (arc[mm][2] < d) lo = mm; else hi = mm; } const A = arc[lo], B = arc[hi], tt = B[2] > A[2] ? (d - A[2]) / (B[2] - A[2]) : 0, a = lerp(A[0], B[0], tt), r = lerp(A[1], B[1], tt); return [r * Math.cos(a), r * Math.sin(a), a]; };
+        const u2 = us * sc, Wt = lay.w * u2 + 3 * u2, rep = Math.max(1, Math.round(L / Wt)), adj = L / (rep * Wt), off = (ring % 2 ? -1 : 1) * u * L * 0;
+        for (let q = 0; q < rep; q++) for (const g of lay.gl) {
+          const base = (q * Wt + g.x * u2) * adj; X.us = u2;
+          const mp = (gx, gy) => { const d = base + gx * u2 * adj, A = at(d), B2 = at(d + 0.4); let tx = B2[0] - A[0], ty = B2[1] - A[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l; return X.cam(A[0] - ty * (gy - 3) * u2 * -1 * -1 * -1, A[1] + tx * (gy - 3) * u2 * -1 * -1 * -1, 0.5); };
+          put(X, g, mp, colAt(X, ring + 2), p.wt);
+        }
+      }
+    },
+    presets: [['Classic', {}], ['Pebble', { amp: 0.3, morph: 1 }], ['Squircle', { amp: 1, morph: 2, ease: 1 }], ['Jelly', { ease: 3, amp: 1, morph: 2 }], ['Single ring', { inner: 0, fillShape: false }], ['Whirl', { spin: 2, morph: 1 }], ['Dense', { size: 4, inner: 3 }], ['Tilted', { camX: -50, camZ: 20 }]],
+  });
+
+  /* 21. GLEAM */
+  add({
+    id: 'gleam', route: 'gleam', name: 'Gleam', text: 'SHINE ON', fonts: true,
+    controls: [{ key: 'cyc', type: 'bool', label: 'Cycle random (new gleam each loop)', def: false }, { key: 'allsl', type: 'bool', label: 'All the sliders (also vary the look)', def: false },
+      HD('STYLE'), SIZE(20, 44), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.3, 3, 0.05, 1.1, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 0.8, { unit: 'glyph units' }), COL('base', 'Base', '#6b7280'), COL('dark', 'Shade', '#1f2937'), COL('sheen', 'Highlight', '#ffffff'), N('gwid', 'Gleam width', 0.05, 1, 0.01, 0.28, { unit: 'fraction of the text width' }), N('gang', 'Gleam angle', -80, 80, 1, 25, { unit: 'degrees' }), N('gint', 'Intensity', 0, 1, 0.01, 0.95, { unit: '0 to 1' }), N('metal', 'Metal shading', 0, 1, 0.01, 0.6, { unit: 'vertical light-to-dark gradient' }),
+      HD('ACCELERATION'), ...CURVE('e', [0.5, 0, 0.5, 1]), { type: 'curve', pre: 'e', nv: true },
+      HD('SCRUB'), B('scrubOn', 'Scrub by hand', false), N('scrub', 'Timeline', 0, 1, 0.001, 0, { unit: 'position in the loop (0 to 1)' }), COL('bg', 'Background', '#0e1116')],
+    draw(X) {
+      const { p, u, W, H, k } = X; let ph = p.scrubOn ? p.scrub : u; const cyc = X.cycleIndex || 0, r = rng(cyc * 7919 + 13); let gang = p.gang, gwid = p.gwid, sheen = p.sheen;
+      if (p.cyc) gang = (r() - 0.5) * 120; if (p.allsl) { gwid = 0.15 + r() * 0.4; sheen = KC.rgbHex(200 + r() * 55, 200 + r() * 55, 200 + r() * 55); }
+      const lay = KC.layout(p.text.replace(/\n/g, ' '), { xs: p.xs, tracking: p.tracking, upper: p.upper }), us = Math.min(p.size / 6, 84 * (W / H) / Math.max(lay.w, 1)); X.us = us;
+      const ease = KC.bezier(p.ex1, p.ey1, p.ex2, p.ey2), ang = gang * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+      const tw = lay.w * us, th = lay.h * us, ext = (Math.abs(tw * ca) + Math.abs(th * sa)); const c = lerp(-0.5 - gwid, 0.5 + gwid, ease(ph));
+      for (const g of lay.gl) {
+        const gp = (gx, gy) => [(gx + g.x - lay.w / 2) * us, (gy - 3 + g.y) * us];
+        g.g.dense.forEach((s) => {
+          let seg = []; let lastCol = null; const flush = () => { if (seg.length >= 4) X.D.line(seg, lastCol, p.wt * us * k, 1, 0); };
+          for (let i = 0; i < s.length; i += 2) {
+            const q = gp(s[i] * g.sc * g.sx, s[i + 1] * g.sc), pos = (q[0] * ca + q[1] * sa) / Math.max(ext, 1) , d = Math.abs(pos - c) / Math.max(gwid, 0.01), inten = Math.pow(Math.max(0, 1 - d), 2) * p.gint;
+            const shade = mix(p.base, p.dark, cl(((-q[1] + 3 * us) / (6 * us) * 0.5 + 0.5) * p.metal, 0, 1)), col = mix(shade, sheen, inten), sx = W / 2 + q[0] * k, sy = H / 2 - q[1] * k;
+            if (lastCol !== null && col !== lastCol) { seg.push(sx, sy); flush(); seg = [sx, sy]; } else seg.push(sx, sy); lastCol = col;
+          } flush();
+        });
+      }
+    },
+    presets: [['Chrome', {}], ['Gold', { base: '#b8860b', dark: '#4a3200', sheen: '#fff6c9' }], ['Neon', { base: '#00e5ff', dark: '#004d5c', sheen: '#ffffff', metal: 0.2, bg: '#05070d' }], ['Quick flash', { gwid: 0.12, ex1: 0.9, ey1: 0, ex2: 1, ey2: 0.2 }], ['Slow sweep', { gwid: 0.5, gint: 0.7 }], ['Upright', { gang: 0 }], ['Steep', { gang: 60 }]],
+  });
+
+  /* 22. THRUST */
+  add({
+    id: 'thrust', route: 'thrust', name: 'Thrust', text: 'FULL SPEED AHEAD', fonts: true,
+    controls: [HD('TEXT'), SIZE(18, 40), N('xs', 'X-scale', 0.3, 3, 0.05, 1, { unit: '× glyph width' }), N('wt', 'Weight', 0.15, 2.5, 0.05, 0.7, { unit: 'stroke width in glyph units' }), N('tracking', 'Tracking', -0.5, 4, 0.05, 0.8, { unit: 'glyph units' }),
+      HD('STYLE'), I('trail', 'Trail copies', 0, 14, 6, { unit: 'ghost copies' }), N('tgap', 'Trail spacing', 0, 0.2, 0.002, 0.03, { unit: 'fraction of the loop between copies' }), N('streak', 'Streak length', 0, 80, 1, 30, { unit: 'units' }), N('lean', 'Lean in motion', 0, 1, 0.01, 0.35, { unit: 'italic skew at top speed' }), COL('fg', 'Type', '#ffffff'), COL('trailc', 'Trail', '#ff5a36'), COL('bg', 'Background', '#101216'),
+      HD('ACCELERATION'), ...CURVE('e', [0.7, 0, 0.3, 1]), { type: 'curve', pre: 'e', nv: true }, N('hold', 'Hold', 0, 0.8, 0.01, 0.25, { unit: 'fraction of the loop parked in the centre' }), I('seed', 'Seed', 1, 9999, 1, { unit: 'random seed' })],
+    usesFg: true,
+    draw(X) {
+      const { p, u, W, H, k } = X; const lay = KC.layout(p.text.replace(/\n/g, ' '), { xs: p.xs, tracking: p.tracking, upper: p.upper }), wide = 100 * W / H, us = Math.min(p.size / 6, wide * 0.8 / Math.max(lay.w, 1)); X.us = us;
+      const ease = KC.bezier(p.ex1, p.ey1, p.ex2, p.ey2), half = (1 - p.hold) / 2; const posAt = (t) => { t = wrap1(t); if (t < half) return lerp(-1.4, 0, ease(t / half)); if (t < half + p.hold) return 0; return lerp(0, 1.4, 1 - ease(1 - (t - half - p.hold) / half)); };
+      const tr = Math.round(p.trail);
+      for (let i = tr; i >= 0; i--) {
+        const t = u - i * p.tgap, xo = posAt(t) * wide * 0.8, v = (posAt(t + 0.004) - posAt(t - 0.004)) * 130, skew = cl(v, -1, 1) * p.lean, a = i === 0 ? 1 : (1 - i / (tr + 1)) * 0.55, col = i === 0 ? p.fg : p.trailc;
+        for (const g of lay.gl) { const mp = (gx, gy) => { const y = (gy - 3) * us; return [W / 2 + (xo + ((g.x + gx) - lay.w / 2) * us + y * skew) * k, H / 2 - y * k, 1, 0]; }; put(X, g, mp, col, p.wt, a); }
+        if (i === 0 && p.streak > 0 && Math.abs(v) > 0.05) { const L = p.streak * Math.min(Math.abs(v), 1.2); const dir = Math.sign(v) || 1; for (let s = 0; s < 7; s++) { const yy = (s - 3) * us * 1.25 + (s % 2) * us * 0.3, x0 = xo + lay.w * us / 2 * dir * 0.9 * -1, xs = x0 - dir * L * (0.4 + (s % 3) * 0.3); X.D.line([W / 2 + x0 * k, H / 2 - yy * k, W / 2 + xs * k, H / 2 - yy * k], p.trailc, 0.4 * k, 0.5, 2); } }
+      }
+    },
+    presets: [['Classic', {}], ['Launch', { ex1: 0.9, ey1: 0, ex2: 1, ey2: 0.1, trail: 10 }], ['Smooth glide', { ex1: 0.4, ey1: 0, ex2: 0.2, ey2: 1, streak: 10 }], ['Overshoot', { ex1: 0.3, ey1: 0, ex2: 0.2, ey2: 1.5 }], ['Ghosts', { trail: 14, tgap: 0.015, streak: 0 }], ['Lean', { lean: 0.9 }], ['Park', { hold: 0.6 }]],
+  });
+
+  /* 23. TROUPE */
+  const POSES = {
+    0: [[0, 0, 8, 5, -8, 5, 3, 3, -3, 3], [4, 0, 35, 15, -30, -5, 25, -15, -20, -5], [-4, 0, -30, -5, 35, 15, -20, -5, 25, -15], [14, 2, 70, 30, -60, -20, 55, -40, -35, -10], [0, 0, 160, 170, -160, -170, 20, 5, -20, 5], [0, 4, 8, 5, 150, 170, 3, 3, -3, 3]],
+    1: [[0, 0, 120, 125, -120, -125, 30, 30, -30, -30], [8, 6, 70, 20, 100, 60, 10, 10, -35, -35], [-10, -6, -80, -60, -70, -10, 40, 5, -5, 5], [0, 0, 150, 160, 30, 20, 8, 8, -50, -80], [12, 8, 50, 90, -50, -90, 14, -10, -14, 10], [-6, -4, 100, 130, -130, -90, 22, 12, -12, 22]],
+    2: [[0, 0, 170, 175, -170, -175, 4, 4, -4, 4], [50, 12, 20, 25, -20, -25, 10, 10, -10, 10], [20, 0, 80, 20, -50, -10, 55, 70, -50, 0], [0, 0, 70, 70, -70, -70, 35, 70, -35, -70], [26, 6, 160, 150, 12, 10, 8, 8, -8, 8], [-4, 0, 20, 10, -80, -20, 60, 90, -2, 4]],
+  };
+  add({
+    id: 'troupe', route: 'troupe', name: 'Troupe', text: '', noText: true,
+    controls: [I('cols', 'Columns', 1, 12, 5, { unit: 'figures across' }), I('rows', 'Rows', 1, 8, 3, { unit: 'figures down' }), SEL('set', 'Pose set', 0, [[0, 'Walkers'], [1, 'Dancers'], [2, 'Stretchers']]), CYC('shuf', 'Shuffle speed', 1, 8, 2, { unit: 'pose changes per loop', floor: 1 }), B('checker', 'Checker', true), B('bw', 'Black and white', false), B('debug', 'Debug', false), N('size', 'Figure size', 0.4, 1.4, 0.01, 0.9, { unit: '× cell height' }), N('wtf', 'Limb thickness', 0.03, 0.14, 0.005, 0.07, { unit: '× cell height' }), I('seed', 'Seed', 1, 9999, 1, { unit: 'random seed' }), ACT([['Reroll', 'seed'], ['Reset layout', 'resetlayout']]), PAL(), COL('bg', 'Background', '#f4f2ec')],
+    draw(X) {
+      const { p, u, W, H, k } = X; const cols = Math.max(1, Math.round(p.cols)), rows = Math.max(1, Math.round(p.rows)), cw = W / cols, ch = H / rows, set = POSES[p.set] || POSES[0], shuf = Math.max(1, Math.round(p.shuf)), seed = Math.round(p.seed);
+      const fg = p.bw ? '#111111' : null;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const x0 = c * cw, y0 = r * ch; const cellBg = p.bw ? ((c + r) % 2 && p.checker ? '#d8d8d8' : '#ffffff') : (p.checker && (c + r) % 2 ? mix(p.bg, colAt(X, c + r), 0.22) : p.bg);
+        X.D.poly([x0, y0, x0 + cw, y0, x0 + cw, y0 + ch, x0, y0 + ch], cellBg, 1, 50);
+        const off = Math.floor(hash2(c, r, seed) * set.length), ph = u * shuf, i0 = Math.floor(ph), f = KC.EASE.inOut(cl((ph - i0) * 1.6, 0, 1)), stride = 1 + Math.floor(hash2(c, r, seed + 5) * 2), pose = (j) => set[(off + (j % shuf) * stride) % set.length], A = pose(i0), B2 = pose(i0 + 1);
+        const ang = A.map((v, i) => lerp(v, B2[i], f)), s = Math.min(cw, ch) * p.size, lw = ch * p.wtf * 1.0, cx = x0 + cw / 2, cy = y0 + ch * 0.58, col = fg || colAt(X, c * 3 + r), col2 = fg || colAt(X, c * 3 + r + 2);
+        const U = s / 100, torso = 34 * U, thigh = 22 * U, shin = 22 * U, ua = 18 * U, fa = 17 * U, hr = 8.5 * U;
+        const dir = (deg) => [Math.sin(deg * Math.PI / 180), -Math.cos(deg * Math.PI / 180)]; // 0 = straight down (screen)
+        const lean = ang[0] * Math.PI / 180, sh = [cx + Math.sin(lean) * torso, cy - Math.cos(lean) * torso], hip = [cx, cy];
+        const limb = (from, a1, a2, l1, l2, col3) => { const d1 = dir(a1), m = [from[0] + d1[0] * l1, from[1] + d1[1] * l1], d2 = dir(a2), e = [m[0] + d2[0] * l2, m[1] + d2[1] * l2]; X.D.line([from[0], from[1], m[0], m[1], e[0], e[1]], col3, lw, 1, 2); X.D.circ(e[0], e[1], lw * 0.62, col3, 1, 2); if (p.debug) { X.D.circ(m[0], m[1], 2, '#ff0000', 1, 0); } };
+        limb(hip, ang[6], ang[6] + ang[7] * 0.4 + 5, thigh, shin, col2); limb(hip, ang[8], ang[8] + ang[9] * 0.4 - 5, thigh, shin, col2);
+        X.D.line([hip[0], hip[1], sh[0], sh[1]], col, lw * 1.9, 1, 3);
+        limb(sh, ang[2], ang[2] + ang[3] * 0.35, ua, fa, col2); limb(sh, ang[4], ang[4] + ang[5] * 0.35, ua, fa, col2);
+        const hd = dir(-ang[1] * 0.0 + ang[0] * 0.5 + 180); X.D.circ(sh[0] + Math.sin(lean) * hr * 1.4, sh[1] - Math.cos(lean) * hr * 1.4, hr, col, 1, 3);
+        if (p.debug) { X.D.line([x0 + 2, y0 + 2, x0 + cw - 2, y0 + 2, x0 + cw - 2, y0 + ch - 2, x0 + 2, y0 + ch - 2], '#ff0000', 1, 0.7, 0, true); for (let d = 0; d <= (off + i0) % set.length; d++) X.D.circ(x0 + 8 + d * 8, y0 + 8, 2.5, '#ff0000', 1, 0); }
+      }
+    },
+    presets: [['Classic', {}], ['Dance floor', { set: 1, cols: 6, rows: 4, shuf: 4 }], ['Yoga class', { set: 2, shuf: 1, cols: 4, rows: 2 }], ['Mono', { bw: true, checker: true }], ['Big three', { cols: 3, rows: 1, size: 1.2 }], ['Crowd', { cols: 10, rows: 6, size: 0.8, shuf: 3 }], ['Debug', { debug: true }]],
+  });
+})();
+
+/* ===== Animate type: effect definitions (wraps each mode with the shared controls) ===== */
+const KIN_DEFS = (function () {
+  const { N, I, B, SEL, COL, HD, PAL, AREA } = KM.helpers;
+  const ASPECTS = [[0, '16:9 landscape'], [1, '1:1 square'], [2, '4:5 portrait'], [3, '9:16 tall'], [4, '3:2 photo']];
+  const ASP = [16 / 9, 1, 4 / 5, 9 / 16, 3 / 2];
+  const FONTS = [[0, 'Stroke font (real outlines)'], [1, 'System sans (preview only)'], [2, 'System serif (preview only)'], [3, 'System mono (preview only)']];
+  const FONT_CSS = ['', 'system-ui, "Helvetica Neue", Arial, sans-serif', 'Georgia, "Times New Roman", serif', 'ui-monospace, Menlo, Consolas, monospace'];
+  const NOTES = {
+    flash: 'Flashing light: this mode can trigger seizures in people with photosensitive epilepsy. The limiter keeps it to 3 flashes per second at most.',
+    snap: 'Snap changes colour on every beat. If you turn Colour flash up and Beats per loop up, the screen flashes quickly and can trigger photosensitive seizures.',
+  };
+  function wrap(m) {
+    const has = (k) => m.controls.some((c) => c.key === k);
+    const c = [{ type: 'kinbar', nv: true }];
+    if (!m.noText) c.push(AREA('text', 'Text (one or more lines)', m.text, { max: 600, rows: 3 }));
+    if (!m.noText) c.push(B('upper', 'Uppercase', true));
+    if (m.fonts) c.push(SEL('font', 'Font', 0, FONTS));
+    c.push(N('speedMul', 'Speed', 0.25, 4, 0.05, 1, { unit: '× speed; the loop gets shorter as speed goes up', hard: [0.05, 20] }));
+    c.push(SEL('aspect', 'Shape of the picture', 0, ASPECTS));
+    c.push(B('transp', 'Transparent background in PNG, SVG and PNG sequence', false));
+    m.controls.forEach((x) => c.push(x));
+    if (!has('pal') && !m.noPal) c.push(PAL());
+    if (!has('bg')) c.push(COL('bg', 'Background', '#16161a'));
+    const bgd = c.find((x) => x.key === 'bg'), pld = c.find((x) => x.type === 'pal5');
+    if (bgd && pld && KC.lum(bgd.def) > 0.42 && pld.def.c.every((h) => KC.lum(h) > 0.25)) pld.def = { c: ['#e4002b', '#0057b8', '#008a4b', '#ff8a00', '#7b2cbf'], on: [true, true, true, true, true] };
+    c.push({ type: 'kinexp', nv: true });
+    const E = {
+      id: m.id, route: m.route, name: m.name, kin: true, group: 'atype', vector: true, controls: c, presets: m.presets || [], mode: m,
+      warn: (p) => {
+        if (m.id === 'flash') return NOTES.flash + (p.limit ? '' : ' The limiter is OFF.');
+        if (m.id === 'snap' && p.flash > 0.2 && p.beats > 6) return NOTES.snap;
+        return '';
+      },
+    };
+    return E;
+  }
+  const list = KM.MODES.map(wrap);
+  return { list, ASP, FONT_CSS };
+})();
+
+/* moirebench engine: pure compute, no DOM. Runs in a Worker (built from this function's source) or on the main thread as fallback. */
 function engineFactory() {
   'use strict';
   const CANCEL = { cancelled: true };
@@ -1332,7 +2333,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
 /* moirebench app: UI, state, rendering, export. No network access of any kind. */
 (function () {
   'use strict';
-  const VERSION = '1.5.0';
+  const VERSION = '1.6.0';
   const SCHEMA = 1;
   const STORE_KEY = 'moirebench.v1';
   const THEME_KEY = 'moirebench.theme';
@@ -1600,7 +2601,8 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     },
   ];
   { const lq = EFFECTS.find((x) => x.id === 'liquid'); EFFECTS.splice(EFFECTS.indexOf(lq), 1, { id: 'ltg', route: 'liquid-pixel', name: 'Liquid Pixel', embed: 'liquid-type.html', vector: true, controls: [] }); EFFECTS.splice(EFFECTS.indexOf(EFFECTS.find((x) => x.id === 'ltg')) + 1, 0, { id: 'hand', route: 'handwriting', name: 'Handwriting', embed: 'handwriting.html', vector: true, controls: [] }); }
-  EFFECTS.forEach((e) => { e.group = (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg' || e.id === 'hand') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
+  EFFECTS.push(...KIN_DEFS.list);
+  EFFECTS.forEach((e) => { e.group = e.kin ? 'atype' : (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg' || e.id === 'hand') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
   const BY_ID = {}; const BY_ROUTE = {};
   EFFECTS.forEach((e) => { BY_ID[e.id] = e; BY_ROUTE[e.route] = e; });
   const PRE_BY_KEY = {}; PRE_CONTROLS.forEach((c) => (PRE_BY_KEY[c.key] = c));
@@ -1609,8 +2611,9 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   function defaultsFor(e) {
     const p = {};
     e.controls.forEach((c) => {
+      if (c.nv) return;
       if (c.type === 'palette') p[c.key] = PALETTE_DEFAULT.slice();
-      else p[c.key] = c.def;
+      else p[c.key] = (c.def && typeof c.def === 'object') ? JSON.parse(JSON.stringify(c.def)) : c.def;
     });
     const pre = {};
     PRE_CONTROLS.forEach((c) => (pre[c.key] = c.def));
@@ -1687,7 +2690,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
         return PALETTE_DEFAULT.map((d, i) => { if (i < v.length) { if (typeof v[i] !== 'string' || !HEX.test(v[i])) throw new Error(where + '[' + i + ']: must be #rrggbb'); return v[i].toLowerCase(); } return d; });
       }
     }
-    return v;
+    return kinValidate(def, v, where);
   }
   function sanitizeState(obj) {
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Not a moirebench preset');
@@ -2239,6 +3242,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   const waiters = [];
 
   function scheduleRender(draft) {
+    if (BY_ID[S.effect].kin) { kinSize(); kinApplyCanvas(); KIN.dirty = true; if (String(S.settings[S.effect].p.font > 0) !== KIN.sig) kinFmtButtons(); return; }
     if (!media.kind || BY_ID[S.effect].embed) return;
     stamp++;
     clearTimeout(fullTimer);
@@ -2384,6 +3388,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   function updateWorkingSizeIfNeeded() { if (lastCS !== S.canvasSize) { lastCS = S.canvasSize; updateWorkingSize(); } }
 
   function buildControl(def, scope) {
+    if (def.type === 'head' || def.type === 'note' || def.type === 'acts' || def.type === 'kinbar' || def.type === 'area' || def.type === 'pal5' || def.type === 'scenes' || def.type === 'curve' || def.type === 'img' || def.type === 'kinexp') return kinControl(def, scope, BY_ID[S.effect], S.settings[S.effect]);
     const id = nextId();
     const wrap = el('div', 'ctl');
     if (def.type === 'num') {
@@ -2410,6 +3415,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
         apply(v, 'commit');
         if (v < def.min || v > def.max) say(def.label + ' set beyond slider range: ' + v);
       });
+      if (def.unit) { const tip = def.label + ': ' + def.unit; lab.title = tip; rng.title = tip; num.title = tip; }
       row.append(rng, num);
       wrap.append(lab, row);
       if (def.palette) wrap.dataset.pal = '1';
@@ -2473,11 +3479,16 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     const st = S.settings[E.id];
     const hint = el('div', 'hint'); hint.id = 'warn-hint'; hint.setAttribute('aria-live', 'polite');
     sc.appendChild(hint);
+    let into = sc;
     E.controls.forEach((c) => {
       if (c.showIf && !c.showIf(st.p)) return;
+      if (c.hide) return;
+      if (c.type === 'grp') { const d = el('details', 'group'); d.open = !!(buildPanel.grpOpen && buildPanel.grpOpen[E.id + c.label]); d.addEventListener('toggle', () => { (buildPanel.grpOpen = buildPanel.grpOpen || {})[E.id + c.label] = d.open; }); d.appendChild(el('summary', null, c.label)); sc.appendChild(d); into = d; return; }
+      if (c.type === 'head') into = sc;
       if (c.type === 'num' && c.key === 'count') c.rebuild = true;
-      sc.appendChild(buildControl(c, statScope(st.p, c.key)));
+      into.appendChild(buildControl(c, statScope(st.p, c.key)));
     });
+    if (E.kin) { sc.scrollTop = keep; updateWarn(); return; }
     const det = el('details', 'group');
     det.open = !!buildPanel.preOpen;
     det.addEventListener('toggle', () => { buildPanel.preOpen = det.open; });
@@ -2504,8 +3515,8 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     EFFECTS.forEach((e) => {
       const li = el('li'); const a = el('a', 'nav-item'); a.href = '#/' + e.route; a.dataset.id = e.id;
       a.append(el('span', 'tick', '[ ]'), document.createTextNode(e.name));
-      a.addEventListener('click', () => { $('nav').classList.remove('open'); if (!BY_ID[a.dataset.id].embed) loadSample(); });
-      li.appendChild(a); (e.group === 'animate' ? $('nav-animate') : e.group === 'type' ? $('nav-type') : ul).appendChild(li);
+      a.addEventListener('click', () => { $('nav').classList.remove('open'); if (!BY_ID[a.dataset.id].embed && !BY_ID[a.dataset.id].kin) loadSample(); });
+      li.appendChild(a); (e.group === 'animate' ? $('nav-animate') : e.group === 'type' ? $('nav-type') : e.group === 'atype' ? $('nav-atype') : ul).appendChild(li);
     });
     const an = $('nav-animate');
     [].forEach((n) => {
@@ -2529,7 +3540,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   function syncRoute(replace) {
     const E = BY_ID[S.effect];
     const want = '#/' + E.route;
-    if (location.hash !== want) { try { history[replace ? 'replaceState' : 'pushState'](null, '', want); } catch (e) { location.hash = want; } }
+    if (location.hash.split('?')[0] !== want) { try { history[replace ? 'replaceState' : 'pushState'](null, '', want); } catch (e) { location.hash = want; } }
     markNav();
   }
   function markNav() {
@@ -2539,30 +3550,32 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       a.firstChild.textContent = on ? '[*]' : '[ ]';
     });
-    document.title = E.name + ' · moirebench';
+    document.title = E.name + (E.kin ? ' · Animate type · moirebench' : ' · moirebench');
     document.body.classList.toggle('embed', !!E.embed);
+    if (E.kin) { if (!KIN.on) kinEnter(); else { kinSize(); kinApplyCanvas(); KIN.sim.key = ''; KIN.frame = 0; KIN.dirty = true; kinSyncPlayBtns(); } } else if (KIN.on) kinLeave();
     if (E.embed) { const f = $('embed-frame'); if (f.getAttribute('src') !== E.embed) { f.setAttribute('src', E.embed); f.addEventListener('load', syncEmbedTheme, { once: true }); } syncEmbedTheme(); }
     refreshFmtButtons(); updateVbar();
   }
   function onHash() {
     if (location.hash === '#/liquid-type') { location.replace('#/liquid-pixel'); return; }
-    const m = /^#\/([a-z-]+)$/.exec(location.hash);
+    const m = /^#\/([a-z0-9-]+)(?:\?s=([A-Za-z0-9_-]{1,8000}))?$/.exec(location.hash);
     const e = m && Object.prototype.hasOwnProperty.call(BY_ROUTE, m[1]) ? BY_ROUTE[m[1]] : null;
     if (!e) { syncRoute(true); return; }
     if (e.id !== S.effect) { animStop(); S.effect = e.id; pushHistory(); buildPanel(); scheduleRender(false); }
     markNav();
+    if (m[2]) kinTakeLink(m[2]);
   }
 
   /* ================= dialogs ================= */
   const DLG = {
     about: ['About moirebench ' + VERSION, [
-      'Lo-fi image, video and type effects for designers: stippling, halftone, dithering, edge, ASCII, CRT, animated Slide and Stack, Liquid Pixel and a Handwriting font maker.',
+      'Lo-fi image, video and type effects for designers: stippling, halftone, dithering, edge, ASCII, CRT, animated Slide and Stack, Liquid Pixel, a Handwriting font maker, and 23 kinetic-type modes under Animate type.',
       'Designed and built by Deep Patel (typodeep). Interface in the Apple design language.',
       'Everything runs in your browser. Your media and settings never leave your device; the page makes no network requests while you edit or export.',
       'SVG exports come from the same computed shapes as the preview. Show effect only changes the preview; exports always contain the effect.',
       'Released under the MIT licence. No third-party code is bundled (see THIRD_PARTY.md).',
     ]],
-    changelog: ['Changelog', ['1.5.0: Liquid Type is now Liquid Pixel; new Handwriting font editor under Type (draw letters with the mouse, tune thickness, roundness and smoothness, export OTF, TTF, WOFF). 1.4.0: welcome screen with a built-in sample; the full Liquid Type Grid editor is now built in under Type (OTF, TTF, WOFF and SVG export); the image text effect is now Type on Image; spacing polish. 1.3.0: new Type group with Liquid Type (pixel type with liquid joins; SVG, PNG, video export); Apple-style interface.', '1.0.0: first release. Stippling, Dots, Dithering, Edge, ASCII and CRT; PNG/JPG/WebP/SVG export; WebM/MP4 video export where supported; presets, undo/redo, themes.', '1.2.0: WebM and MP4 export are now available for images too (animated effects record one loop; other effects give a 3 s still clip); Slide and Stack have a play bar with a time scrubber and a loop length. 1.1.1: Bevel depth now runs from -20 to +20 on the slider (negative = embossed, positive = debossed). 1.1.0: Stippling now draws vertical bars like line-screen prints; added Patterns, Distort, Displace, Bevel, Recolor, Scatter, Cellular Automata, Gradients and the Slide and Stack animate tools (raster output; PNG/JPG/WebP, Cellular Automata also SVG).']],
+    changelog: ['Changelog', ['1.6.0: new Animate type area with 23 kinetic-type modes (Drum, Field, Bands, Spiral, Banner, Lens, Steps, Strip, Layers, Hazard, Cord, Badge, Pile, Strips, Snap, Flash, Burst, Collision, Tick, Vessel, Gleam, Thrust, Troupe), each with presets, Randomise, seamless loops, share links and PNG, SVG, WebM, MP4, GIF, PNG-sequence and JSON export. 1.5.0: Liquid Type is now Liquid Pixel; new Handwriting font editor under Type (draw letters with the mouse, tune thickness, roundness and smoothness, export OTF, TTF, WOFF). 1.4.0: welcome screen with a built-in sample; the full Liquid Type Grid editor is now built in under Type (OTF, TTF, WOFF and SVG export); the image text effect is now Type on Image; spacing polish. 1.3.0: new Type group with Liquid Type (pixel type with liquid joins; SVG, PNG, video export); Apple-style interface.', '1.0.0: first release. Stippling, Dots, Dithering, Edge, ASCII and CRT; PNG/JPG/WebP/SVG export; WebM/MP4 video export where supported; presets, undo/redo, themes.', '1.2.0: WebM and MP4 export are now available for images too (animated effects record one loop; other effects give a 3 s still clip); Slide and Stack have a play bar with a time scrubber and a loop length. 1.1.1: Bevel depth now runs from -20 to +20 on the slider (negative = embossed, positive = debossed). 1.1.0: Stippling now draws vertical bars like line-screen prints; added Patterns, Distort, Displace, Bevel, Recolor, Scatter, Cellular Automata, Gradients and the Slide and Stack animate tools (raster output; PNG/JPG/WebP, Cellular Automata also SVG).']],
     support: ['Support', ['Report issues where you host this file.']],
   };
   function openDialog(k) {
@@ -2674,6 +3687,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   let anim = { on: false, raf: 0, t0: 0, from: 0 };
   function updateVbar() {
     updateDock();
+    if (BY_ID[S.effect].kin) { $('vbar').classList.add('on'); kinSyncPlayBtns(); return; }
     $('vbar').classList.toggle('on', media.kind === 'video' || animImage());
     if (animImage()) syncAnimUI(); else if (media.kind === 'video') updateScrub();
     if (!animImage() && anim.on) animStop();
@@ -2752,6 +3766,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     return cands.find((m) => MediaRecorder.isTypeSupported(m)) || null;
   }
   function refreshFmtButtons() {
+    if (BY_ID[S.effect].kin) return kinFmtButtons();
     const box = $('fmt');
     box.textContent = '';
     const E = BY_ID[S.effect];
@@ -2798,6 +3813,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
   function toBlob(canvas, type, q) { return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('Browser could not encode ' + type + '.'))), type, q)); }
 
   async function doExport() {
+    if (BY_ID[S.effect].kin) return kinExport();
     if (!media.kind) return showMsg('Load an image or video first.', 'err');
     if (exporting) return;
     const fmt = S.fmt;
@@ -2967,6 +3983,465 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
 
   /* ================= wiring ================= */
   function openPicker() { $('file-in').value = ''; $('file-in').click(); }
+  /* ================= Animate type: runner, controls, exports (inside the app closure) ================= */
+  const KIN = { on: false, playing: true, frame: 0, acc: 0, last: 0, raf: 0, kq: 1, ft: [], fast: 0, dirty: true, cycle: 0, sim: new KC.Sim(), img: null, imgName: '', x: { fps: 30, loops: 1 }, sig: '', LF: 360, LS: 6, status: '', drag: null, flagI: 0 };
+  const KIN_MAXTEXT = 600;
+  function cleanArea(s) {
+    const out = []; let lines = 1;
+    for (const ch of String(s)) {
+      const cp = ch.codePointAt(0);
+      if (ch === '\n') { if (++lines > 12) break; out.push(ch); continue; }
+      if (cp < 32 || cp === 127 || (cp >= 0x80 && cp <= 0x9f) || (cp >= 0x200b && cp <= 0x200f) || (cp >= 0x202a && cp <= 0x202e) || (cp >= 0x2060 && cp <= 0x2064) || cp === 0xfeff || (cp >= 0xd800 && cp <= 0xdfff) || cp === 0xfffe || cp === 0xffff) continue;
+      out.push(ch);
+      if (out.length >= KIN_MAXTEXT) break;
+    }
+    return out.join('');
+  }
+  function kinValidate(def, v, where) {
+    switch (def.type) {
+      case 'area': if (typeof v !== 'string' || v.length > 4 * KIN_MAXTEXT) throw new Error(where + ': must be text of at most ' + KIN_MAXTEXT + ' characters'); return cleanArea(v);
+      case 'pal5': {
+        if (!v || typeof v !== 'object' || !Array.isArray(v.c) || !Array.isArray(v.on) || v.c.length !== 5 || v.on.length !== 5) throw new Error(where + ': needs 5 colours and 5 on/off flags');
+        return { c: v.c.map((c, i) => { if (typeof c !== 'string' || !HEX.test(c)) throw new Error(where + '.c[' + i + ']: must be #rrggbb'); return c.toLowerCase(); }), on: v.on.map((b, i) => { if (typeof b !== 'boolean') throw new Error(where + '.on[' + i + ']: must be true/false'); return b; }) };
+      }
+      case 'scenes': {
+        if (!Array.isArray(v) || v.length < 1 || v.length > 12) throw new Error(where + ': needs 1 to 12 scenes');
+        return v.map((s, i) => {
+          if (!s || typeof s !== 'object' || typeof s.fg !== 'string' || !HEX.test(s.fg) || typeof s.bg !== 'string' || !HEX.test(s.bg)) throw new Error(where + '[' + i + ']: colours must be #rrggbb');
+          const sc = Number(s.sc), d = Number(s.d);
+          if (!Number.isFinite(sc) || !Number.isFinite(d) || sc < 0.2 || sc > 3 || d < 0.1 || d > 10) throw new Error(where + '[' + i + ']: size 0.2 to 3 and length 0.1 to 10');
+          return { fg: s.fg.toLowerCase(), bg: s.bg.toLowerCase(), sc, d };
+        });
+      }
+    }
+    return v;
+  }
+  const kinClone = (v) => (v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v);
+
+  /* ---------- safe copy of the settings for drawing ---------- */
+  function kinPrep(E, p) {
+    const q = Object.assign({}, p);
+    for (const c of E.controls) {
+      if (c.type !== 'num') continue;
+      const span = c.max - c.min; let v = Number(q[c.key]);
+      if (!Number.isFinite(v)) v = c.def;
+      v = clamp(v, c.min - 2 * span, c.max + 2 * span);
+      if (c.int || c.cyc) { v = Math.round(v); if (c.min >= 1) v = Math.max(1, v); }
+      q[c.key] = v;
+    }
+    q.speedMul = clamp(q.speedMul || 1, 0.05, 20);
+    const pl = q.pal; q._cols = pl ? pl.c.filter((_, i) => pl.on[i]) : [];
+    if (!q._cols.length) q._cols = [lum(q.bg) > 0.42 ? '#111111' : '#ffffff'];
+    q.fg = q.fg || q._cols[0];
+    return q;
+  }
+  const lum = (h) => KC.lum(h);
+
+  /* ---------- sizing ---------- */
+  function kinSize() {
+    const E = BY_ID[S.effect], q = S.settings[E.id].p, a = KIN_DEFS.ASP[clamp(Math.round(q.aspect || 0), 0, 4)];
+    const L = clamp(Math.round(S.canvasSize), 64, 4000);
+    if (a >= 1) { W = L; H = Math.max(2, Math.round(L / a)); } else { H = L; W = Math.max(2, Math.round(L * a)); }
+  }
+  function kinApplyCanvas() {
+    const w = Math.max(1, Math.round(W * KIN.kq)), h = Math.max(1, Math.round(H * KIN.kq));
+    if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
+    applyZoom();
+  }
+
+  /* ---------- building one frame into a display list ---------- */
+  function kinBuild(frame, w, h, forExport) {
+    const E = BY_ID[S.effect], q = kinPrep(E, S.settings[E.id].p), LS = 6 / q.speedMul, LF = Math.max(1, Math.round(LS * 60));
+    KIN.LS = LS; KIN.LF = LF;
+    const D = new KC.Disp(w, h); D.sorted = true; D.sysFont = KIN_DEFS.FONT_CSS[clamp(Math.round(q.font || 0), 0, 3)];
+    const fr = ((frame % LF) + LF) % LF;
+    const X = { p: q, u: fr / LF, W: w, H: h, k: Math.min(w, h) / 100, frame: fr, loopFrames: LF, loopSeconds: LS, D, cam: KC.makeCam(q, w, h), cols: q._cols, sim: KIN.sim, us: 1, img: KIN.img, cycleIndex: forExport ? 0 : KIN.cycle, status: '' };
+    try { E.mode.draw(X); } catch (e) { KIN.err = e; throw e; }
+    KIN.status = X.status || '';
+    return { D, bg: q.bg, q, X };
+  }
+  function kinPaintTo(ctx, b, scale, transparent) { KC.paint(ctx, b.D, transparent ? null : b.bg, scale); }
+
+  function kinDraw() {
+    const t0 = performance.now();
+    const b = kinBuild(KIN.frame, W, H, false);
+    kinPaintTo(vctx, b, KIN.kq, false);
+    KIN.dirty = false;
+    const dt = performance.now() - t0; KIN.ft.push(dt); if (KIN.ft.length > 24) KIN.ft.shift();
+    if (KIN.ft.length >= 12 && KIN.playing) {
+      const avg = KIN.ft.reduce((a, c) => a + c, 0) / KIN.ft.length;
+      if (avg > 13 && KIN.kq > 0.4) { KIN.kq = Math.max(0.4, KIN.kq * 0.8); KIN.ft = []; KIN.fast = 0; kinApplyCanvas(); KIN.dirty = true; }
+      else if (avg < 4 && KIN.kq < 1) { if (++KIN.fast > 90) { KIN.kq = Math.min(1, KIN.kq * 1.25); KIN.fast = 0; KIN.ft = []; kinApplyCanvas(); KIN.dirty = true; } } else KIN.fast = 0;
+    }
+    kinStatus();
+  }
+  function kinStatus() {
+    const o = $('size-out'); if (!o) return;
+    o.textContent = W + '×' + H + ' · loop ' + KIN.LS.toFixed(2) + ' s (' + KIN.LF + ' frames at 60) · ' + (KIN.playing ? 'playing' : 'paused') + (KIN.kq < 1 ? ' · preview quality ' + Math.round(KIN.kq * 100) + '%' : '') + (KIN.status ? ' · ' + KIN.status : '');
+    if ($('scrub')) { $('scrub').value = String(Math.round(KIN.frame / KIN.LF * 1000)); }
+    if ($('vtime')) $('vtime').textContent = (KIN.frame / 60).toFixed(1) + 's / ' + KIN.LS.toFixed(1) + 's';
+  }
+  function kinLoop(now) {
+    KIN.raf = requestAnimationFrame(kinLoop);
+    if (!KIN.on || exporting) { KIN.last = now; return; }
+    const dt = Math.min(0.25, (now - KIN.last) / 1000); KIN.last = now;
+    if (KIN.playing) {
+      KIN.acc += dt * 60; const n = Math.floor(KIN.acc);
+      if (n > 0) { KIN.acc -= n; KIN.frame += n; kinWrap(); KIN.dirty = true; }
+    }
+    if (KIN.dirty) { try { kinDraw(); } catch (e) { KIN.dirty = false; showMsg('This mode could not draw: ' + (e && e.message ? e.message : e), 'err'); } }
+  }
+  function kinWrap() { const E = BY_ID[S.effect], q = kinPrep(E, S.settings[E.id].p), LF = Math.max(1, Math.round(6 / q.speedMul * 60)); KIN.LF = LF; if (KIN.frame >= LF) { KIN.cycle += Math.floor(KIN.frame / LF); KIN.frame %= LF; } }
+  function kinDirty() { KIN.dirty = true; }
+  function kinSetPlaying(on) { KIN.playing = !!on; KIN.acc = 0; kinSyncPlayBtns(); KIN.dirty = true; say(on ? 'Playing' : 'Paused'); }
+  function kinSyncPlayBtns() {
+    const t = KIN.playing ? 'pause' : 'play';
+    const pb = $('play-btn'); if (pb && BY_ID[S.effect].kin) pb.textContent = t;
+    const kb = $('kin-play'); if (kb) { kb.textContent = KIN.playing ? 'Pause' : 'Play'; kb.setAttribute('aria-pressed', String(!KIN.playing)); }
+  }
+  function kinEnter() {
+    KIN.on = true; document.body.classList.add('kin'); $('msg').textContent = ''; $('msg').className = '';
+    KIN.playing = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && KIN.playing;
+    kinSize(); kinApplyCanvas(); KIN.sim.key = ''; KIN.dirty = true; KIN.last = performance.now();
+    $('landing').hidden = true; kinSyncPlayBtns(); kinFmtButtons();
+    if (!KIN.raf) KIN.raf = requestAnimationFrame(kinLoop);
+  }
+  function kinLeave() {
+    KIN.on = false; document.body.classList.remove('kin');
+    $('landing').hidden = !!media.kind; view.width = 16; view.height = 16;
+    if (media.kind) { updateWorkingSize(); scheduleRender(false); }
+  }
+
+  /* ---------- randomise / presets / actions ---------- */
+  function kinPickBg() { return KC.CURATED[Math.floor(Math.random() * KC.CURATED.length)]; }
+  function kinFixContrast(col, bg) { return KC.contrast(col, bg) >= 3 ? col : (lum(bg) > 0.42 ? '#111111' : '#ffffff'); }
+  function kinRandomise() {
+    const E = BY_ID[S.effect], st = S.settings[E.id], p = st.p, r = Math.random;
+    const cur = kinPickBg(), cs = cur.c.slice().sort(() => r() - 0.5);
+    for (const c of E.controls) {
+      if (c.nv || c.key === 'text' || c.key === 'speedMul' || c.key === 'aspect' || c.key === 'font') continue;
+      if (c.type === 'num') {
+        const span = c.max - c.min; let lo = c.min + span * 0.1, hi = c.max - span * 0.1;
+        if (/^(cam|tw)/.test(c.key)) { lo = c.min + span * 0.35; hi = c.max - span * 0.35; }
+        if (c.rndMin != null) lo = Math.max(lo, c.rndMin);
+        if (c.min >= 1 && c.int) lo = Math.max(lo, c.min);
+        if (hi < lo) hi = lo;
+        let v = lo + (hi - lo) * r(); if (c.int || c.cyc) v = Math.round(v); p[c.key] = c.int ? clamp(v, c.min, c.max) : v;
+      } else if (c.type === 'select' && c.key !== 'font') p[c.key] = c.options[Math.floor(r() * c.options.length)][0];
+      else if (c.type === 'color') p[c.key] = c.key === 'bg' ? cur.bg : kinFixContrast(cs[Math.floor(r() * 5)], cur.bg);
+      else if (c.type === 'pal5') p[c.key] = { c: cs.map((x) => kinFixContrast(x, cur.bg)), on: [true, true, true, r() > 0.3, r() > 0.5] };
+    }
+    if (!E.controls.some((c) => c.key === 'bg')) p.bg = cur.bg;
+    pushHistory(); buildPanel(); KIN.sim.key = ''; kinDirty(); say('Randomised');
+  }
+  function kinApplyPreset(E, i) {
+    const st = S.settings[E.id], pr = E.presets[i]; if (!pr) return;
+    const keep = {}; ['text', 'speedMul', 'aspect', 'upper', 'transp', 'font'].forEach((k) => (keep[k] = st.p[k]));
+    const np = Object.assign(defaultsFor(E).p, kinClone(pr[1]));
+    Object.keys(keep).forEach((k) => { if (!Object.prototype.hasOwnProperty.call(pr[1], k) && keep[k] !== undefined) np[k] = keep[k]; });
+    st.p = np; KIN.sim.key = ''; pushHistory(); buildPanel(); kinDirty(); say('Preset ' + pr[0]);
+  }
+  function kinReset() { const E = BY_ID[S.effect]; S.settings[E.id] = defaultsFor(E); KIN.sim.key = ''; KIN.frame = 0; pushHistory(); buildPanel(); kinSize(); kinApplyCanvas(); kinDirty(); }
+  function kinAct(code) {
+    const E = BY_ID[S.effect], st = S.settings[E.id], p = st.p;
+    const d = defaultsFor(E).p; const [name, arg] = code.split(':');
+    if (name === 'camreset') { ['camX', 'camY', 'camZ', 'zoom', 'panX', 'panY', 'twX', 'twY', 'twZ'].forEach((k) => { if (k in d) p[k] = d[k]; }); }
+    else if (name === 'invert') { const ks = (arg || 'ink,bg').split(','); const a = p[ks[0]]; p[ks[0]] = p[ks[1]]; p[ks[1]] = a; }
+    else if (name === 'newpal') { const c = kinPickBg(); p.pal = { c: c.c.slice(), on: [true, true, true, true, true] }; p.bg = c.bg; }
+    else if (name === 'cleartext') { p.text = ''; }
+    else if (name === 'seed') { p.seed = (Math.round(p.seed || 0) % 9999) + 1; KIN.sim.key = ''; }
+    else if (name === 'resetsim') { KIN.sim.key = ''; KIN.frame = 0; }
+    else if (name === 'resetlayout') { p.seed = d.seed; p.cols = d.cols; p.rows = d.rows; }
+    else if (name === 'saveloop') { S.fmt = recorderMime('webm') ? 'webm' : 'gif'; kinFmtButtons(); return kinExport(); }
+    pushHistory(); buildPanel(); kinDirty();
+  }
+  function kinInvertAll() {
+    const E = BY_ID[S.effect], p = S.settings[E.id].p; const inv = (h) => KC.invertHex(h);
+    E.controls.forEach((c) => { if (c.type === 'color') p[c.key] = inv(p[c.key]); else if (c.type === 'pal5') p[c.key].c = p[c.key].c.map(inv); else if (c.type === 'scenes') p[c.key] = p[c.key].map((s) => ({ fg: inv(s.fg), bg: inv(s.bg), sc: s.sc, d: s.d })); });
+    pushHistory(); buildPanel(); kinDirty();
+  }
+  function kinTheme(dark) {
+    const E = BY_ID[S.effect], p = S.settings[E.id].p, bg = dark ? '#16161a' : '#f4f2ec';
+    if (E.mode.id === 'badge') { p.bg = bg; p.ink = dark ? '#f4f2ec' : '#16161a'; }
+    else { p.bg = bg; if (p.pal) p.pal.c = p.pal.c.map((c) => kinFixContrast(c, bg)); ['ink', 'fg', 'dark'].forEach((k) => { if (typeof p[k] === 'string' && k !== 'dark') p[k] = kinFixContrast(p[k], bg); }); }
+    pushHistory(); buildPanel(); kinDirty();
+  }
+
+  /* ---------- new control kinds ---------- */
+  function kinBtn(label, fn, title) { const b = el('button', 'btn small', label); b.type = 'button'; if (title) b.title = title; b.addEventListener('click', fn); return b; }
+  function kinControl(def, scope, E, st) {
+    const wrap = el('div', 'ctl');
+    if (def.type === 'head') { const h = el('h3', 'khead', def.label); wrap.className = 'khead-wrap'; wrap.appendChild(h); return wrap; }
+    if (def.type === 'note') { wrap.className = 'hint kin-note'; wrap.textContent = def.label; return wrap; }
+    if (def.type === 'acts') { const row = el('div', 'row'); def.items.forEach(([l, code]) => row.appendChild(kinBtn(l, () => kinAct(code)))); wrap.appendChild(row); return wrap; }
+    if (def.type === 'kinbar') {
+      const id = nextId(); const lab = el('label', null, 'Preset'); lab.htmlFor = id;
+      const sel = el('select'); sel.id = id; const o0 = el('option', null, 'Choose a preset…'); o0.value = ''; sel.appendChild(o0);
+      E.presets.forEach((pr, i) => { const o = el('option', null, pr[0]); o.value = String(i); sel.appendChild(o); });
+      sel.addEventListener('change', () => { if (sel.value !== '') kinApplyPreset(E, Number(sel.value)); });
+      const row = el('div', 'row');
+      row.append(kinBtn('Randomise', kinRandomise, 'New random settings inside the slider ranges, with readable contrast'), kinBtn('Reset', kinReset, 'Back to this mode’s defaults'));
+      const pb = kinBtn(KIN.playing ? 'Pause' : 'Play', () => kinSetPlaying(!KIN.playing)); pb.id = 'kin-play'; pb.setAttribute('aria-pressed', String(!KIN.playing)); row.appendChild(pb);
+      const row2 = el('div', 'row'); const sw = el('div', 'seg'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Light or dark theme for the picture');
+      [['Light', false], ['Dark', true]].forEach(([l, d]) => { const b = el('button', null, l); b.type = 'button'; b.addEventListener('click', () => kinTheme(d)); sw.appendChild(b); });
+      row2.append(el('span', 'foot-label', 'Picture theme'), sw);
+      wrap.append(lab, sel, row, row2); return wrap;
+    }
+    if (def.type === 'area') {
+      const id = nextId(); const lab = el('label', null, def.label); lab.htmlFor = id;
+      const ta = el('textarea'); ta.id = id; ta.rows = def.rows || 3; ta.maxLength = KIN_MAXTEXT; ta.spellcheck = false; ta.value = scope.get();
+      ta.addEventListener('input', () => { scope.set(cleanArea(ta.value)); changed('draft', false); KIN.sim.key = ''; });
+      ta.addEventListener('change', () => { scope.set(cleanArea(ta.value)); changed('commit', false); });
+      wrap.append(lab, ta); return wrap;
+    }
+    if (def.type === 'pal5') {
+      const v = scope.get(); wrap.appendChild(el('div', 'lbl', def.label + ' (5 slots, tick to use)'));
+      const box = el('div', 'colors');
+      for (let i = 0; i < 5; i++) {
+        const sw = el('label', 'swatch'); const ci = el('input'); ci.type = 'color'; ci.value = v.c[i]; ci.setAttribute('aria-label', 'Colour ' + (i + 1));
+        ci.addEventListener('input', () => { v.c[i] = ci.value.toLowerCase(); changed('draft', false); }); ci.addEventListener('change', () => { v.c[i] = ci.value.toLowerCase(); changed('commit', false); });
+        const cb = el('input'); cb.type = 'checkbox'; cb.checked = v.on[i]; cb.setAttribute('aria-label', 'Use colour ' + (i + 1)); cb.title = 'Use colour ' + (i + 1);
+        cb.addEventListener('change', () => { v.on[i] = cb.checked; changed('commit', false); });
+        sw.append(ci, cb); box.appendChild(sw);
+      }
+      const row = el('div', 'row');
+      row.append(kinBtn('Invert', kinInvertAll, 'Invert the background and every colour'), kinBtn('Flag palette', () => { v.c = KC.FLAGS[KIN.flagI % KC.FLAGS.length].slice(); v.on = [true, true, true, true, true]; KIN.flagI++; pushHistory(); buildPanel(); kinDirty(); }, 'Cycle through flag-style palettes'));
+      wrap.append(box, row); return wrap;
+    }
+    if (def.type === 'scenes') {
+      const arr = scope.get(); wrap.appendChild(el('div', 'lbl', def.label));
+      arr.forEach((s, i) => {
+        const row = el('div', 'scene-row');
+        const fg = el('input'); fg.type = 'color'; fg.value = s.fg; fg.setAttribute('aria-label', 'Scene ' + (i + 1) + ' text colour');
+        const bgc = el('input'); bgc.type = 'color'; bgc.value = s.bg; bgc.setAttribute('aria-label', 'Scene ' + (i + 1) + ' background');
+        fg.addEventListener('change', () => { s.fg = fg.value; changed('commit', false); }); bgc.addEventListener('change', () => { s.bg = bgc.value; changed('commit', false); });
+        const mk = (k, mn, mx, st2, lbl) => { const n = el('input'); n.type = 'number'; n.min = mn; n.max = mx; n.step = st2; n.value = s[k]; n.setAttribute('aria-label', 'Scene ' + (i + 1) + ' ' + lbl); n.title = lbl; n.addEventListener('change', () => { const v = Number(n.value); if (Number.isFinite(v) && v >= mn && v <= mx) { s[k] = v; changed('commit', false); } else { n.value = s[k]; showMsg(lbl + ': ' + mn + ' to ' + mx, 'err'); } }); return n; };
+        const mv = (d) => () => { const j = i + d; if (j < 0 || j >= arr.length) return; const t = arr[i]; arr[i] = arr[j]; arr[j] = t; pushHistory(); buildPanel(); kinDirty(); };
+        row.append(fg, bgc, mk('sc', 0.2, 3, 0.05, 'size'), mk('d', 0.1, 10, 0.1, 'length'), kinBtn('↑', mv(-1), 'Move up'), kinBtn('↓', mv(1), 'Move down'), kinBtn('✕', () => { if (arr.length > 1) { arr.splice(i, 1); pushHistory(); buildPanel(); kinDirty(); } }, 'Remove scene'));
+        wrap.appendChild(row);
+      });
+      wrap.appendChild(kinBtn('Add scene', () => { if (arr.length < 12) { arr.push({ fg: '#ffffff', bg: '#111111', sc: 1, d: 1 }); pushHistory(); buildPanel(); kinDirty(); } }));
+      return wrap;
+    }
+    if (def.type === 'curve') {
+      const p = st.p, pre = def.pre; wrap.appendChild(el('div', 'lbl', 'Curve preview'));
+      const cv = el('canvas', 'curve-cv'); cv.width = 240; cv.height = 120; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Ease curve preview');
+      const g = cv.getContext('2d'); const cs = getComputedStyle(document.documentElement);
+      g.strokeStyle = cs.getPropertyValue('--muted') || '#888'; g.lineWidth = 1; g.strokeRect(10.5, 10.5, 219, 99);
+      g.strokeStyle = cs.getPropertyValue('--accent') || '#0071e3'; g.lineWidth = 2.5; g.beginPath();
+      const f = KC.bezier(p[pre + 'x1'], p[pre + 'y1'], p[pre + 'x2'], p[pre + 'y2']);
+      for (let i = 0; i <= 60; i++) { const t = i / 60, y = f(t); g[i ? 'lineTo' : 'moveTo'](10 + 220 * t, 110 - 100 * clamp(y, -0.5, 1.5)); } g.stroke();
+      wrap.appendChild(cv); return wrap;
+    }
+    if (def.type === 'img') {
+      const id = nextId(); const lab = el('label', null, def.label + ' (PNG, JPEG or WebP, up to 5 MB, stays on this device)'); lab.htmlFor = id;
+      const inp = el('input'); inp.type = 'file'; inp.id = id; inp.accept = 'image/png,image/jpeg,image/webp';
+      const info = el('div', 'foot-label', KIN.imgName ? KIN.imgName : 'No image');
+      inp.addEventListener('change', async () => {
+        const f = inp.files && inp.files[0]; if (!f) return;
+        try { if (f.size > 5 * 1048576) throw new Error('Image is larger than 5 MB.'); const sn = await sniff(f); if (sn !== 'png' && sn !== 'jpg' && sn !== 'webp') throw new Error('That does not look like a PNG, JPEG or WebP image.'); KIN.img = await createImageBitmap(f); KIN.imgName = f.name.slice(0, 60); info.textContent = KIN.imgName; kinDirty(); }
+        catch (e) { showMsg('Image not loaded: ' + (e.message || e), 'err'); }
+      });
+      const row = el('div', 'row'); row.append(inp, kinBtn('Remove', () => { KIN.img = null; KIN.imgName = ''; info.textContent = 'No image'; inp.value = ''; kinDirty(); }));
+      wrap.append(lab, row, info); return wrap;
+    }
+    if (def.type === 'kinexp') {
+      wrap.appendChild(el('div', 'lbl', 'EXPORT OPTIONS'));
+      const row = el('div', 'row'); const mk = (lbl, opts, key) => { const id = nextId(); const l = el('label', 'foot-label', lbl); l.htmlFor = id; const s = el('select'); s.id = id; opts.forEach(([v, t]) => { const o = el('option', null, t); o.value = String(v); s.appendChild(o); }); s.value = String(KIN.x[key]); s.addEventListener('change', () => { KIN.x[key] = Number(s.value); }); row.append(l, s); };
+      mk('Frame rate', [[24, '24 fps'], [30, '30 fps'], [60, '60 fps']], 'fps'); mk('Length', [[1, 'One full loop'], [2, '2 loops'], [3, '3 loops'], [5, '5 loops']], 'loops');
+      wrap.append(row, el('div', 'hint2 foot-label', 'Use the Export bar below for PNG (1×, 2×, 4×), SVG, WebM, MP4, GIF, PNG sequence (zip) or preset JSON.'));
+      const lk = kinBtn('Copy settings link', kinLink, 'Copies a link that contains these settings in its # part'); wrap.appendChild(lk); return wrap;
+    }
+    return null;
+  }
+
+  /* ---------- URL hash sharing ---------- */
+  function kinLink() {
+    const E = BY_ID[S.effect], p = S.settings[E.id].p, d = defaultsFor(E).p, diff = {};
+    E.controls.forEach((c) => { if (!c.nv && JSON.stringify(p[c.key]) !== JSON.stringify(d[c.key])) diff[c.key] = p[c.key]; });
+    const json = JSON.stringify(diff); let b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const url = location.href.split('#')[0] + '#/' + E.route + (json === '{}' ? '' : '?s=' + b64);
+    if (b64.length > 7800) return showMsg('These settings are too long for a link. Download a preset instead.', 'err');
+    const done = () => showMsg('Settings link copied.', 'ok');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => { try { history.replaceState(null, '', url.slice(url.indexOf('#'))); } catch (e) { location.hash = url.slice(url.indexOf('#')); } showMsg('Copy the link from the address bar.', 'ok'); });
+    else { try { history.replaceState(null, '', url.slice(url.indexOf('#'))); } catch (e) { /* ignore */ } showMsg('Copy the link from the address bar.', 'ok'); }
+  }
+  function kinTakeLink(s) {
+    const E = BY_ID[S.effect];
+    try {
+      if (!E.kin) throw new Error('This link is for an Animate type mode.');
+      const b = s.replace(/-/g, '+').replace(/_/g, '/'); const json = decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4))));
+      if (json.length > 12000) throw new Error('Link is too long.');
+      const o = JSON.parse(json); if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('Link settings are not an object.');
+      const np = Object.assign({}, S.settings[E.id].p);
+      for (const k of Object.keys(o)) { const c = E.byKey[k]; if (!c || c.nv) continue; np[k] = validateValue(c, o[k], k); }
+      S.settings[E.id].p = np; pushHistory(); buildPanel(); kinDirty(); showMsg('Settings loaded from the link.', 'ok');
+    } catch (e) { showMsg('Link not applied: ' + (e && e.message ? e.message : 'invalid') + ' Your settings are unchanged.', 'err'); }
+    try { history.replaceState(null, '', '#/' + E.route); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- format buttons ---------- */
+  const KFORMATS = [['png', 'PNG'], ['svg', 'SVG'], ['webm', 'WebM'], ['mp4', 'MP4'], ['gif', 'GIF'], ['zip', 'PNG seq'], ['json', 'JSON']];
+  function kinFmtButtons() {
+    const box = $('fmt'); box.textContent = ''; const E = BY_ID[S.effect], p = S.settings[E.id].p;
+    KFORMATS.forEach(([k, label]) => {
+      const b = el('button', null, label); b.type = 'button'; b.dataset.fmt = k; let dis = false, why = '';
+      if (k === 'svg' && p.font > 0) { dis = true; why = 'SVG needs the stroke font. System fonts have no outlines here, so they are preview and raster only.'; }
+      if ((k === 'webm' || k === 'mp4') && !recorderMime(k)) { dis = true; why = 'This browser cannot record ' + label + '.'; }
+      if (k === 'svg' && !dis) why = 'Real vector outlines of the current frame';
+      if (k === 'png') why = 'Current frame at 1×, 2× or 4×' + (p.transp ? ', transparent' : '');
+      if (k === 'json') why = 'Download all settings as a versioned preset file';
+      b.disabled = dis; if (why) b.title = why;
+      b.setAttribute('aria-pressed', S.fmt === k ? 'true' : 'false'); b.addEventListener('click', () => { S.fmt = k; kinFmtButtons(); });
+      box.appendChild(b);
+    });
+    if (!KFORMATS.some(([k]) => k === S.fmt)) { S.fmt = 'png'; return kinFmtButtons(); }
+    const cur = box.querySelector('[data-fmt="' + S.fmt + '"]'); if (cur && cur.disabled) { S.fmt = 'png'; return kinFmtButtons(); }
+    $('q-wrap').hidden = true; $('scale-sel').disabled = S.fmt !== 'png'; KIN.sig = String(p.font > 0);
+  }
+
+  /* ---------- export ---------- */
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function kinBaseName() { return 'animate-type-' + BY_ID[S.effect].route; }
+  async function kinExport() {
+    if (exporting) return;
+    const E = BY_ID[S.effect], p = S.settings[E.id].p, fmt = S.fmt;
+    if (fmt === 'json') return savePreset();
+    const tr = !!p.transp; exporting = true; exportCancel = false; $('export-btn').disabled = true;
+    const wasPlaying = KIN.playing; KIN.playing = false; kinSyncPlayBtns();
+    try {
+      if (fmt === 'png') {
+        const sc = Number($('scale-sel').value) || 1, ow = Math.round(W * sc), oh = Math.round(H * sc);
+        if (ow > 16384 || oh > 16384 || ow * oh > 120e6) throw new Error('Export size ' + ow + '×' + oh + ' is too large. Use a smaller scale or canvas size.');
+        const b = kinBuild(KIN.frame, W, H, true), c = newCanvas(ow, oh); kinPaintTo(c.getContext('2d'), b, sc, tr);
+        const blob = await toBlob(c, 'image/png'); const nm = kinBaseName() + '-' + W + 'x' + H + (sc > 1 ? '-' + sc + 'x' : '') + '.png'; download(blob, nm); showMsg('Exported ' + nm + (tr ? ' (transparent)' : '') + '.', 'ok');
+      } else if (fmt === 'svg') {
+        const b = kinBuild(KIN.frame, W, H, true), r = KC.toSVG(b.D, b.bg, tr); download(new Blob([r.svg], { type: 'image/svg+xml' }), kinBaseName() + '.svg');
+        showMsg('Exported SVG: every stroke is a real outline path.' + (r.skipped ? ' ' + r.skipped + ' system-font letters were left out.' : '') + (b.D.sysImg ? ' The image is not included in SVG.' : ''), r.skipped || b.D.sysImg ? 'warn' : 'ok');
+      } else if (fmt === 'webm' || fmt === 'mp4') await kinVideo(fmt);
+      else if (fmt === 'gif') await kinGif();
+      else if (fmt === 'zip') await kinZip();
+    } catch (e) { showMsg(e && e.message ? e.message : 'Export failed.', 'err'); }
+    finally { exporting = false; $('export-btn').disabled = false; $('prog').hidden = true; KIN.playing = wasPlaying; kinSyncPlayBtns(); kinApplyCanvas(); KIN.dirty = true; }
+  }
+  function kinPlan() {
+    const b = kinBuild(KIN.frame, W, H, true); const fps = KIN.x.fps, loops = KIN.x.loops, LS = KIN.LS;
+    const n = Math.max(1, Math.round(LS * loops * fps)); return { n, fps, LS, LF: KIN.LF, loops };
+  }
+  const frameAt = (i, pl) => (i / pl.fps) * 60; // in 60 fps timeline units; wraps seamlessly at loop end
+  async function kinVideo(fmt) {
+    const mime = recorderMime(fmt); if (!mime) throw new Error('This browser cannot record ' + fmt.toUpperCase() + '.');
+    if (!view.captureStream) throw new Error('This browser cannot capture canvas video.');
+    const pl = kinPlan(); if (pl.n > 3000) throw new Error('That is too many frames (' + pl.n + '). Use fewer loops or a lower frame rate.');
+    $('prog').hidden = false; $('prog-bar').value = 0; KIN.kq = 1; kinApplyCanvas();
+    const stream = view.captureStream(0), track = stream.getVideoTracks()[0]; let rec = null;
+    try {
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: clamp(W * H * pl.fps * 0.12, 2e6, 30e6) });
+      const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); }; const stopped = new Promise((r) => (rec.onstop = r)); rec.start(500);
+      const t0 = performance.now();
+      for (let i = 0; i < pl.n; i++) {
+        if (exportCancel) break; const b = kinBuild(frameAt(i, pl), W, H, true); kinPaintTo(vctx, b, 1, false); if (track.requestFrame) track.requestFrame();
+        $('prog-bar').value = i / pl.n; const due = t0 + ((i + 1) * 1000) / pl.fps, wait = due - performance.now(); await sleep(Math.max(1, wait));
+      }
+      await sleep(250); rec.stop(); await stopped;
+      if (exportCancel) return showMsg('Video export cancelled.', 'warn');
+      const blob = new Blob(chunks, { type: mime.split(';')[0] }); if (!blob.size) throw new Error('The recording was empty.');
+      download(blob, kinBaseName() + '-' + W + 'x' + H + '.' + fmt); showMsg('Exported ' + pl.n + ' frames (' + (pl.n / pl.fps).toFixed(1) + ' s, ' + (blob.size / 1048576).toFixed(1) + ' MB). The last frame leads straight back into the first.', 'ok');
+    } finally { try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) { /* ignore */ } stream.getTracks().forEach((t) => t.stop()); }
+  }
+
+  /* ----- GIF writer (LZW), original implementation ----- */
+  function lzwEncode(idx, minBits) {
+    const clear = 1 << minBits, eoi = clear + 1; const out = []; let cur = 0, nb = 0;
+    const put = (code, bits) => { cur |= code << nb; nb += bits; while (nb >= 8) { out.push(cur & 255); cur >>>= 8; nb -= 8; } };
+    let dict = new Map(), next = eoi + 1, bits = minBits + 1; put(clear, bits);
+    let prefix = idx[0];
+    for (let i = 1; i < idx.length; i++) {
+      const c = idx[i], key = prefix * 256 + c, hit = dict.get(key);
+      if (hit !== undefined) { prefix = hit; continue; }
+      put(prefix, bits);
+      if (next < 4096) { dict.set(key, next++); if (next - 1 === (1 << bits) && bits < 12) bits++; }
+      else { put(clear, bits); dict = new Map(); next = eoi + 1; bits = minBits + 1; }
+      prefix = c;
+    }
+    put(prefix, bits); put(eoi, bits); if (nb > 0) out.push(cur & 255);
+    return out;
+  }
+  async function kinGif() {
+    const pl = kinPlan(); const fps = Math.min(pl.fps, 30);
+    const n = Math.max(1, Math.round(pl.LS * pl.loops * fps)); if (n > 600) throw new Error('A GIF with ' + n + ' frames is too big. Use fewer loops or a lower frame rate.');
+    const sc = Math.min(1, 640 / Math.max(W, H)), gw = Math.max(2, Math.round(W * sc)), gh = Math.max(2, Math.round(H * sc)), tr = !!S.settings[S.effect].p.transp;
+    $('prog').hidden = false; $('prog-bar').value = 0; const c = newCanvas(gw, gh), g = c.getContext('2d', { willReadFrequently: true });
+    const grab = (i) => { const b = kinBuild((i / fps) * 60, W, H, true); kinPaintTo(g, b, sc, tr); return g.getImageData(0, 0, gw, gh).data; };
+    // palette from a few sampled frames (5 bits per channel histogram)
+    const hist = new Uint32Array(32768); const samples = Math.min(n, 6);
+    for (let s = 0; s < samples; s++) { const d = grab(Math.floor((s * n) / samples)); for (let i = 0; i < d.length; i += 8) if (d[i + 3] >= 128) hist[((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3)]++; await sleep(0); }
+    const top = []; for (let i = 0; i < 32768; i++) if (hist[i]) top.push(i); top.sort((a, b) => hist[b] - hist[a]);
+    const pal = []; const base = tr ? 1 : 0; for (let i = 0; i < Math.min(top.length, 255 - base + (tr ? 0 : 1)); i++) { const k = top[i]; pal.push([((k >> 10) & 31) * 8 + 4, ((k >> 5) & 31) * 8 + 4, (k & 31) * 8 + 4]); }
+    const full = tr ? [[0, 0, 0]].concat(pal) : pal; while (full.length < 256) full.push([0, 0, 0]);
+    const cache = new Int16Array(32768).fill(-1);
+    const nearest = (r, gg, b) => { const k = ((r >> 3) << 10) | ((gg >> 3) << 5) | (b >> 3); let v = cache[k]; if (v >= 0) return v; let best = base, bd = 1e9; for (let i = base; i < full.length; i++) { const q = full[i], d = (q[0] - r) ** 2 + (q[1] - gg) ** 2 + (q[2] - b) ** 2; if (d < bd) { bd = d; best = i; } } cache[k] = best; return best; };
+    const bytes = []; const w16 = (v) => bytes.push(v & 255, (v >> 8) & 255); const str = (s) => { for (const ch of s) bytes.push(ch.charCodeAt(0)); };
+    str('GIF89a'); w16(gw); w16(gh); bytes.push(0xf7, 0, 0); full.forEach((q) => bytes.push(q[0], q[1], q[2]));
+    bytes.push(0x21, 0xff, 11); str('NETSCAPE2.0'); bytes.push(3, 1, 0, 0, 0);
+    const delay = Math.max(2, Math.round(100 / fps));
+    for (let i = 0; i < n; i++) {
+      if (exportCancel) return showMsg('GIF export cancelled.', 'warn');
+      const d = grab(i), idx = new Uint8Array(gw * gh);
+      for (let p = 0, j = 0; p < d.length; p += 4, j++) idx[j] = tr && d[p + 3] < 128 ? 0 : nearest(d[p], d[p + 1], d[p + 2]);
+      bytes.push(0x21, 0xf9, 4, tr ? 0x09 : 0x04); w16(delay); bytes.push(0, 0);
+      bytes.push(0x2c); w16(0); w16(0); w16(gw); w16(gh); bytes.push(0, 8);
+      const data = lzwEncode(idx, 8); for (let o = 0; o < data.length; o += 255) { const len = Math.min(255, data.length - o); bytes.push(len); for (let q = 0; q < len; q++) bytes.push(data[o + q]); } bytes.push(0);
+      $('prog-bar').value = i / n; if (i % 3 === 0) await sleep(0);
+    }
+    bytes.push(0x3b); const blob = new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+    download(blob, kinBaseName() + '-' + gw + 'x' + gh + '.gif'); showMsg('Exported GIF, ' + n + ' frames, ' + (blob.size / 1048576).toFixed(1) + ' MB, 256 colours at most.', 'ok');
+  }
+  /* ----- store-only ZIP writer ----- */
+  const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = (u8) => { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  function zipStore(files) {
+    const parts = [], cen = []; let off = 0; const enc = new TextEncoder();
+    for (const f of files) {
+      const nm = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+      parts.push(h.buffer, nm, f.data);
+      const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      cen.push(c.buffer, nm); off += 30 + nm.length + f.data.length;
+    }
+    let cl = 0; cen.forEach((b) => (cl += b.byteLength || b.length)); const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cl, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(cen, [e.buffer]), { type: 'application/zip' });
+  }
+  async function kinZip() {
+    const pl = kinPlan(); if (pl.n > 600) throw new Error('A sequence of ' + pl.n + ' frames is too big. Use fewer loops or a lower frame rate.');
+    $('prog').hidden = false; $('prog-bar').value = 0; const tr = !!S.settings[S.effect].p.transp, c = newCanvas(W, H), files = []; let total = 0;
+    for (let i = 0; i < pl.n; i++) {
+      if (exportCancel) return showMsg('PNG sequence cancelled.', 'warn');
+      const b = kinBuild(frameAt(i, pl), W, H, true); kinPaintTo(c.getContext('2d'), b, 1, tr); const blob = await toBlob(c, 'image/png'), data = new Uint8Array(await blob.arrayBuffer());
+      total += data.length; if (total > 400 * 1048576) throw new Error('The sequence is over 400 MB. Use a smaller canvas or fewer frames.');
+      files.push({ name: 'frame_' + String(i + 1).padStart(4, '0') + '.png', data }); $('prog-bar').value = i / pl.n;
+    }
+    download(zipStore(files), kinBaseName() + '-' + W + 'x' + H + '-png-sequence.zip'); showMsg('Exported ' + pl.n + ' PNG frames at ' + pl.fps + ' fps in one zip.', 'ok');
+  }
+
+  /* ---------- wiring (called first in init so it can intercept shared buttons) ---------- */
+  function kinInit() {
+    $('play-btn').addEventListener('click', (e) => { if (BY_ID[S.effect].kin) { e.stopImmediatePropagation(); kinSetPlaying(!KIN.playing); } }, true);
+    $('scrub').addEventListener('input', (e) => { if (BY_ID[S.effect].kin) { e.stopImmediatePropagation(); KIN.playing = false; kinSyncPlayBtns(); KIN.frame = Math.round((Number(e.target.value) / 1000) * KIN.LF) % KIN.LF; KIN.dirty = true; } }, true);
+    $('reset-btn').addEventListener('click', (e) => { if (BY_ID[S.effect].kin) { e.stopImmediatePropagation(); kinReset(); } }, true);
+    window.addEventListener('keydown', (e) => {
+      if (!KIN.on || e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A' || (t && t.isContentEditable)) return;
+      e.preventDefault(); kinSetPlaying(!KIN.playing);
+    });
+    view.style.touchAction = 'none';
+    view.addEventListener('pointerdown', (e) => { const E = BY_ID[S.effect]; if (!E.kin || !E.mode.cam3d) return; const p = S.settings[E.id].p; KIN.drag = { x: e.clientX, y: e.clientY, cx: p.camX || 0, cy: p.camY || 0 }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } view.classList.add('orbit'); });
+    view.addEventListener('pointermove', (e) => { const d = KIN.drag; if (!d) return; const E = BY_ID[S.effect], p = S.settings[E.id].p; p.camY = clamp(Math.round(d.cy + (e.clientX - d.x) * 0.4), -180, 180); p.camX = clamp(Math.round(d.cx - (e.clientY - d.y) * 0.4), -180, 180); KIN.dirty = true; });
+    const up = () => { if (!KIN.drag) return; KIN.drag = null; view.classList.remove('orbit'); pushHistory(); buildPanel(); };
+    view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    window.__kin = { KIN, kinBuild, kinDraw, setFrame: (f) => { KIN.frame = f; KIN.dirty = true; kinDraw(); }, kinRandomise, kinApplyPreset, kinPrep, kinExport, kinTakeLink, kinLink, kinGif, kinZip, zipStore, crc32 };
+  }
+
   function init() {
     probeStorage();
     initTheme();
@@ -2976,11 +4451,13 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
     const saved = lsGet(STORE_KEY);
     if (saved) { try { applyState(sanitizeState(JSON.parse(saved))); } catch (e) { /* ignore corrupt autosave */ } }
     if (location.hash === '#/liquid-type') { location.replace('#/liquid-pixel'); return; }
-    const m = /^#\/([a-z-]+)$/.exec(location.hash);
+    const m = /^#\/([a-z0-9-]+)(?:\?s=([A-Za-z0-9_-]{1,8000}))?$/.exec(location.hash);
     if (m && Object.prototype.hasOwnProperty.call(BY_ROUTE, m[1])) S.effect = BY_ROUTE[m[1]].id;
+    kinInit();
     syncRoute(true);
     buildTop(); buildPanel(); refreshFmtButtons();
     pushHistory();
+    if (m && m[2] && Object.prototype.hasOwnProperty.call(BY_ROUTE, m[1])) kinTakeLink(m[2]);
     window.addEventListener('hashchange', onHash);
 
     $('upload-btn').addEventListener('click', openPicker);
