@@ -94,8 +94,7 @@ h3:first-child { margin-top: 0; }
 
 .layout {
   display: grid; gap: 16px; padding: 18px 20px 24px; max-width: 1760px; margin: 0 auto;
-  grid-template-columns: minmax(260px, 310px) minmax(0, 1fr) minmax(280px, 360px);
-  grid-template-areas: "shape editor alpha" "pvset pv text";
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) minmax(250px, 300px);
 }
 .panel { background: var(--panel); border-radius: 20px; box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; overflow: hidden; transition: background-color .3s ease; }
 .panel > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 10px; flex: none; flex-wrap: wrap; }
@@ -273,6 +272,30 @@ footer .credit strong { font-weight: 600; }
 /* font import dialog */
 .ff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 4px; }
 #ff-msg.bad, #ff-info.bad { color: #ff3b30; }
+
+/* three working columns, each scrolling on its own */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.layout { flex: 1 1 auto; min-height: 0; width: 100%; max-width: none; padding: 14px 16px 16px; gap: 14px; }
+.col { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; overflow: auto; scrollbar-width: thin; }
+.col > .panel { flex: 0 0 auto; }
+.col .main-panel { height: auto; }
+.cl .body { overflow: visible; }
+.cm .editor { flex: 3 1 0; min-height: 380px; }
+.cm .pv { flex: 2 1 0; min-height: 200px; }
+.cr .alpha { flex: 1 1 0; min-height: 320px; }
+.cm .pv .body, .cr .alpha .body { min-height: 0; }
+.pvbox { overflow-x: hidden; overflow-y: auto; max-height: none; height: 100%; scrollbar-gutter: stable; }
+.pv .body { display: flex; flex-direction: column; }
+.pv .body .pvbox { flex: 1 1 auto; min-height: 120px; }
+@media (max-width: 1100px) {
+  body { height: auto; overflow: auto; display: block; }
+  .layout { display: flex; flex-direction: column; }
+  .col { overflow: visible; }
+  .cm .editor, .cm .pv, .cr .alpha { flex: 0 0 auto; }
+  .cm .editor { min-height: 460px; } .cr .alpha { max-height: 60vh; }
+  .pvbox { height: auto; max-height: 60vh; }
+}
 </style>
 </head>
 <body>
@@ -293,6 +316,7 @@ footer .credit strong { font-weight: 600; }
 <div id="banner" role="alert" hidden></div>
 
 <main class="layout">
+<div class="col cl">
   <section class="panel shape main-panel" aria-labelledby="h-shape">
     <header><h2 id="h-shape">Shape</h2></header>
     <div class="body" id="shape-body">
@@ -314,6 +338,19 @@ footer .credit strong { font-weight: 600; }
     </div>
   </section>
 
+  <section class="panel pvset" aria-labelledby="h-pvset">
+    <header><h2 id="h-pvset">Preview settings</h2></header>
+    <div class="body">
+      <div id="pv-ctls"></div>
+      <div class="row"><span id="l-prop">Proportional spacing</span><button class="switch" id="sw-prop" type="button" role="switch" aria-checked="true" aria-labelledby="l-prop"></button></div>
+      <div class="colors">
+        <div class="ctl"><label for="c-ink">Ink</label><input type="color" id="c-ink"></div>
+        <div class="ctl"><label for="c-paper">Paper</label><input type="color" id="c-paper"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="col cm">
   <section class="panel editor main-panel" aria-labelledby="h-editor">
     <header><h2 id="h-editor">Glyph</h2><span class="note" id="hist-note"></span></header>
     <div class="toolbar" role="toolbar" aria-label="Glyph tools">
@@ -345,6 +382,12 @@ footer .credit strong { font-weight: 600; }
     <div class="sr-only" id="live" aria-live="polite"></div>
   </section>
 
+  <section class="panel pv" aria-labelledby="h-pv">
+    <header><h2 id="h-pv">Preview</h2><span class="note" id="pv-info"></span></header>
+    <div class="body"><div class="pvbox" id="pvbox"><svg id="pvsvg" role="img" aria-label="Typed text set in the current font design"></svg></div><p class="note bad" id="pv-bad" hidden></p></div>
+  </section>
+</div>
+<div class="col cr">
   <section class="panel alpha main-panel" aria-labelledby="h-alpha">
     <header><h2 id="h-alpha">Alphabet</h2>
       <div class="actions"><button class="btn small" id="a-font" type="button">From font…</button><button class="btn small" id="a-starter" type="button">Starter</button><button class="btn small" id="a-blank" type="button">Blank</button></div>
@@ -352,30 +395,16 @@ footer .credit strong { font-weight: 600; }
     <div class="body" id="alpha-body"></div>
   </section>
 
-  <section class="panel pvset" aria-labelledby="h-pvset">
-    <header><h2 id="h-pvset">Preview settings</h2></header>
-    <div class="body">
-      <div id="pv-ctls"></div>
-      <div class="row"><span id="l-prop">Proportional spacing</span><button class="switch" id="sw-prop" type="button" role="switch" aria-checked="true" aria-labelledby="l-prop"></button></div>
-      <div class="colors">
-        <div class="ctl"><label for="c-ink">Ink</label><input type="color" id="c-ink"></div>
-        <div class="ctl"><label for="c-paper">Paper</label><input type="color" id="c-paper"></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="panel pv" aria-labelledby="h-pv">
-    <header><h2 id="h-pv">Preview</h2><span class="note" id="pv-info"></span></header>
-    <div class="body"><div class="pvbox" id="pvbox"><svg id="pvsvg" role="img" aria-label="Typed text set in the current font design"></svg></div><p class="note bad" id="pv-bad" hidden></p></div>
-  </section>
 
   <section class="panel text" aria-labelledby="h-text">
     <header><h2 id="h-text">Text</h2></header>
     <div class="body"><label class="sr-only" for="txt">Preview text</label><textarea id="txt" maxlength="2000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
   </section>
+</div>
 </main>
 
-<footer><span class="credit">Designed &amp; built by <strong>Deep Patel</strong> · <strong>typodeep</strong></span><span>Everything stays in your browser.</span><button type="button" id="btn-about">Licences &amp; credits</button></footer>
+
 
 <dialog id="dlg-export" aria-labelledby="dx-h">
   <div class="dh"><h2 id="dx-h">Export</h2><button class="btn small" type="button" data-close>Close</button></div>
@@ -2482,8 +2511,29 @@ function pumpTiles() {
 function finishTiles() { while (ui.tileQueue.length) updateTile(ui.tileQueue.shift()); }
 
 /* ----- preview ----- */
+function wrapForWidth(text, avail) {
+  const fits = (str) => { const b = layout(str).bounds; return !b || (b.x1 - b.x0) <= avail; };
+  const out = [];
+  for (const line of text.split('\n')) {
+    if (!line.trim()) { out.push(''); continue; }
+    let cur = '';
+    for (const w of line.split(' ')) {
+      const cand = cur ? cur + ' ' + w : w;
+      if (fits(cand)) { cur = cand; continue; }
+      if (cur) { out.push(cur); cur = ''; }
+      if (fits(w)) { cur = w; continue; }
+      let chunk = '';
+      for (const ch of Array.from(w)) { if (!chunk || fits(chunk + ch)) chunk += ch; else { out.push(chunk); chunk = ch; } }
+      cur = chunk;
+    }
+    out.push(cur);
+  }
+  return out.join('\n');
+}
 function renderPreview() {
-  const L = layout(P.text);
+  const boxW = $('#pvbox').clientWidth;
+  const avail = boxW > 40 ? Math.max(2, boxW / P.size - 2) : 1e9;
+  const L = layout(avail < 1e8 ? wrapForWidth(P.text, avail) : P.text);
   const b = L.bounds, pad = 1;
   const svg = $('#pvsvg');
   let d = '', box = '';
@@ -2491,7 +2541,7 @@ function renderPreview() {
     if (it.bad) box += placeholderD(it, 1, 0, 0);
     else d += Engine.pathD(it.m.g.contours, it.x, it.y, 1);
   }
-  const w = b.x1 - b.x0 + 2 * pad, h = b.y1 - b.y0 + 2 * pad;
+  const w = Math.min(b.x1 - b.x0 + 2 * pad, avail + 2), h = b.y1 - b.y0 + 2 * pad;
   svg.replaceChildren();
   svg.setAttribute('viewBox', Engine.num(b.x0 - pad) + ' ' + Engine.num(b.y0 - pad) + ' ' + Engine.num(w) + ' ' + Engine.num(h));
   svg.setAttribute('width', Engine.num(w * P.size)); svg.setAttribute('height', Engine.num(h * P.size));
@@ -2765,7 +2815,7 @@ function bindDialogs() {
     $('#x-host').hidden = !hosted;
     $('#dlg-export').showModal(); });
   $('#btn-project').addEventListener('click', () => { projectStatus(); $('#p-msg').textContent = ''; $('#dlg-project').showModal(); });
-  $('#btn-about').addEventListener('click', () => $('#dlg-about').showModal());
+
   $('#dbg-copy').addEventListener('click', async () => {
     const out = $('#dbg-out');
     const filled = Object.keys(P.glyphs).filter((k) => P.glyphs[k].length).length;
@@ -2849,6 +2899,7 @@ function init() {
   bindDialogs();
   bindGlobal();
   if (window.ResizeObserver) new ResizeObserver(() => { if (ui.curEl) fitGrid(); }).observe($('.gridwrap'));
+  if (window.ResizeObserver) { let lw = 0; new ResizeObserver(() => { const w = $('#pvbox').clientWidth; if (w !== lw) { lw = w; renderPreview(); } }).observe($('#pvbox')); }
   touchAll();
   flush();
   finishTiles();

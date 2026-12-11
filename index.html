@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M8x+iYfVdNwK74UyPtZbU6AZQjc9GVw/G6lSOIV6fgk='; style-src 'sha256-OxFgeNhEKJMIO+TJjq+wlkn0MZaxQlOyoZh4LCAa3ww='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uJ+OsV0f8ojJpi0/caPbnFCS0mI0APF54lx2k4tRo8U='; style-src 'sha256-PrAFOJTVFwcEdVUUkxwpDm/DL4KhlKvr8WPRxm/ivCI='; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>moirebench · lo-fi image and video effects</title>
 <meta name="description" content="moirebench: apply stippling, halftone, dithering, patterns, distortion, bevel, animation and pixel type effects to images and video in your browser. Export PNG, JPG, WebP, SVG and WebM. Everything runs on your device.">
@@ -229,6 +229,15 @@ body.embed #embed-frame{display:block}
 body.embed #panel,body.embed #stage-wrap{display:none}
 body.embed #app{grid-template-columns:216px minmax(0,1fr)}
 @media (max-width:820px){body.embed #embed-frame{height:calc(100dvh - 56px);min-height:560px}}
+
+/* group headings: one colour each so the three areas read apart */
+#nav h2{font-size:12px;letter-spacing:.05em;padding:3px 10px;border-radius:7px;display:inline-block;margin:16px 6px 5px}
+#nav h2.g-effects{color:#0071e3;background:rgba(0,113,227,.12)}
+#nav h2.g-animate{color:#c26400;background:rgba(255,149,0,.16)}
+#nav h2.g-type{color:#8e3cc4;background:rgba(175,82,222,.14)}
+[data-theme=dark] #nav h2.g-effects{color:#64a8ff;background:rgba(10,132,255,.2)}
+[data-theme=dark] #nav h2.g-animate{color:#ffb340;background:rgba(255,159,10,.2)}
+[data-theme=dark] #nav h2.g-type{color:#d58cf5;background:rgba(191,90,242,.22)}
 </style>
 </head>
 <body>
@@ -246,11 +255,11 @@ body.embed #app{grid-template-columns:216px minmax(0,1fr)}
     <a class="brand" href="#/stippling" aria-label="moirebench home"><svg aria-hidden="true"><use href="#logo"/></svg><span>moirebench</span></a>
     <button id="menu-btn" type="button" aria-expanded="false" aria-controls="navbody">Menu</button>
     <div class="navbody" id="navbody">
-      <h2>Effects</h2>
+      <h2 class="g-effects">Effects</h2>
       <ul id="nav-effects"></ul>
-      <h2>Animate</h2>
+      <h2 class="g-animate">Animate</h2>
       <ul id="nav-animate"></ul>
-      <h2>Type</h2>
+      <h2 class="g-type">Type</h2>
       <ul id="nav-type"></ul>
       <div class="nav-spacer"></div>
       <ul id="nav-links"></ul>
@@ -1590,7 +1599,7 @@ const LIQ_FONT = {"A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 
       ],
     },
   ];
-  { const lq = EFFECTS.find((x) => x.id === 'liquid'); lq.route = 'type-on-image'; lq.name = 'Type on Image'; EFFECTS.splice(EFFECTS.indexOf(lq), 0, { id: 'ltg', route: 'liquid-type', name: 'Liquid Type', embed: true, vector: true, controls: [] }); }
+  { const lq = EFFECTS.find((x) => x.id === 'liquid'); EFFECTS.splice(EFFECTS.indexOf(lq), 1, { id: 'ltg', route: 'liquid-type', name: 'Liquid Type', embed: true, vector: true, controls: [] }); }
   EFFECTS.forEach((e) => { e.group = (e.id === 'slide' || e.id === 'stack') ? 'animate' : (e.id === 'liquid' || e.id === 'ltg') ? 'type' : 'effects'; e.byKey = {}; e.controls.forEach((c) => (e.byKey[c.key] = c)); });
   const BY_ID = {}; const BY_ROUTE = {};
   EFFECTS.forEach((e) => { BY_ID[e.id] = e; BY_ROUTE[e.route] = e; });
