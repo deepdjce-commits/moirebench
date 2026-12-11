@@ -711,11 +711,12 @@ const FontWriter = (() => {
 const $ = (s, r) => (r || document).querySelector(s);
 const UPM = 1000, ASC = 800, DESC = -200, CAP = 700, XH = 500, BW = 720, YTOP = 980, YBOT = -280, PADX = 60;
 const CHARS = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,!?\'"-:;()&@#/+=%$*_');
-const DEF = { thick: 64, nib: 100, angle: 0, round: 100, smooth: 45, slant: 0, wobble: 0, bearing: 50, wordSpace: 300, size: 56 };
+const DEF = { thick: 64, nib: 100, angle: 0, round: 100, smooth: 45, steady: 0, slant: 0, wobble: 0, bearing: 50, wordSpace: 300, size: 56 };
 const DEFS = [
   { k: 'thick', label: 'Thickness', tip: 'stroke width in font units (1000 = one em)', min: 8, max: 220, step: 1, unit: 'u' },
   { k: 'round', label: 'Pixel roundness', tip: '0 = square pen tip, 100 = fully round', min: 0, max: 100, step: 1, unit: '%' },
   { k: 'smooth', label: 'Curve smoothness', tip: 'evens out shaky lines; 0 keeps every wobble', min: 0, max: 100, step: 1, unit: '%' },
+  { k: 'steady', label: 'Steady hand', tip: 'straightens shaky lines and rounds wobbly curves; raise it if your drawing is jittery', min: 0, max: 100, step: 1, unit: '%' },
   { k: 'nib', label: 'Pen flatness', tip: '100 = round nib, lower = flat calligraphy nib', min: 15, max: 100, step: 1, unit: '%' },
   { k: 'angle', label: 'Pen angle', tip: 'direction of a flat nib', min: -90, max: 90, step: 1, unit: '°' },
   { k: 'slant', label: 'Slant', tip: 'lean the whole alphabet', min: -25, max: 25, step: 1, unit: '°' },
@@ -759,6 +760,34 @@ function smoothPts(pts, passes) {
   }
   return a;
 }
+function rdp(pts, eps) {
+  if (pts.length < 3) return pts;
+  const a = pts[0], b = pts[pts.length - 1];
+  let md = -1, mi = 0;
+  for (let i = 1; i < pts.length - 1; i++) { const d = distSeg(pts[i], a, b); if (d > md) { md = d; mi = i; } }
+  if (md <= eps) return [a, b];
+  return rdp(pts.slice(0, mi + 1), eps).slice(0, -1).concat(rdp(pts.slice(mi), eps));
+}
+function cutCorners(pts, maxCut) {
+  if (pts.length < 3) return pts;
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p = pts[i], a = pts[i - 1], b = pts[i + 1];
+    const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    const ca = Math.min(la / 4, maxCut), cb = Math.min(lb / 4, maxCut);
+    if (la > 0) out.push([p[0] + (a[0] - p[0]) * ca / la, p[1] + (a[1] - p[1]) * ca / la]); else out.push(p);
+    if (lb > 0) out.push([p[0] + (b[0] - p[0]) * cb / lb, p[1] + (b[1] - p[1]) * cb / lb]);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function steadyPts(pts, amt) {
+  if (amt <= 0 || pts.length < 3) return pts;
+  let a = rdp(pts, 2 + amt * 0.75);
+  const cut = 12 + amt * 0.8;
+  for (let k = 0; k < 3; k++) a = cutCorners(a, cut);
+  return a;
+}
 function stampPoly(S) {
   const a = S.thick / 2, b = Math.max(a * S.nib / 100, 2), c = (S.round / 100) * Math.min(a, b);
   const ca = Math.cos(S.angle * Math.PI / 180), sa = Math.sin(S.angle * Math.PI / 180);
@@ -781,7 +810,7 @@ function hull(points) {
   lo.pop(); up.pop();
   return lo.concat(up);
 }
-const sigOf = () => [P.thick, P.nib, P.angle, P.round, P.smooth, P.slant, P.wobble].join('|');
+const sigOf = () => [P.thick, P.nib, P.angle, P.round, P.smooth, P.steady, P.slant, P.wobble].join('|');
 const cache = new Map();
 function outlineOf(strokes) {
   const st = stampPoly(P);
@@ -792,6 +821,7 @@ function outlineOf(strokes) {
   strokes.forEach((raw, si) => {
     if (!raw.length) return;
     let pts = raw.length === 1 ? [raw[0].slice(), raw[0].slice()] : resample(raw, 6);
+    pts = steadyPts(pts, P.steady);
     pts = smoothPts(pts, Math.round(P.smooth * 0.6));
     pts = pts.length > 1 ? resample(pts, step) : pts;
     if (P.wobble > 0) pts = pts.map((p, i) => [p[0] + (noise(i * 0.35 + si * 17.3) - 0.5) * P.wobble * 2, p[1] + (noise(i * 0.35 + si * 17.3 + 91.7) - 0.5) * P.wobble * 2]);
