@@ -296,20 +296,18 @@ body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; 
   .cm .editor { min-height: 460px; } .cr .alpha { max-height: 60vh; }
   .pvbox { height: auto; max-height: 60vh; }
 }
+
+.bar[hidden] { display: none; }
+.pe-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pe-actions .btn { width: 100%; justify-content: center; }
+#btn-theme { display: none; }
 </style>
 </head>
 <body>
-<header class="bar">
+<header class="bar" hidden>
   <div class="brand">
     <svg viewBox="0 0 32 32" role="img" aria-label="Liquid Type Grid logo"><title>Liquid Type Grid</title><path fill="currentColor" d="M7 3h6a4 4 0 0 1 4 4v3.2c0 1.6 1 2.8 2.8 2.8H25a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4v-3.2c0-1.6-1-2.8-2.8-2.8H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/></svg>
     <h1>Liquid Type Grid</h1><span class="tag">design type on a pixel grid</span>
-  </div>
-  <div class="bar-actions">
-    <button class="btn" id="btn-project" type="button">Project</button>
-    <button class="btn primary" id="btn-export" type="button">Export</button>
-    <button class="btn icon" id="btn-theme" type="button" aria-label="Switch to dark theme" title="Switch theme">
-      <svg id="ico-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="ico-theme-p" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-    </button>
   </div>
 </header>
 
@@ -347,6 +345,19 @@ body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; 
         <div class="ctl"><label for="c-ink">Ink</label><input type="color" id="c-ink"></div>
         <div class="ctl"><label for="c-paper">Paper</label><input type="color" id="c-paper"></div>
       </div>
+    </div>
+  </section>
+  <section class="panel pe" aria-labelledby="h-pe">
+    <header><h2 id="h-pe">Project &amp; export</h2></header>
+    <div class="body">
+      <p class="note" style="margin:0 0 10px">Save your grid as a project file, or export fonts and artwork.</p>
+  <div class="bar-actions pe-actions">
+    <button class="btn" id="btn-project" type="button">Project</button>
+    <button class="btn primary" id="btn-export" type="button">Export</button>
+    <button class="btn icon" id="btn-theme" type="button" aria-label="Switch to dark theme" title="Switch theme">
+      <svg id="ico-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="ico-theme-p" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
     </div>
   </section>
 </div>
